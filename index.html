@@ -1,1326 +1,312 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>天堂網頁版｜說話之島 Touch Edition</title>
-<style>
-  :root {
-    --bg-dark: #0e1116;
-    --bg-panel: #181d26;
-    --border-gold: #8c734b;
-    --gold-light: #e5c687;
-    --text-main: #e6e8ec;
-    --text-muted: #8b949e;
-    --hp-red: #d9383a;
-    --mp-blue: #2f81f7;
-    --exp-yellow: #d29922;
-  }
-
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    height: 100dvh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .screen {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px) 16px;
-    overflow-y: auto;
-  }
-  .screen.active {
-    display: flex;
-  }
-
-  h1, h2, h3 {
-    color: var(--gold-light);
-    letter-spacing: 1px;
-  }
-
-  .card {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-gold);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  }
-
-  .btn {
-    background: linear-gradient(180deg, #3a3122 0%, #241e14 100%);
-    color: var(--gold-light);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    text-align: center;
-    transition: transform 0.1s, opacity 0.1s;
-  }
-  .btn:active {
-    transform: scale(0.96);
-    opacity: 0.85;
-  }
-  .btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  .btn-primary {
-    background: linear-gradient(180deg, #9e7b43 0%, #6e5226 100%);
-    color: #fff;
-  }
-  .btn-danger {
-    background: linear-gradient(180deg, #7a2323 0%, #4d1414 100%);
-    border-color: #a83232;
-    color: #ffcccc;
-  }
-  .btn-small {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
-
-  input[type="text"], input[type="password"] {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0 14px 0;
-    background: #0b0d11;
-    border: 1px solid #3c4452;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 16px;
-    user-select: text;
-    -webkit-user-select: text;
-  }
-
-  /* 1. 登入畫面 */
-  #screen-login {
-    justify-content: center;
-    background: radial-gradient(circle at top, #1f2736 0%, #0e1116 70%);
-  }
-  .title-box {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .title-box h1 {
-    font-size: 28px;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 8px rgba(229, 198, 135, 0.3);
-  }
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-  .notice-text {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 12px;
-    line-height: 1.5;
-  }
-
-  /* 2. 選擇人物畫面 */
-  .header-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    padding-top: 6px;
-  }
-  .char-slot {
-    border: 1px solid #3c4452;
-    border-radius: 8px;
-    padding: 14px;
-    margin-bottom: 10px;
-    background: #12161d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-  }
-  .char-slot.selected {
-    border-color: var(--gold-light);
-    background: #1f242e;
-  }
-  .char-info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    font-size: 14px;
-    margin-top: 8px;
-  }
-  .char-info-grid span {
-    color: var(--text-muted);
-  }
-  .char-info-grid strong {
-    color: var(--text-main);
-  }
-
-  /* 3. 建立角色畫面 */
-  .class-selector {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .class-btn {
-    padding: 10px 4px;
-    background: #12161d;
-    border: 1px solid #3c4452;
-    border-radius: 8px;
-    color: var(--text-muted);
-    text-align: center;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .class-btn.active {
-    border-color: var(--gold-light);
-    color: var(--gold-light);
-    background: #252118;
-    font-weight: bold;
-  }
-  .gender-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .gender-btn {
-    flex: 1;
-    padding: 8px;
-    background: #12161d;
-    border: 1px solid #3c4452;
-    border-radius: 6px;
-    color: var(--text-muted);
-    text-align: center;
-    cursor: pointer;
-  }
-  .gender-btn.active {
-    border-color: var(--gold-light);
-    color: var(--gold-light);
-  }
-  .stat-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px solid #262c38;
-    font-size: 15px;
-  }
-  .dice-box {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 12px 0;
-    background: #0e1116;
-    padding: 10px;
-    border-radius: 8px;
-  }
-
-  /* 4. 遊戲主畫面 (Touch Edition) */
-  #screen-game {
-    padding: 0;
-    justify-content: space-between;
-  }
-  .hud-top {
-    background: rgba(18, 22, 29, 0.95);
-    border-bottom: 1px solid var(--border-gold);
-    padding: calc(env(safe-area-inset-top, 10px) + 6px) 12px 8px 12px;
-    z-index: 10;
-  }
-  .hud-row-1 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-  .player-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .class-icon {
-    width: 32px;
-    height: 32px;
-    background: #2b2418;
-    border: 1px solid var(--gold-light);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-  .bars-container {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-  .bar-wrap {
-    flex: 1;
-    background: #090b0e;
-    border-radius: 4px;
-    height: 16px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #30363d;
-  }
-  .bar-fill {
-    height: 100%;
-    transition: width 0.2s;
-  }
-  .bar-hp { background: var(--hp-red); }
-  .bar-mp { background: var(--mp-blue); }
-  .bar-exp { background: var(--exp-yellow); height: 4px; margin-top: 4px; }
-  .bar-text {
-    position: absolute;
-    inset: 0;
-    font-size: 11px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-shadow: 1px 1px 2px #000;
-  }
-
-  .viewport {
-    flex: 1;
-    position: relative;
-    background: #141c14;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .zone-banner {
-    position: absolute;
-    top: 8px;
-    left: 10px;
-    right: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(14, 17, 22, 0.85);
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 1px solid #30363d;
-    font-size: 12px;
-    z-index: 5;
-  }
-  #game-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .combat-log {
-    height: 92px;
-    background: rgba(11, 13, 17, 0.95);
-    border-top: 1px solid #2b313c;
-    border-bottom: 1px solid #2b313c;
-    padding: 6px 12px;
-    overflow-y: auto;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-  .log-entry { margin-bottom: 2px; }
-  .log-dmg { color: #ff7b72; }
-  .log-heal { color: #56d364; }
-  .log-loot { color: var(--gold-light); font-weight: bold; }
-  .log-sys { color: #8b949e; }
-
-  .touch-controls {
-    background: #13171f;
-    padding: 12px 16px calc(env(safe-area-inset-bottom, 12px) + 8px) 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .dpad {
-    display: grid;
-    grid-template-columns: repeat(3, 46px);
-    grid-template-rows: repeat(3, 46px);
-    gap: 4px;
-  }
-  .dpad-btn {
-    background: #212631;
-    border: 1px solid #3c4452;
-    border-radius: 10px;
-    color: var(--text-main);
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  .dpad-btn:active {
-    background: #3a3122;
-    border-color: var(--gold-light);
-    transform: scale(0.94);
-  }
-
-  .action-pad {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    max-width: 195px;
-  }
-  .action-row {
-    display: flex;
-    gap: 8px;
-  }
-  .act-btn {
-    flex: 1;
-    height: 48px;
-    border-radius: 10px;
-    border: 1px solid var(--border-gold);
-    background: #1f242e;
-    color: var(--text-main);
-    font-size: 13px;
-    font-weight: bold;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  .act-btn:active { transform: scale(0.95); }
-  .act-atk {
-    height: 54px;
-    background: linear-gradient(180deg, #8c2d2d 0%, #571818 100%);
-    border-color: #d9534f;
-    font-size: 16px;
-    color: #fff;
-  }
-  .act-skill {
-    background: linear-gradient(180deg, #1f4e8c 0%, #122f57 100%);
-    border-color: #4a90e2;
-  }
-  .act-pot {
-    background: linear-gradient(180deg, #235c36 0%, #13361f 100%);
-    border-color: #3fb950;
-  }
-
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal-box {
-    background: var(--bg-panel);
-    border: 1px solid var(--gold-light);
-    border-radius: 12px;
-    width: 100%;
-    max-width: 400px;
-    max-height: 80dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .modal-header {
-    padding: 12px 16px;
-    background: #12161d;
-    border-bottom: 1px solid #30363d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .modal-body {
-    padding: 14px;
-    overflow-y: auto;
-    font-size: 14px;
-  }
-  .item-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 4px;
-    border-bottom: 1px solid #262c38;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>天堂網頁版｜說話之島</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    body {
+      background: #090a0d;
+      color: #e6dfd3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    #app {
+      width: 100%;
+      max-width: 460px;
+      background: #141619;
+      border-left: 1px solid #2b2924;
+      border-right: 1px solid #2b2924;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+    .top-bar {
+      background: #111315;
+      border-bottom: 1px solid #3a3426;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .game-title { font-size: 0.95rem; color: #d8b878; font-weight: bold; }
+    .top-icons { display: flex; gap: 8px; }
+    .icon-btn {
+      background: #1c1e22;
+      border: 1px solid #4a4231;
+      color: #d8b878;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .hud-box {
+      padding: 8px 12px;
+      background: #181a1e;
+      border-bottom: 1px solid #2c2a24;
+      font-size: 0.82rem;
+    }
+    .hud-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .bar-bg { background: #0a0b0d; height: 14px; border-radius: 3px; border: 1px solid #333; position: relative; overflow: hidden; margin-bottom: 4px; }
+    .bar-hp { background: linear-gradient(90deg, #8a1919, #d93838); height: 100%; transition: width 0.15s; }
+    .bar-exp { background: linear-gradient(90deg, #1d4ed8, #3b82f6); height: 100%; transition: width 0.15s; }
+    .bar-lbl { position: absolute; inset: 0; text-align: center; font-size: 0.7rem; line-height: 13px; color: #fff; text-shadow: 1px 1px 1px #000; }
+    .map-wrap { padding: 8px 12px; background: #101410; }
+    .map-info { display: flex; justify-content: space-between; font-size: 0.76rem; color: #9eb38c; margin-bottom: 4px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 2px;
+      aspect-ratio: 9 / 7;
+      border: 1px solid #4a3e28;
+      padding: 2px;
+      background: #172417;
+    }
+    .cell {
+      background: #1d2e1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border-radius: 2px;
+    }
+    .cell.town { background: #2e261b; border: 1px dashed #7a623c; }
+    .cell.anchor { box-shadow: inset 0 0 0 1.5px #ef4444; }
+    .bottom-area {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #141619;
+      border-top: 1px solid #2b2924;
+    }
+    .dpad { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; }
+    .dpad button {
+      height: 38px;
+      background: #22252a;
+      border: 1px solid #444;
+      color: #ddd;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      touch-action: manipulation;
+    }
+    .quick-slots { display: flex; gap: 6px; }
+    .slot-btn {
+      width: 48px; height: 48px;
+      background: #1d1f24;
+      border: 1px solid #594d36;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .auto-circle {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2a2d34 0%, #141619 100%);
+      border: 2px solid #5c5340;
+      color: #a3a3a3;
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+      touch-action: manipulation;
+    }
+    .auto-circle.on {
+      border-color: #4ade80;
+      color: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+    }
+    .log-box {
+      flex: 1;
+      min-height: 90px;
+      max-height: 120px;
+      overflow-y: auto;
+      background: #0b0c0e;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      border-top: 1px solid #24262b;
+    }
+    .assist-modal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #151618;
+      z-index: 100;
+      flex-direction: column;
+      border: 1px solid #695838;
+    }
+    .assist-modal.open { display: flex; }
+    .assist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #1b1c1f;
+      border-bottom: 1px solid #4f422b;
+    }
+    .assist-header h2 { font-size: 1.05rem; color: #e6dcc8; font-weight: bold; }
+    .close-btn {
+      background: #232428;
+      border: 1px solid #5c4e36;
+      color: #d8c8a8;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #101113;
+      border-bottom: 1px solid #3d3423;
+    }
+    .tab-btn {
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8c8880;
+      background: #16171a;
+      border: none;
+      border-right: 1px solid #292722;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #26231c;
+      color: #f0c975;
+      border-bottom: 2px solid #d4af37;
+      font-weight: bold;
+    }
+    .assist-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .sec-title {
+      color: #c9a656;
+      font-size: 0.82rem;
+      padding-bottom: 6px;
+      margin: 6px 0 8px 0;
+      border-bottom: 1px solid #2e2c27;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #222326;
+      gap: 10px;
+    }
+    .setting-info { flex: 1; }
+    .setting-name { font-size: 0.9rem; color: #ece6da; margin-bottom: 3px; }
+    .setting-desc { font-size: 0.75rem; color: #8c8982; line-height: 1.35; }
+    .gold-outline-btn {
+      background: #1f1d18;
+      border: 1px solid #7d673e;
+      color: #e8cfa0;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 3px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #2c2d30; border: 1px solid #4a4b50;
+      transition: .2s; border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px;
+      left: 2px; bottom: 2px; background-color: #9e9e9e;
+      transition: .2s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #6e5323; border-color: #d4af37; }
+    input:checked + .slider:before { transform: translateX(22px); background-color: #fff3d1; }
+    .range-wrap { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    input[type="range"] { flex: 1; accent-color: #d4af37; }
+    .range-val { font-size: 0.82rem; color: #f0c975; min-width: 44px; text-align: right; }
+  </style>
 </head>
 <body>
-
-  <!-- ================= 1. 登入畫面 ================= -->
-  <div id="screen-login" class="screen active">
-    <div class="title-box">
-      <h1>天堂網頁版</h1>
-      <div class="subtitle">說話之島 · 冒險的起點 (Touch Edition)</div>
-    </div>
-
-    <div class="card">
-      <label style="font-size:13px; color:var(--gold-light);">冒險者帳號</label>
-      <input type="text" id="login-acc" value="guest_island" placeholder="請輸入測試帳號">
-
-      <label style="font-size:13px; color:var(--gold-light);">通行密碼</label>
-      <input type="password" id="login-pwd" value="123456" placeholder="請輸入密碼">
-
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:13px; color:var(--text-muted);">
-        <input type="checkbox" id="remember-acc" checked style="width:16px; height:16px;">
-        <label for="remember-acc">記住本機帳號</label>
-      </div>
-
-      <div class="btn btn-primary" onclick="handleLogin()">進入說話之島</div>
-    </div>
-
-    <div class="notice-text">
-      本機離線完整版 · 無需網路連線<br>
-      所有角色進度、裝備與金幣皆自動儲存於您的手機瀏覽器中。
+<div id="app">
+  <div class="top-bar">
+    <div class="game-title">⚔️ 天堂網頁版｜說話之島</div>
+    <div class="top-icons">
+      <button class="icon-btn" onclick="openShop()">🏪 強化</button>
+      <button class="icon-btn" onclick="toggleAssist(true)">⚙️ 輔助</button>
     </div>
   </div>
 
-  <!-- ================= 2. 選擇人物畫面 ================= -->
-  <div id="screen-select" class="screen">
-    <div class="header-bar">
-      <h2>選擇人物</h2>
-      <div class="btn btn-small" onclick="switchScreen('screen-login')">返回登入</div>
+  <div class="hud-box">
+    <div class="hud-row">
+      <span id="ui-lv">Lv.1 騎士 (+0劍)</span>
+      <span style="color:#f0c975;">💰 <span id="ui-adena">300</span> 天幣</span>
     </div>
-
-    <div id="char-list-container"></div>
-
-    <div class="card" id="selected-char-detail">
-      <div style="color:var(--text-muted); text-align:center;">目前沒有角色，請先建立角色。</div>
+    <div class="bar-bg">
+      <div class="bar-hp" id="bar-hp" style="width:100%"></div>
+      <div class="bar-lbl" id="txt-hp">HP 100 / 100</div>
     </div>
-
-    <div style="display:flex; flex-direction:column; gap:10px; margin-top:auto;">
-      <div class="btn btn-primary" onclick="enterGame()">⚔️ 進入遊戲</div>
-      <div style="display:flex; gap:10px;">
-        <div class="btn" style="flex:1;" onclick="openCreateScreen()">＋ 建立角色</div>
-        <div class="btn btn-danger" style="flex:1;" onclick="deleteSelectedChar()">刪除角色</div>
-      </div>
+    <div class="bar-bg" style="margin-bottom:0;">
+      <div class="bar-exp" id="bar-exp" style="width:0%"></div>
+      <div class="bar-lbl" id="txt-exp">EXP 0.00%</div>
     </div>
   </div>
 
-  <!-- ================= 3. 建立角色畫面 ================= -->
-  <div id="screen-create" class="screen">
-    <div class="header-bar">
-      <h2>建立角色</h2>
-      <div class="btn btn-small" onclick="switchScreen('screen-select')">返回選角</div>
+  <div class="map-wrap">
+    <div class="map-info">
+      <span id="ui-loc">⛺ 說話之島村莊（安全區）</span>
+      <span id="ui-anchor-txt">記憶座標：未設定</span>
     </div>
-
-    <div class="card">
-      <div style="font-size:13px; color:var(--gold-light); margin-bottom:8px;">選擇職業</div>
-      <div class="class-selector">
-        <div class="class-btn active" onclick="selectClass('騎士', this)">♜<br>騎士</div>
-        <div class="class-btn" onclick="selectClass('王族', this)">♚<br>王族</div>
-        <div class="class-btn" onclick="selectClass('妖精', this)">🏹<br>妖精</div>
-        <div class="class-btn" onclick="selectClass('法師', this)">🪄<br>法師</div>
-      </div>
-
-      <div style="font-size:13px; color:var(--gold-light); margin-bottom:6px;">性別</div>
-      <div class="gender-row">
-        <div class="gender-btn active" onclick="selectGender('男性', this)">♂ 男性</div>
-        <div class="gender-btn" onclick="selectGender('女性', this)">♀ 女性</div>
-      </div>
-
-      <label style="font-size:13px; color:var(--gold-light);">角色名稱</label>
-      <input type="text" id="create-name" maxlength="10" placeholder="請輸入角色名稱 (最多10字)">
-
-      <div class="dice-box">
-        <div>
-          <div style="font-size:13px; color:var(--text-muted);">擲骰次數：<strong id="dice-count" style="color:#fff;">1</strong></div>
-          <div style="font-size:12px; color:var(--gold-light);">能力合計：<strong>75 / 75</strong> (單項上限 20)</div>
-        </div>
-        <div class="btn btn-small" onclick="rollStats()">🎲 重新擲骰</div>
-      </div>
-
-      <div id="stats-preview"></div>
-    </div>
-
-    <div class="btn btn-primary" style="margin-top:auto;" onclick="confirmCreateChar()">完成建立角色</div>
+    <div class="grid" id="map-grid"></div>
   </div>
 
-  <!-- ================= 4. 遊戲主畫面 (Touch Edition) ================= -->
-  <div id="screen-game" class="screen">
-    <!-- 頂部狀態欄 -->
-    <div class="hud-top">
-      <div class="hud-row-1">
-        <div class="player-badge">
-          <div class="class-icon" id="hud-icon">♜</div>
-          <div>
-            <div style="font-size:14px; font-weight:bold; color:var(--gold-light);">
-              <span id="hud-name">冒險者</span> <span id="hud-lv" style="color:#fff;">Lv.1</span>
-            </div>
-            <div style="font-size:11px; color:var(--text-muted);">
-              金幣: <span id="hud-gold" style="color:var(--gold-light);">0</span> | 攻:<span id="hud-atk">10</span> 防:<span id="hud-def">0</span>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <div class="btn btn-small" onclick="openModal('modal-bag')">🎒 背包</div>
-          <div class="btn btn-small" onclick="openModal('modal-zone')">🗺️ 傳送</div>
-          <div class="btn btn-small" onclick="exitToSelect()">切換</div>
-        </div>
-      </div>
-
-      <div class="bars-container">
-        <div class="bar-wrap">
-          <div class="bar-fill bar-hp" id="bar-hp-fill" style="width:100%;"></div>
-          <div class="bar-text" id="bar-hp-text">HP 100 / 100</div>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-fill bar-mp" id="bar-mp-fill" style="width:100%;"></div>
-          <div class="bar-text" id="bar-mp-text">MP 50 / 50</div>
-        </div>
-      </div>
-      <div class="bar-wrap bar-exp">
-        <div class="bar-fill" id="bar-exp-fill" style="width:0%; background:var(--exp-yellow);"></div>
-      </div>
+  <div class="bottom-area">
+    <div class="dpad">
+      <div></div><button onclick="manualMove(0,-1)">▲</button><div></div>
+      <button onclick="manualMove(-1,0)">◀</button><button onclick="manualAttack()">⚔️</button><button onclick="manualMove(1,0)">▶</button>
+      <div></div><button onclick="manualMove(0,1)">▼</button><div></div>
     </div>
 
-    <!-- 中央探索地圖畫布 -->
-    <div class="viewport">
-      <div class="zone-banner">
-        <span>探索區域 / <strong id="zone-title" style="color:var(--gold-light);">02 新手之境</strong></span>
-        <span id="coord-text" style="color:var(--text-muted);">X:6 Y:6</span>
-      </div>
-      <canvas id="game-canvas"></canvas>
+    <div class="quick-slots">
+      <button class="slot-btn" onclick="usePotion()">
+        <span>🧪 紅水</span>
+        <b id="ui-pot" style="color:#f87171;">15</b>
+      </button>
+      <button class="slot-btn" onclick="useTeleport()">
+        <span>📜 瞬卷</span>
+        <b id="ui-tele" style="color:#60a5fa;">8</b>
+      </button>
+      <button class="slot-btn" onclick="useHomeScroll()">
+        <span>🏠 回卷</span>
+        <b id="ui-home" style="color:#facc15;">5</b>
+      </button>
     </div>
 
-    <!-- 戰鬥訊息紀錄區 -->
-    <div class="combat-log" id="combat-log"></div>
-
-    <!-- 底部拇指觸控操作區 -->
-    <div class="touch-controls">
-      <div class="dpad">
-        <div></div>
-        <div class="dpad-btn" onclick="movePlayer(0, -1)">↑</div>
-        <div></div>
-        <div class="dpad-btn" onclick="movePlayer(-1, 0)">←</div>
-        <div class="dpad-btn" style="font-size:12px; color:var(--gold-light);" onclick="restPlayer()">休息</div>
-        <div class="dpad-btn" onclick="movePlayer(1, 0)">→</div>
-        <div></div>
-        <div class="dpad-btn" onclick="movePlayer(0, 1)">↓</div>
-        <div></div>
-      </div>
-
-      <div class="action-pad">
-        <div class="action-row">
-          <div class="act-btn act-pot" onclick="usePotion()">
-            <span>✚ 治癒藥水</span>
-            <span id="btn-pot-count" style="font-size:11px; color:#aff5b4;">剩餘 10</span>
-          </div>
-          <div class="act-btn act-skill" onclick="useSkill()">
-            <span id="btn-skill-name">✧ 衝擊之暈</span>
-            <span id="btn-skill-cost" style="font-size:11px; color:#a5d6ff;">MP 12</span>
-          </div>
-        </div>
-        <div class="act-btn act-atk" onclick="attackAction()">⚔️ 攻擊 / 探索互動</div>
-      </div>
+    <div class="auto-circle" id="btn-auto" onclick="toggleAuto()">
+      <span>AUTO</span>
+      <span id="auto-status" style="font-size:0.65rem;">OFF</span>
     </div>
   </div>
 
-  <!-- ================= 彈窗：背包與強化 ================= -->
-  <div id="modal-bag" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>🎒 冒險者背包 & 村莊補給</h3>
-        <div class="btn btn-small" onclick="closeModal('modal-bag')">關閉 ✕</div>
-      </div>
-      <div class="modal-body" id="bag-content"></div>
-    </div>
-  </div>
-
-  <!-- ================= 彈窗：地圖傳送 ================= -->
-  <div id="modal-zone" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>🗺️ 說話之島傳送師</h3>
-        <div class="btn btn-small" onclick="closeModal('modal-zone')">關閉 ✕</div>
-      </div>
-      <div class="modal-body" id="zone-content"></div>
-    </div>
-  </div>
-
-<script>
-const STORAGE_KEY = 'lineage_talking_island_save_v1';
-
-const CLASS_CONFIG = {
-  '騎士': { icon: '♜', hpBase: 120, mpBase: 40, atkBonus: 4, skill: '衝擊之暈', mpCost: 12, skillMult: 2.2 },
-  '王族': { icon: '♚', hpBase: 100, mpBase: 60, atkBonus: 3, skill: '王者之劍', mpCost: 15, skillMult: 2.0 },
-  '妖精': { icon: '🏹', hpBase: 95,  mpBase: 75, atkBonus: 3, skill: '三重矢',   mpCost: 14, skillMult: 2.3 },
-  '法師': { icon: '🪄', hpBase: 80,  mpBase: 110,atkBonus: 2, skill: '極道落雷', mpCost: 18, skillMult: 2.8 }
-};
-
-const ZONES = [
-  {
-    id: 0, name: '01 說話之島村莊 (安全區)', minLv: 1, bg: '#1c241d', isSafe: true,
-    monsters: []
-  },
-  {
-    id: 1, name: '02 新手之境 (妖魔出沒)', minLv: 1, bg: '#162116', isSafe: false,
-    monsters: [
-      { name: '木頭人', emoji: '🪵', hp: 35, maxHp: 35, atk: 5, exp: 18, gold: 15 },
-      { name: '妖魔', emoji: '👺', hp: 50, maxHp: 50, atk: 8, exp: 28, gold: 25 },
-      { name: '侏儒', emoji: '⛏️', hp: 65, maxHp: 65, atk: 10, exp: 35, gold: 35 }
-    ]
-  },
-  {
-    id: 2, name: '03 冒險洞窟一樓', minLv: 3, bg: '#1a1824', isSafe: false,
-    monsters: [
-      { name: '骷髏', emoji: '💀', hp: 110, maxHp: 110, atk: 16, exp: 65, gold: 70 },
-      { name: '殭屍', emoji: '🧟', hp: 140, maxHp: 140, atk: 20, exp: 85, gold: 90 },
-      { name: '史萊姆', emoji: '🟢', hp: 95, maxHp: 95, atk: 14, exp: 55, gold: 60 }
-    ]
-  },
-  {
-    id: 3, name: '04 歐瑞雪壁 (高階區域)', minLv: 6, bg: '#18242e', isSafe: false,
-    monsters: [
-      { name: '雪怪', emoji: '🦍', hp: 260, maxHp: 260, atk: 34, exp: 180, gold: 220 },
-      { name: '冰原狼人', emoji: '🐺', hp: 220, maxHp: 220, atk: 30, exp: 150, gold: 180 },
-      { name: '克特 (BOSS)', emoji: '⚔️', hp: 550, maxHp: 550, atk: 52, exp: 600, gold: 1000 }
-    ]
-  }
-];
-
-let gameState = {
-  characters: [],
-  selectedCharIndex: -1
-};
-
-let activeChar = null;
-let currentZoneId = 1;
-let playerPos = { x: 5, y: 5 };
-let mapEntities = [];
-let targetMonster = null;
-
-let createState = {
-  charClass: '騎士',
-  gender: '男性',
-  diceCount: 1,
-  stats: { 力量: 16, 敏捷: 12, 體質: 15, 精神: 10, 智力: 10, 魅力: 12 }
-};
-
-function loadSave() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
-    try {
-      gameState = JSON.parse(raw);
-    } catch (e) {
-      console.error('存檔解析失敗', e);
-    }
-  }
-}
-
-function saveGame() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
-}
-
-function switchScreen(screenId) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screenId).classList.add('active');
-}
-
-function handleLogin() {
-  const acc = document.getElementById('login-acc').value.trim();
-  if (!acc) {
-    alert('請輸入冒險者帳號');
-    return;
-  }
-  loadSave();
-  renderCharSelect();
-  switchScreen('screen-select');
-}
-
-function renderCharSelect() {
-  const container = document.getElementById('char-list-container');
-  const detailBox = document.getElementById('selected-char-detail');
-  container.innerHTML = '';
-
-  if (gameState.characters.length === 0) {
-    gameState.selectedCharIndex = -1;
-    detailBox.innerHTML = '<div style="color:var(--text-muted); text-align:center;">目前沒有角色，請先建立角色。</div>';
-    return;
-  }
-
-  if (gameState.selectedCharIndex < 0 || gameState.selectedCharIndex >= gameState.characters.length) {
-    gameState.selectedCharIndex = 0;
-  }
-
-  gameState.characters.forEach((c, idx) => {
-    const isSel = idx === gameState.selectedCharIndex;
-    const div = document.createElement('div');
-    div.className = `char-slot ${isSel ? 'selected' : ''}`;
-    div.onclick = () => {
-      gameState.selectedCharIndex = idx;
-      renderCharSelect();
-    };
-    const zoneShort = ZONES[c.zoneId || 1].name.split(' ')[1] || '說話之島';
-    div.innerHTML = `
-      <div>
-        <strong style="color:var(--gold-light); font-size:16px;">${CLASS_CONFIG[c.charClass].icon} ${c.name}</strong>
-        <div style="font-size:12px; color:var(--text-muted);">${c.charClass} · ${c.gender}</div>
-      </div>
-      <div style="text-align:right;">
-        <span style="color:#fff; font-weight:bold;">Lv.${c.lv}</span>
-        <div style="font-size:11px; color:var(--gold-light);">${zoneShort}</div>
-      </div>
-    `;
-    container.appendChild(div);
-  });
-
-  const sel = gameState.characters[gameState.selectedCharIndex];
-  const selZoneShort = ZONES[sel.zoneId || 1].name.split(' ')[1] || '說話之島';
-  detailBox.innerHTML = `
-    <div style="font-weight:bold; color:var(--gold-light); border-bottom:1px solid #30363d; padding-bottom:6px;">
-      角色狀態總覽
-    </div>
-    <div class="char-info-grid">
-      <div>職業：<strong>${sel.charClass}</strong></div>
-      <div>等級：<strong>Lv.${sel.lv}</strong></div>
-      <div>生命：<strong>${sel.hp} / ${sel.maxHp}</strong></div>
-      <div>魔力：<strong>${sel.mp} / ${sel.maxMp}</strong></div>
-      <div>金幣：<strong>${sel.gold}</strong></div>
-      <div>地區：<strong>${selZoneShort}</strong></div>
-    </div>
-  `;
-}
-
-function deleteSelectedChar() {
-  if (gameState.selectedCharIndex < 0) return;
-  const c = gameState.characters[gameState.selectedCharIndex];
-  if (confirm(`確定要刪除角色「${c.name}」嗎？此操作無法復原。`)) {
-    gameState.characters.splice(gameState.selectedCharIndex, 1);
-    gameState.selectedCharIndex = gameState.characters.length > 0 ? 0 : -1;
-    saveGame();
-    renderCharSelect();
-  }
-}
-
-function openCreateScreen() {
-  if (gameState.characters.length >= 4) {
-    alert('最多只能建立 4 個角色！');
-    return;
-  }
-  createState.diceCount = 0;
-  document.getElementById('create-name').value = '';
-  rollStats();
-  switchScreen('screen-create');
-}
-
-function selectClass(cls, el) {
-  createState.charClass = cls;
-  document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function selectGender(g, el) {
-  createState.gender = g;
-  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function rollStats() {
-  createState.diceCount++;
-  document.getElementById('dice-count').innerText = createState.diceCount;
-
-  const keys = ['力量', '敏捷', '體質', '精神', '智力', '魅力'];
-  let vals = [8, 8, 8, 8, 8, 8];
-  let rem = 75 - 48;
-
-  while (rem > 0) {
-    const r = Math.floor(Math.random() * 6);
-    if (vals[r] < 20) {
-      vals[r]++;
-      rem--;
-    }
-  }
-
-  const preview = document.getElementById('stats-preview');
-  preview.innerHTML = '';
-  keys.forEach((k, i) => {
-    createState.stats[k] = vals[i];
-    preview.innerHTML += `
-      <div class="stat-row">
-        <span>${k}</span>
-        <strong style="color:${vals[i] >= 18 ? 'var(--gold-light)' : '#fff'}">${vals[i]}</strong>
-      </div>
-    `;
-  });
-}
-
-function confirmCreateChar() {
-  const name = document.getElementById('create-name').value.trim();
-  if (!name) {
-    alert('請輸入角色名稱！');
-    return;
-  }
-  const cfg = CLASS_CONFIG[createState.charClass];
-  const maxHp = cfg.hpBase + createState.stats['體質'] * 3;
-  const maxMp = cfg.mpBase + createState.stats['精神'] * 2;
-
-  const newChar = {
-    name,
-    charClass: createState.charClass,
-    gender: createState.gender,
-    lv: 1,
-    exp: 0,
-    maxExp: 100,
-    hp: maxHp,
-    maxHp: maxHp,
-    mp: maxMp,
-    maxMp: maxMp,
-    stats: { ...createState.stats },
-    gold: 200,
-    potions: 10,
-    weaponLv: 0,
-    armorLv: 0,
-    zoneId: 1
-  };
-
-  gameState.characters.push(newChar);
-  gameState.selectedCharIndex = gameState.characters.length - 1;
-  saveGame();
-  renderCharSelect();
-  switchScreen('screen-select');
-}
-
-function enterGame() {
-  if (gameState.selectedCharIndex < 0) {
-    alert('請先建立或選擇一個角色！');
-    return;
-  }
-  activeChar = gameState.characters[gameState.selectedCharIndex];
-  currentZoneId = activeChar.zoneId || 1;
-  switchScreen('screen-game');
-
-  document.getElementById('combat-log').innerHTML = '';
-  addLog(`歡迎來到說話之島，冒險者【${activeChar.name}】！`, 'log-sys');
-  addLog('提示：使用左下方向鍵移動，靠近怪物後點擊右下「攻擊」戰鬥。', 'log-sys');
-
-  loadZone(currentZoneId);
-  updateHUD();
-}
-
-function exitToSelect() {
-  saveGame();
-  renderCharSelect();
-  switchScreen('screen-select');
-}
-
-function loadZone(zId) {
-  currentZoneId = zId;
-  activeChar.zoneId = zId;
-  const zone = ZONES[zId];
-  document.getElementById('zone-title').innerText = zone.name;
-  playerPos = { x: 5, y: 5 };
-  targetMonster = null;
-  spawnEntities();
-  drawMap();
-  saveGame();
-}
-
-function spawnEntities() {
-  mapEntities = [];
-  const zone = ZONES[currentZoneId];
-  if (zone.isSafe) {
-    mapEntities.push({ type: 'npc', name: '潘朵拉 (道具商)', emoji: '🧙‍♀️', x: 3, y: 3 });
-    mapEntities.push({ type: 'npc', name: '甘特 (訓練師)', emoji: '🧔', x: 7, y: 4 });
-    return;
-  }
-
-  for (let i = 0; i < 5; i++) {
-    const template = zone.monsters[Math.floor(Math.random() * zone.monsters.length)];
-    let mx, my;
-    do {
-      mx = Math.floor(Math.random() * 10);
-      my = Math.floor(Math.random() * 8);
-    } while (mx === playerPos.x && my === playerPos.y);
-
-    mapEntities.push({
-      type: 'monster',
-      ...JSON.parse(JSON.stringify(template)),
-      x: mx,
-      y: my
-    });
-  }
-}
-
-function drawMap() {
-  const canvas = document.getElementById('game-canvas');
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-  const ctx = canvas.getContext('2d');
-
-  const zone = ZONES[currentZoneId];
-  ctx.fillStyle = zone.bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  const cols = 10;
-  const rows = 8;
-  const cellW = canvas.width / cols;
-  const cellH = canvas.height / rows;
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= cols; x++) {
-    ctx.beginPath();
-    ctx.moveTo(x * cellW, 0);
-    ctx.lineTo(x * cellW, canvas.height);
-    ctx.stroke();
-  }
-  for (let y = 0; y <= rows; y++) {
-    ctx.beginPath();
-    ctx.moveTo(0, y * cellH);
-    ctx.lineTo(canvas.width, y * cellH);
-    ctx.stroke();
-  }
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  mapEntities.forEach(ent => {
-    const cx = ent.x * cellW + cellW / 2;
-    const cy = ent.y * cellH + cellH / 2;
-
-    if (targetMonster === ent) {
-      ctx.strokeStyle = '#ff4d4d';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.4, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    ctx.font = `${Math.floor(Math.min(cellW, cellH) * 0.52)}px sans-serif`;
-    ctx.fillText(ent.emoji, cx, cy);
-
-    ctx.font = '10px sans-serif';
-    ctx.fillStyle = ent.type === 'npc' ? '#56d364' : '#ffcccc';
-    ctx.fillText(ent.name, cx, cy - cellH * 0.34);
-
-    if (ent.type === 'monster') {
-      const bw = cellW * 0.7;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(cx - bw / 2, cy + cellH * 0.3, bw, 4);
-      ctx.fillStyle = '#d9383a';
-      ctx.fillRect(cx - bw / 2, cy + cellH * 0.3, bw * (ent.hp / ent.maxHp), 4);
-    }
-  });
-
-  const px = playerPos.x * cellW + cellW / 2;
-  const py = playerPos.y * cellH + cellH / 2;
-
-  ctx.fillStyle = 'rgba(229, 198, 135, 0.25)';
-  ctx.beginPath();
-  ctx.arc(px, py, Math.min(cellW, cellH) * 0.42, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.font = `${Math.floor(Math.min(cellW, cellH) * 0.56)}px sans-serif`;
-  ctx.fillText(CLASS_CONFIG[activeChar.charClass].icon, px, py);
-
-  ctx.font = 'bold 11px sans-serif';
-  ctx.fillStyle = '#e5c687';
-  ctx.fillText(activeChar.name, px, py - cellH * 0.36);
-
-  document.getElementById('coord-text').innerText = `X:${playerPos.x + 1} Y:${playerPos.y + 1}`;
-}
-
-function movePlayer(dx, dy) {
-  const nx = playerPos.x + dx;
-  const ny = playerPos.y + dy;
-  if (nx < 0 || nx >= 10 || ny < 0 || ny >= 8) return;
-
-  const hit = mapEntities.find(e => e.x === nx && e.y === ny);
-  if (hit) {
-    if (hit.type === 'npc') {
-      addLog(`【${hit.name}】：歡迎來到說話之島！點擊右上「背包」可補給藥水與強化裝備。`, 'log-loot');
-    } else {
-      targetMonster = hit;
-      addLog(`鎖定目標：【${hit.name}】 (HP: ${hit.hp}/${hit.maxHp})`, 'log-sys');
-    }
-    drawMap();
-    return;
-  }
-
-  playerPos.x = nx;
-  playerPos.y = ny;
-
-  const near = mapEntities.find(e => Math.abs(e.x - playerPos.x) <= 1 && Math.abs(e.y - playerPos.y) <= 1);
-  targetMonster = near || null;
-
-  drawMap();
-}
-
-function getPlayerAtk() {
-  const cfg = CLASS_CONFIG[activeChar.charClass];
-  return Math.floor(activeChar.stats['力量'] * 0.8 + activeChar.lv * 3 + cfg.atkBonus + activeChar.weaponLv * 4);
-}
-
-function getPlayerDef() {
-  return Math.floor(activeChar.stats['敏捷'] * 0.3 + activeChar.lv * 1 + activeChar.armorLv * 3);
-}
-
-function attackAction(isSkill = false) {
-  if (!targetMonster) {
-    targetMonster = mapEntities.find(e => Math.abs(e.x - playerPos.x) <= 1 && Math.abs(e.y - playerPos.y) <= 1);
-  }
-
-  if (!targetMonster) {
-    addLog('周圍沒有可攻擊的目標，請移動靠近怪物。', 'log-sys');
-    return;
-  }
-
-  if (targetMonster.type === 'npc') {
-    openModal('modal-bag');
-    return;
-  }
-
-  const cfg = CLASS_CONFIG[activeChar.charClass];
-  let dmg = getPlayerAtk() + Math.floor(Math.random() * 6);
-
-  if (isSkill) {
-    if (activeChar.mp < cfg.mpCost) {
-      addLog('魔力不足，無法施放技能！', 'log-sys');
-      return;
-    }
-    activeChar.mp -= cfg.mpCost;
-    dmg = Math.floor(dmg * cfg.skillMult);
-    addLog(`施放【${cfg.skill}】對 ${targetMonster.name} 造成 ${dmg} 點暴擊傷害！`, 'log-dmg');
-  } else {
-    addLog(`揮砍攻擊 ${targetMonster.name}，造成 ${dmg} 點傷害。`, 'log-dmg');
-  }
-
-  targetMonster.hp -= dmg;
-
-  if (targetMonster.hp <= 0) {
-    const dead = targetMonster;
-    mapEntities = mapEntities.filter(e => e !== dead);
-    targetMonster = null;
-
-    activeChar.exp += dead.exp;
-    activeChar.gold += dead.gold;
-    addLog(`擊敗【${dead.name}】！獲得經驗值 +${dead.exp}，金幣 +${dead.gold}。`, 'log-loot');
-
-    if (Math.random() < 0.35) {
-      activeChar.potions++;
-      addLog('戰利品：獲得「治癒藥水」x1！', 'log-loot');
-    }
-
-    checkLevelUp();
-    if (mapEntities.length === 0) {
-      addLog('區域怪物已清空，新的魔物正在聚集...', 'log-sys');
-      setTimeout(() => {
-        spawnEntities();
-        drawMap();
-      }, 600);
-    }
-  } else {
-    const mDmg = Math.max(1, targetMonster.atk - getPlayerDef() + Math.floor(Math.random() * 4));
-    activeChar.hp -= mDmg;
-    addLog(`${targetMonster.name} 反擊造成 ${mDmg} 點傷害！`, 'log-dmg');
-
-    if (activeChar.hp <= 0) {
-      activeChar.hp = Math.floor(activeChar.maxHp * 0.5);
-      activeChar.mp = Math.floor(activeChar.maxMp * 0.5);
-      addLog('你受到重傷倒下，被傳送回說話之島村莊休養！', 'log-dmg');
-      loadZone(0);
-    }
-  }
-
-  updateHUD();
-  drawMap();
-  saveGame();
-}
-
-function useSkill() {
-  attackAction(true);
-}
-
-function usePotion() {
-  if (activeChar.potions <= 0) {
-    addLog('治癒藥水已用完！請點擊右上「背包」購買補給。', 'log-sys');
-    return;
-  }
-  if (activeChar.hp >= activeChar.maxHp) {
-    addLog('生命值已滿，無需使用藥水。', 'log-sys');
-    return;
-  }
-  activeChar.potions--;
-  const heal = 45 + activeChar.lv * 10;
-  activeChar.hp = Math.min(activeChar.maxHp, activeChar.hp + heal);
-  addLog(`喝下治癒藥水，恢復了 ${heal} 點生命值！`, 'log-heal');
-  updateHUD();
-  saveGame();
-}
-
-function restPlayer() {
-  if (!ZONES[currentZoneId].isSafe && targetMonster) {
-    addLog('戰鬥警戒中無法休息！', 'log-sys');
-    return;
-  }
-  const hpRec = Math.floor(activeChar.maxHp * 0.25);
-  const mpRec = Math.floor(activeChar.maxMp * 0.3);
-  activeChar.hp = Math.min(activeChar.maxHp, activeChar.hp + hpRec);
-  activeChar.mp = Math.min(activeChar.maxMp, activeChar.mp + mpRec);
-  addLog(`原地冥想休息，恢復 HP +${hpRec}、MP +${mpRec}。`, 'log-heal');
-  updateHUD();
-  saveGame();
-}
-
-function checkLevelUp() {
-  while (activeChar.exp >= activeChar.maxExp) {
-    activeChar.exp -= activeChar.maxExp;
-    activeChar.lv++;
-    activeChar.maxExp = Math.floor(activeChar.maxExp * 1.45);
-    activeChar.maxHp += 22 + activeChar.stats['體質'];
-    activeChar.maxMp += 10 + activeChar.stats['精神'];
-    activeChar.hp = activeChar.maxHp;
-    activeChar.mp = activeChar.maxMp;
-    addLog(`🎉 恭喜升級！達到 Lv.${activeChar.lv}，生命與魔力完全恢復！`, 'log-loot');
-  }
-}
-
-function updateHUD() {
-  const cfg = CLASS_CONFIG[activeChar.charClass];
-  document.getElementById('hud-icon').innerText = cfg.icon;
-  document.getElementById('hud-name').innerText = activeChar.name;
-  document.getElementById('hud-lv').innerText = `Lv.${activeChar.lv}`;
-  document.getElementById('hud-gold').innerText = activeChar.gold;
-  document.getElementById('hud-atk').innerText = getPlayerAtk();
-  document.getElementById('hud-def').innerText = getPlayerDef();
-
-  document.getElementById('bar-hp-fill').style.width = `${(activeChar.hp / activeChar.maxHp) * 100}%`;
-  document.getElementById('bar-hp-text').innerText = `HP ${activeChar.hp} / ${activeChar.maxHp}`;
-
-  document.getElementById('bar-mp-fill').style.width = `${(activeChar.mp / activeChar.maxMp) * 100}%`;
-  document.getElementById('bar-mp-text').innerText = `MP ${activeChar.mp} / ${activeChar.maxMp}`;
-
-  document.getElementById('bar-exp-fill').style.width = `${(activeChar.exp / activeChar.maxExp) * 100}%`;
-
-  document.getElementById('btn-pot-count').innerText = `剩餘 ${activeChar.potions}`;
-  document.getElementById('btn-skill-name').innerText = `✧ ${cfg.skill}`;
-  document.getElementById('btn-skill-cost').innerText = `MP ${cfg.mpCost}`;
-}
-
-function addLog(msg, cls = '') {
-  const box = document.getElementById('combat-log');
-  const div = document.createElement('div');
-  div.className = `log-entry ${cls}`;
-  div.innerText = `▸ ${msg}`;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-}
-
-function openModal(id) {
-  if (id === 'modal-bag') renderBagModal();
-  if (id === 'modal-zone') renderZoneModal();
-  document.getElementById(id).classList.add('open');
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
-
-function renderBagModal() {
-  const wCost = (activeChar.weaponLv + 1) * 150;
-  const aCost = (activeChar.armorLv + 1) * 120;
-
-  document.getElementById('bag-content').innerHTML = `
-    <div style="margin-bottom:12px; color:var(--gold-light); font-size:15px;">
-      持有金幣：<strong>${activeChar.gold}</strong>
-    </div>
-    <div class="item-row">
-      <div>
-        <strong>✚ 治癒藥水 (持有: ${activeChar.potions})</strong>
-        <div style="font-size:12px; color:var(--text-muted);">補充 5 瓶紅水 (100 金幣)</div>
-      </div>
-      <div class="btn btn-small" onclick="buyPotions()">購買 x5</div>
-    </div>
-    <div class="item-row">
-      <div>
-        <strong>⚔️ 武器強化 (+${activeChar.weaponLv} 騎士長劍)</strong>
-        <div style="font-size:12px; color:var(--text-muted);">提升攻擊力 +4 (${wCost} 金幣)</div>
-      </div>
-      <div class="btn btn-small" onclick="upgradeEquip('weapon', ${wCost})">強化</div>
-    </div>
-    <div class="item-row">
-      <div>
-        <strong>🛡️ 防具強化 (+${activeChar.armorLv} 鋼鐵盔甲)</strong>
-        <div style="font-size:12px; color:var(--text-muted);">提升防禦力 +3 (${aCost} 金幣)</div>
-      </div>
-      <div class="btn btn-small" onclick="upgradeEquip('armor', ${aCost})">強化</div>
-    </div>
-  `;
-}
-
-function buyPotions() {
-  if (activeChar.gold < 100) {
-    alert('金幣不足 100！');
-    return;
-  }
-  activeChar.gold -= 100;
-  activeChar.potions += 5;
-  updateHUD();
-  renderBagModal();
-  saveGame();
-}
-
-function upgradeEquip(type, cost) {
-  if (activeChar.gold < cost) {
-    alert(`金幣不足 ${cost}！`);
-    return;
-  }
-  activeChar.gold -= cost;
-  if (type === 'weapon') activeChar.weaponLv++;
-  if (type === 'armor') activeChar.armorLv++;
-  addLog('✨ 裝備強化成功！戰力大幅提升！', 'log-loot');
-  updateHUD();
-  renderBagModal();
-  saveGame();
-}
-
-function renderZoneModal() {
-  const container = document.getElementById('zone-content');
-  container.innerHTML = '';
-  ZONES.forEach(z => {
-    const canEnter = activeChar.lv >= z.minLv;
-    container.innerHTML += `
-      <div class="item-row">
-        <div>
-          <strong style="color:${canEnter ? 'var(--gold-light)' : '#666'}">${z.name}</strong>
-          <div style="font-size:12px; color:var(--text-muted);">建議等級：Lv.${z.minLv}</div>
-        </div>
-        <button class="btn btn-small" ${canEnter ? '' : 'disabled'} onclick="teleportZone(${z.id})">
-          ${currentZoneId === z.id ? '目前位置' : '傳送'}
-        </button>
-      </div>
-    `;
-  });
-}
-
-function teleportZone(zId) {
-  closeModal('modal-zone');
-  loadZone(zId);
-  addLog(`傳送至【${ZONES[zId].name}】。`, 'log-sys');
-}
-
-window.addEventListener('resize', () => {
-  if (document.getElementById('screen-game').classList.contains('active')) {
-    drawMap();
-  }
-});
-</script>
-</body>
-</html>
+  <div class="log-box" id="log-box"></div>
+
+  <div class="assist-modal" id="assist-modal">
+    <div class="assist-header">
+      <h2>⚙️ 輔助系統</h2>
