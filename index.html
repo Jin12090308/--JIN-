@@ -12,13 +12,11 @@
   }
   * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; display: flex; justify-content: center; min-height: 100vh; }
-  #app { width: 100%; max-width: 520px; background: var(--panel); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 100vh; }
-  .screen { display: none; flex-direction: column; flex: 1; padding: 14px; }
-  .screen.active { display: flex; }
+  #app { width: 100%; max-width: 520px; background: var(--panel); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 100vh; padding: 12px; }
   h1, h2, h3 { margin: 0 0 8px 0; color: var(--gold); letter-spacing: 1px; }
-  .title-banner { text-align: center; padding: 20px 10px; background: radial-gradient(circle, #2c2112 0%, #090b10 100%); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; }
+  .banner { text-align: center; padding: 20px 10px; background: radial-gradient(circle, #2c2112 0%, #090b10 100%); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
   .card { background: var(--panel-light); border: 1px solid var(--border); border-radius: 8px; padding: 11px; margin-bottom: 9px; }
-  .btn { background: linear-gradient(180deg, #4d3c20 0%, #2a2010 100%); color: var(--gold-light); border: 1px solid var(--gold); padding: 9px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; text-align: center; }
+  .btn { background: linear-gradient(180deg, #4d3c20 0%, #2a2010 100%); color: var(--gold-light); border: 1px solid var(--gold); padding: 9px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; text-align: center; }
   .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-sm { padding: 5px 8px; font-size: 12px; }
@@ -26,107 +24,102 @@
   .btn-active { background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 100%); border-color: #63b3ed; color: #fff; }
   .btn-claim { background: linear-gradient(180deg, #2f855a 0%, #1c4532 100%); border-color: #68d391; color: #fff; }
   input, select { width: 100%; padding: 9px; background: #0d1017; border: 1px solid var(--border); color: #fff; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #262e3d; font-size: 13px; }
-  .bar-wrap { background: #080a0e; height: 14px; border-radius: 7px; overflow: hidden; border: 1px solid #2d3748; position: relative; margin: 3px 0; }
-  .bar-fill { height: 100%; transition: width 0.2s; }
-  .bar-text { position: absolute; inset: 0; text-align: center; font-size: 10px; line-height: 13px; font-weight: bold; text-shadow: 1px 1px 1px #000; }
-  .hud-top { background: #0e1118; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-  .arena { position: relative; height: 175px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 9px; }
-  .arena-entities { display: flex; justify-content: space-around; align-items: center; flex: 1; }
-  .entity-box { text-align: center; width: 45%; position: relative; }
-  .sprite { font-size: 40px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); }
-  .hit-anim { animation: shake 0.2s; }
-  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-  .dmg-float { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; animation: floatUp 0.7s forwards; pointer-events: none; white-space: nowrap; }
-  @keyframes floatUp { 0%{opacity:1; top:0} 100%{opacity:0; top:-26px} }
-  .log-box { height: 100px; overflow-y: auto; background: #080a0e; border: 1px solid #262c3a; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.45; margin-bottom: 7px; }
-  .c-gold { color: #f6e05e; } .c-rare { color: #63b3ed; } .c-hero { color: #fc8181; } .c-sys { color: #68d391; }
-  .nav-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: auto; padding-top: 5px; }
-  .nav-tabs .btn { padding: 7px 1px; font-size: 11px; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; padding: 12px; }
-  .modal.active { display: flex; }
-  .modal-content { background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; width: 100%; max-width: 490px; max-height: 86vh; overflow-y: auto; padding: 14px; }
-  .badge { display: inline-block; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: bold; }
-  .grade-一般 { background: #4a5568; } .grade-高級 { background: #2f855a; } .grade-稀有 { background: #2b6cb0; }
-  .grade-英雄 { background: #c53030; } .grade-傳說 { background: #6b46c1; } .grade-神話 { background: #d69e2e; color: #000; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .g7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #262e3d; font-size: 13px; }
+  .bar { background: #080a0e; height: 14px; border-radius: 7px; overflow: hidden; border: 1px solid #2d3748; position: relative; margin: 3px 0; }
+  .fill { height: 100%; transition: width 0.2s; }
+  .btxt { position: absolute; inset: 0; text-align: center; font-size: 10px; line-height: 13px; font-weight: bold; text-shadow: 1px 1px 1px #000; }
+  .arena { position: relative; height: 165px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px; }
+  .entities { display: flex; justify-content: space-around; align-items: center; flex: 1; }
+  .ebox { text-align: center; width: 45%; position: relative; }
+  .sprite { font-size: 40px; }
+  .shake { animation: shk 0.2s; }
+  @keyframes shk { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .float { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 13px; text-shadow: 1px 1px 2px #000; animation: fup 0.7s forwards; pointer-events: none; white-space: nowrap; }
+  @keyframes fup { 0%{opacity:1; top:0} 100%{opacity:0; top:-24px} }
+  .log { height: 105px; overflow-y: auto; background: #080a0e; border: 1px solid #262c3a; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.45; margin-bottom: 7px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; display: flex; justify-content: center; align-items: center; padding: 12px; }
+  .mbody { background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; width: 100%; max-width: 490px; max-height: 86vh; overflow-y: auto; padding: 14px; }
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="scr-login" class="screen active">
-    <div class="title-banner">
-      <div style="font-size:11px;color:var(--muted);">LINEAGE W × LINEAGE M · OFFLINE</div>
-      <h1 style="font-size:24px;margin:6px 0;">天堂W×M：亞丁遠征</h1>
-      <div style="font-size:12px;color:var(--gold-light);">離線完整版 · 每日10任務 · 每日免費100抽</div>
-    </div>
-    <div class="card">
-      <label style="font-size:12px;color:var(--muted);">冒險者帳號 (輸入任意文字即可)</label>
-      <input type="text" id="login-acc" value="aden_hero">
-      <label style="font-size:12px;color:var(--muted);">密碼 (輸入任意文字即可)</label>
-      <input type="password" id="login-pwd" value="00000000">
-      <button type="button" class="btn" style="width:100%;" onclick="handleLogin()">進入亞丁世界</button>
-    </div>
-    <div class="card" style="font-size:12px;color:var(--muted);line-height:1.6;">
-      <strong style="color:var(--gold);">核心系統：</strong><br>
-      • <b>七大職業：</b>王族、騎士、妖精、法師、黑妖、槍手、<b>聖騎士</b><br>
-      • <b>聖騎士專屬：</b>敏捷加成傷害、精神護盾 <code>(初始精神+等級)×等級/2</code><br>
-      • <b>每日 06:00 重置：</b>10個任務(單10鑽、全解100鑽) + 免費50變身卷與50娃娃卷
-    </div>
-  </div>
+<div id="app"></div>
+<script>
+const CLASSES = {
+  royal: { name: '王族', icon: '👑', baseHp: 110, baseMp: 40, hpLv: 14, mpLv: 5, skillMp: 12, skillMult: 1.65, desc: '亞丁領導者，均衡近戰與命中加成，技能「王者之劍」。' },
+  knight: { name: '騎士', icon: '🛡️', baseHp: 140, baseMp: 25, hpLv: 18, mpLv: 3, skillMp: 10, skillMult: 1.85, desc: '最高血量與防禦，技能「衝擊之暈」可暈眩怪物 1 回合。' },
+  elf: { name: '妖精', icon: '🏹', baseHp: 95, baseMp: 55, hpLv: 11, mpLv: 7, skillMp: 14, skillMult: 2.1, desc: '敏捷遠程射手，技能「三重矢」連射三箭造成高傷。' },
+  wizard: { name: '法師', icon: '🔮', baseHp: 80, baseMp: 90, hpLv: 9, mpLv: 12, skillMp: 22, skillMult: 2.6, desc: '智力提供高額魔攻與回魔，技能「究極光裂術」。' },
+  darkelf: { name: '黑妖', icon: '🗡️', baseHp: 105, baseMp: 45, hpLv: 13, mpLv: 6, skillMp: 14, skillMult: 2.25, desc: '高爆擊暗影刺客，力敏雙加成近戰爆發。' },
+  gunslinger: { name: '槍手', icon: '🔫', baseHp: 100, baseMp: 50, hpLv: 12, mpLv: 6, skillMp: 15, skillMult: 2.15, desc: '火器專家，敏捷提供穩定遠程穿透傷害。' },
+  paladin: { name: '聖騎士', icon: '⚜️', baseHp: 125, baseMp: 60, hpLv: 15, mpLv: 8, skillMp: 15, skillMult: 1.95, desc: '敏捷(DEX)加成傷害、精神(WIS)轉化聖光護盾，上限=(初始精神+等級)×等級/2，攻擊自動回盾！' }
+};
+const STAT_KEYS = ['STR', 'DEX', 'CON', 'INT', 'WIS'];
+const STAT_NAMES = { STR: '力量 STR', DEX: '敏捷 DEX', CON: '體質 CON', INT: '智力 INT', WIS: '精神 WIS' };
 
-  <div id="scr-select" class="screen">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2>選擇角色</h2>
-      <button type="button" class="btn btn-sm" onclick="switchScreen('scr-login')">登出</button>
-    </div>
-    <div id="char-slot-container" class="card" style="min-height:140px;"></div>
-    <div class="grid-2">
-      <button type="button" class="btn" id="btn-enter-game" onclick="enterGame(false)" disabled>進入遊戲</button>
-      <button type="button" class="btn" id="btn-go-create" onclick="initCreateScreen()">建立角色</button>
-    </div>
-    <button type="button" class="btn btn-danger" id="btn-del-char" style="margin-top:8px;" onclick="deleteCharacter()" disabled>刪除角色</button>
-  </div>
+const ITEMS_DB = {
+  red_pot: { name: '治癒藥水(紅水)', type: 'consumable', price: 30, heal: 60, desc: '恢復 60 HP' },
+  orange_pot: { name: '強力治癒藥水(澄水)', type: 'consumable', price: 120, heal: 150, desc: '恢復 150 HP' },
+  green_pot: { name: '自我加速藥水(綠水)', type: 'buff_spd', price: 200, desc: '30回合傷害+15%' },
+  scroll_wpn: { name: '對武器施法的卷軸', type: 'scroll_w', price: 2500, desc: '強化武器 (+1)，安定值 6' },
+  scroll_arm: { name: '對盔甲施法的卷軸', type: 'scroll_a', price: 1800, desc: '強化防具 (+1)，安定值 4' },
+  mat_leather: { name: '高級皮革', type: 'mat', price: 50, desc: '製作材料' },
+  mat_iron: { name: '鋼鐵塊', type: 'mat', price: 80, desc: '鍛造材料' },
+  mat_gem: { name: '魔物的精髓', type: 'mat', price: 150, desc: '高階結晶材料' },
+  w_dagger: { name: '瑟魯基之劍', type: 'weapon', atk: 12, safe: 6 },
+  w_bow: { name: '赤焰之弓', type: 'weapon', atk: 13, safe: 6 },
+  w_staff: { name: '力量魔法杖', type: 'weapon', atk: 11, matk: 8, safe: 6 },
+  w_claw: { name: '黑暗雙刀', type: 'weapon', atk: 15, safe: 6 },
+  w_rifle: { name: '獵魔者步槍', type: 'weapon', atk: 15, safe: 6 },
+  w_katana: { name: '日本刀', type: 'weapon', atk: 19, safe: 6 },
+  w_dk_sword: { name: '死亡騎士的烈炎之劍', type: 'weapon', atk: 32, safe: 6 },
+  a_leather: { name: '銀釘皮甲', type: 'armor', ac: 5, mr: 2, safe: 4 },
+  a_plate: { name: '金屬盔甲', type: 'armor', ac: 9, mr: 4, safe: 4 },
+  a_dk_armor: { name: '死亡騎士盔甲', type: 'armor', ac: 17, mr: 10, safe: 4 }
+};
 
-  <div id="scr-create" class="screen">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2>建立角色</h2>
-      <button type="button" class="btn btn-sm" onclick="switchScreen('scr-select')">返回</button>
-    </div>
-    <div class="card">
-      <label style="font-size:12px;color:var(--muted);">選擇職業</label>
-      <div class="grid-4" id="class-selector" style="margin-bottom:8px;"></div>
-      <div id="class-desc" style="font-size:12px;background:#0d1017;padding:8px;border-radius:6px;margin-bottom:8px;line-height:1.45;"></div>
-      <label style="font-size:12px;color:var(--muted);">角色名稱</label>
-      <input type="text" id="create-name" maxlength="10" value="亞丁聖騎士">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:12px;color:var(--gold);">能力值擲骰 (總和 75 / 單項 7~20)</span>
-        <button type="button" class="btn btn-sm" onclick="rollStats()">🎲 重新擲骰</button>
-      </div>
-      <div id="dice-stats-box"></div>
-    </div>
-    <button type="button" class="btn" style="width:100%;" onclick="confirmCreateChar()">完成創角並領取每日100抽</button>
-  </div>
+const RECIPES = [
+  { id: 'r1', target: 'scroll_wpn', req: { mat_iron: 5, mat_gem: 3, adena: 1000 } },
+  { id: 'r2', target: 'scroll_arm', req: { mat_leather: 5, mat_gem: 2, adena: 800 } },
+  { id: 'r3', target: 'w_katana', req: { mat_iron: 15, mat_gem: 8, adena: 5000 } },
+  { id: 'r4', target: 'a_plate', req: { mat_iron: 12, mat_leather: 10, adena: 4000 } },
+  { id: 'r5', target: 'w_dk_sword', req: { mat_iron: 40, mat_gem: 25, adena: 30000 } }
+];
 
-  <div id="scr-game" class="screen" style="padding:0;">
-    <div class="hud-top">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <span id="hud-name" style="font-weight:bold;color:var(--gold);font-size:14px;"></span>
-          <span id="hud-class-lv" style="font-size:12px;color:var(--muted);margin-left:5px;"></span>
-        </div>
-        <div style="font-size:12px;">
-          <span style="color:#f6e05e;">💰<span id="hud-adena">0</span></span>
-          <span style="color:#63b3ed;margin-left:6px;">💎<span id="hud-dia">0</span></span>
-        </div>
-      </div>
-      <div style="margin-top:5px;">
-        <div class="bar-wrap"><div id="bar-hp" class="bar-fill" style="background:var(--hp);width:100%;"></div><div id="txt-hp" class="bar-text">HP</div></div>
-        <div id="wrap-shield" class="bar-wrap" style="display:none;"><div id="bar-shield" class="bar-fill" style="background:var(--shield);width:100%;"></div><div id="txt-shield" class="bar-text">聖光護盾</div></div>
-        <div class="bar-wrap"><div id="bar-mp" class="bar-fill" style="background:var(--mp);width:100%;"></div><div id="txt-mp" class="bar-text">MP</div></div>
-        <div class="bar-wrap" style="height:11px;"><div id="bar-exp" class="bar-fill" style="background:var(--exp);width:0%;"></div><div id="txt-exp" class="bar-text" style="font-size:9px;line-height:10px;">EXP</div></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px;">
-        <span id="hud-buffs">變身:無 | 娃娃:無</span>
+const MORPHS_DB = [
+  { id: 'm1', name: '妖魔巡守', grade: '一般', atk: 2, icon: '👹' },
+  { id: 'm2', name: '銀光騎士', grade: '高級', atk: 5, icon: '🗡️' },
+  { id: 'm3', name: '警衛(矛)', grade: '高級', atk: 6, icon: '🔱' },
+  { id: 'm4', name: '黃金騎士', grade: '稀有', atk: 10, icon: '🏅' },
+  { id: 'm5', name: '黑暗巡守', grade: '稀有', atk: 11, icon: '🏹' },
+  { id: 'm6', name: '真死亡騎士', grade: '英雄', atk: 18, icon: '💀' },
+  { id: 'm7', name: '屠龍者', grade: '傳說', atk: 30, icon: '🐉' },
+  { id: 'm8', name: '神話哈爾巴斯', grade: '神話', atk: 48, icon: '👑' }
+];
+
+const DOLLS_DB = [
+  { id: 'd1', name: '木刻人偶', grade: '一般', exp: 0.1, dmg: 1, ac: 1 },
+  { id: 'd2', name: '史巴托娃娃', grade: '高級', exp: 0.2, dmg: 3, ac: 2 },
+  { id: 'd3', name: '長老娃娃', grade: '高級', exp: 0.22, dmg: 4, ac: 2 },
+  { id: 'd4', name: '思克巴女皇', grade: '稀有', exp: 0.35, dmg: 6, ac: 4 },
+  { id: 'd5', name: '巨人娃娃', grade: '稀有', exp: 0.38, dmg: 7, ac: 5 },
+  { id: 'd6', name: '鐮刀死神', grade: '英雄', exp: 0.65, dmg: 12, ac: 8 },
+  { id: 'd7', name: '安塔瑞斯', grade: '傳說', exp: 1.0, dmg: 20, ac: 14 },
+  { id: 'd8', name: '神話吉爾塔斯', grade: '神話', exp: 1.5, dmg: 35, ac: 22 }
+];
+
+const MAPS = [
+  { name: '01. 說話之島 (Lv.1~15)', bg: '#18241d', mobs: [
+    { name: '妖魔', lv: 2, hp: 55, atk: 8, ac: 1, exp: 20, minA: 25, maxA: 45, dia: 0, boss: false, icon: '👺', drops: [['mat_leather', 0.4], ['red_pot', 0.3]] },
+    { name: '狼人', lv: 6, hp: 130, atk: 16, ac: 3, exp: 48, minA: 60, maxA: 110, dia: 0, boss: false, icon: '🐺', drops: [['mat_leather', 0.5], ['w_dagger', 0.04], ['scroll_arm', 0.03]] },
+    { name: '【BOSS】巴風特', lv: 15, hp: 650, atk: 42, ac: 8, exp: 300, minA: 400, maxA: 750, dia: 30, boss: true, icon: '🐐', drops: [['scroll_wpn', 0.35], ['w_katana', 0.12], ['mat_gem', 0.8]] }
+  ]},
+  { name: '02. 古魯丁地監 (Lv.15~30)', bg: '#1b1726', mobs: [
+    { name: '骷髏弓箭手', lv: 18, hp: 320, atk: 34, ac: 6, exp: 105, minA: 140, maxA: 240, dia: 0, boss: false, icon: '💀', drops: [['mat_iron', 0.45], ['a_leather', 0.06], ['scroll_arm', 0.05]] },
+    { name: '食屍鬼', lv: 24, hp: 520, atk: 48, ac: 9, exp: 170, minA: 230, maxA: 380, dia: 0, boss: false, icon: '🧟', drops: [['mat_gem', 0.3], ['scroll_wpn', 0.05], ['orange_pot', 0.25]] },
+    { name: '【BOSS】死亡騎士', lv: 30, hp: 1800, atk: 88, ac: 16, exp: 1050, minA: 1500, maxA: 2800, dia: 80, boss: true, icon: '⚔️', drops: [['w_dk_sword', 0.08], ['a_dk_armor', 0.08], ['scroll_wpn', 0.5]] }
+  ]},
