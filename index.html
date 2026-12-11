@@ -5,74 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>天堂W 離線典藏版｜Lineage W Offline</title>
+<title>天堂W 離線網頁版｜說話之島・聖騎士降臨</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; margin: 0; padding: 0; }
-  body { background: #090807; color: #e8dcc4; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
+  body { background: #070709; color: #e8dcc4; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
   canvas { display: block; width: 100%; height: 100%; }
 
-  /* 通用視窗與按鈕 */
-  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #241b13 0%, #070605 100%); z-index: 30; padding: 14px; overflow-y: auto; }
+  /* 登入與創角畫面 */
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #241911 0%, #070606 100%); z-index: 20; padding: 16px; overflow-y: auto; }
   .hidden { display: none !important; }
-  .panel { background: rgba(18, 14, 11, 0.96); border: 2px solid #9c7a44; box-shadow: 0 0 25px rgba(0,0,0,0.95), inset 0 0 12px rgba(156, 122, 68, 0.25); border-radius: 6px; padding: 16px; width: 100%; max-width: 440px; }
-  h1 { color: #f5c767; text-shadow: 0 2px 8px #000; font-size: 24px; text-align: center; margin-bottom: 4px; letter-spacing: 2px; }
-  .subtitle { color: #a89578; font-size: 12px; text-align: center; margin-bottom: 12px; }
+  .panel { background: rgba(18, 14, 11, 0.96); border: 2px solid #9c7a3c; box-shadow: 0 0 25px rgba(0,0,0,0.95), inset 0 0 12px rgba(156, 122, 60, 0.25); border-radius: 6px; padding: 16px; width: 100%; max-width: 440px; }
+  h1 { color: #f7c968; text-shadow: 0 2px 8px #000; font-size: 24px; text-align: center; margin-bottom: 4px; letter-spacing: 2px; }
+  .subtitle { color: #a89474; font-size: 12px; text-align: center; margin-bottom: 14px; }
 
-  input { width: 100%; padding: 9px; margin: 4px 0 10px; background: #110e0b; border: 1px solid #6e562e; color: #f5e6c8; border-radius: 4px; font-size: 14px; }
-  button { background: linear-gradient(180deg, #5e4724 0%, #332410 100%); color: #fce3a6; border: 1px solid #9c7b43; padding: 8px 12px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; text-shadow: 1px 1px 2px #000; }
+  input, select { width: 100%; padding: 9px; margin: 4px 0 10px; background: #0e0b09; border: 1px solid #6e542a; color: #f5e6c8; border-radius: 4px; font-size: 14px; }
+  button { background: linear-gradient(180deg, #5c4420 0%, #33240f 100%); color: #fce3a6; border: 1px solid #9c7a3c; padding: 8px 12px; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; text-shadow: 1px 1px 2px #000; }
   button:active { transform: scale(0.96); }
-  button.primary { width: 100%; background: linear-gradient(180deg, #94251a 0%, #4f100a 100%); border-color: #d95b4e; color: #fff; font-size: 15px; padding: 10px; margin-top: 6px; }
+  button.primary { width: 100%; background: linear-gradient(180deg, #962519 0%, #4d0f09 100%); border-color: #db5a4c; color: #fff; padding: 11px; margin-top: 8px; }
 
-  /* 創角區 */
-  .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
-  .class-btn { padding: 8px 2px; font-size: 12px; text-align: center; background: #1a140f; border: 1px solid #594524; border-radius: 4px; cursor: pointer; }
-  .class-btn.active { border-color: #ffd06b; background: #4d3615; color: #fff; box-shadow: 0 0 8px rgba(255, 208, 107, 0.4); }
-  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-bottom: 1px solid #292017; font-size: 12px; }
-  .stat-ctrl button { padding: 2px 7px; font-size: 12px; margin: 0 3px; }
-  .stat-bonus { color: #70d6ff; font-size: 11px; }
+  /* 創角職業與配點 */
+  .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+  .class-btn { padding: 7px 2px; font-size: 12px; text-align: center; background: #19130e; border: 1px solid #594322; cursor: pointer; border-radius: 4px; }
+  .class-btn.active { border-color: #ffd06b; background: #4a3414; color: #fff; font-weight: bold; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px; border-bottom: 1px solid #292016; font-size: 13px; }
+  .stat-ctrl { display: flex; align-items: center; gap: 6px; }
+  .stat-ctrl button { padding: 2px 8px; font-size: 13px; }
+  .bonus-tag { font-size: 11px; color: #6be875; }
 
-  /* 遊戲主畫面 HUD */
+  /* 遊戲主介面 HUD */
   #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
   .hud-top { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-  .status-box { background: rgba(14, 11, 8, 0.88); border: 1px solid #8a6b38; padding: 7px 9px; border-radius: 5px; pointer-events: auto; min-width: 205px; }
+  .status-box { background: rgba(14, 11, 8, 0.88); border: 1px solid #7a5e30; padding: 7px 9px; border-radius: 5px; pointer-events: auto; min-width: 195px; }
   .char-title { font-size: 13px; font-weight: bold; color: #ffd67a; margin-bottom: 4px; display: flex; justify-content: space-between; }
-  .bar-wrap { width: 100%; height: 11px; background: #1c1815; border: 1px solid #4a3b26; margin-bottom: 3px; position: relative; border-radius: 2px; overflow: hidden; }
+  .bar-wrap { width: 100%; height: 11px; background: #1a1613; border: 1px solid #4a3b26; margin-bottom: 3px; position: relative; border-radius: 2px; overflow: hidden; }
   .bar-fill { height: 100%; transition: width 0.12s; }
-  .hp-fill { background: linear-gradient(90deg, #8f1616, #e62e2e); }
-  .mp-fill { background: linear-gradient(90deg, #16488f, #2e86e6); }
-  .sp-fill { background: linear-gradient(90deg, #a88214, #ffd24c); }
+  .hp-fill { background: linear-gradient(90deg, #8f1616, #e32b2b); }
+  .mp-fill { background: linear-gradient(90deg, #16488f, #2b7de0); }
+  .sp-fill { background: linear-gradient(90deg, #9e7b14, #f7ca44); }
   .bar-text { position: absolute; inset: 0; font-size: 9px; line-height: 10px; text-align: center; color: #fff; text-shadow: 1px 1px 1px #000; }
   .info-line { font-size: 11px; color: #cbb994; display: flex; justify-content: space-between; margin-top: 2px; }
 
-  /* 右上功能選單 */
-  .top-btns { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 230px; pointer-events: auto; }
+  /* 右上清單選單 */
+  .menu-wrap { pointer-events: auto; display: flex; flex-direction: column; align-items: flex-end; }
+  .top-btns { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 220px; }
   .mini-btn { padding: 5px 7px; font-size: 11px; background: rgba(28, 21, 14, 0.92); border: 1px solid #8a6d3b; }
-  .mini-btn.active { background: #1b6926; border-color: #6be875; color: #fff; }
+  .mini-btn.active { background: #1c6b27; border-color: #6be875; color: #fff; }
 
-  /* 系統訊息框 */
-  #chat-log { position: absolute; bottom: 145px; left: 10px; width: 270px; max-height: 105px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 11px; text-shadow: 1px 1px 2px #000; pointer-events: none; background: rgba(0,0,0,0.35); padding: 4px 6px; border-radius: 4px; }
+  /* 系統訊息 */
+  #chat-log { position: absolute; bottom: 138px; left: 10px; width: 275px; max-height: 95px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 11px; text-shadow: 1px 1px 2px #000; pointer-events: none; }
   .log-item { margin-top: 2px; line-height: 1.3; }
 
-  /* 底部虛擬搖桿與快捷鍵 */
+  /* 虛擬搖桿與快捷鍵 */
   #joystick-zone { position: absolute; bottom: 18px; left: 18px; width: 108px; height: 108px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 2px solid rgba(212, 175, 105, 0.35); pointer-events: auto; touch-action: none; }
   #joystick-knob { position: absolute; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle, #d4af69, #6e5223); top: 31px; left: 31px; box-shadow: 0 2px 8px #000; }
 
-  .action-pad { position: absolute; bottom: 18px; right: 12px; display: grid; grid-template-columns: repeat(3, 52px); gap: 7px; pointer-events: auto; }
-  .skill-btn { width: 52px; height: 52px; border-radius: 8px; background: rgba(22, 17, 12, 0.92); border: 1px solid #9c7b43; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #fce3a6; position: relative; cursor: pointer; text-align: center; }
+  .action-pad { position: absolute; bottom: 18px; right: 12px; display: grid; grid-template-columns: repeat(3, 50px); gap: 7px; pointer-events: auto; }
+  .skill-btn { width: 50px; height: 50px; border-radius: 8px; background: rgba(24, 19, 14, 0.92); border: 1px solid #9c7b43; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #fce3a6; position: relative; cursor: pointer; }
   .skill-btn span.icon { font-size: 17px; margin-bottom: 1px; }
-  .skill-btn span.cnt { position: absolute; top: 2px; right: 4px; font-size: 10px; color: #6be875; font-weight: bold; }
-  .atk-btn { background: radial-gradient(circle, #a6281b, #4a0e08); border-color: #ff7b6b; border-radius: 50%; }
+  .skill-btn span.cnt { position: absolute; top: 1px; right: 3px; font-size: 9px; color: #6be875; }
+  .atk-btn { background: radial-gradient(circle, #9e281b, #4a0e08); border-color: #ff7b6b; border-radius: 50%; }
 
   /* 彈出視窗 */
-  .modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 94%; max-width: 430px; max-height: 78vh; overflow-y: auto; background: rgba(16, 12, 9, 0.98); border: 2px solid #b58e4c; border-radius: 6px; padding: 14px; z-index: 25; pointer-events: auto; box-shadow: 0 0 30px #000; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #594524; padding-bottom: 8px; margin-bottom: 10px; font-weight: bold; color: #ffd67a; font-size: 15px; }
-  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid #2b2116; font-size: 12px; gap: 6px; }
-  .item-row button { padding: 4px 8px; font-size: 11px; white-space: nowrap; }
-  .grade-common { color: #d4d4d4; }
-  .grade-uncommon { color: #6be875; }
-  .grade-rare { color: #5eb5ff; }
-  .grade-hero { color: #ff5252; }
-  .grade-legend { color: #d580ff; }
+  .modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 420px; max-height: 78vh; overflow-y: auto; background: rgba(18, 14, 10, 0.98); border: 2px solid #b58e4c; border-radius: 6px; padding: 14px; z-index: 30; pointer-events: auto; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #594524; padding-bottom: 8px; margin-bottom: 10px; font-weight: bold; color: #ffd67a; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid #2b2116; font-size: 12px; }
+  .item-row button { padding: 4px 8px; font-size: 11px; margin-left: 4px; }
+  .grade-mythic { color: #ff5959; font-weight: bold; }
+  .grade-legend { color: #b86bff; font-weight: bold; }
+  .grade-hero { color: #ff8c42; font-weight: bold; }
+  .grade-rare { color: #5ec2ff; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -80,22 +81,22 @@
 <!-- 1. 登入畫面 -->
 <div id="screen-login" class="screen">
   <div class="panel">
-    <h1>LINEAGE W 天堂W</h1>
-    <div class="subtitle">說話之島 2.5D 離線典藏版・含魔獸聖騎士職業</div>
-    <label style="font-size:12px;">遊戲帳號（支援任意帳號本地存檔）</label>
+    <h1>LINEAGE W 離線典藏版</h1>
+    <div class="subtitle">說話之島・變身娃娃・血精靈聖騎士參戰</div>
+    <label style="font-size:13px;">遊戲帳號（任意輸入即可進入，自動綁定本機存檔）</label>
     <input type="text" id="login-user" value="AdenHero" placeholder="請輸入帳號">
-    <label style="font-size:12px;">密碼</label>
+    <label style="font-size:13px;">遊戲密碼</label>
     <input type="password" id="login-pass" value="00000000" placeholder="請輸入密碼">
-    <button class="primary" onclick="handleLogin()">進入亞丁大陸</button>
+    <button type="button" class="primary" id="btn-login">登入亞丁大陸</button>
   </div>
 </div>
 
-<!-- 2. 創角畫面（天堂W 75點配點 + 額外能力加成） -->
+<!-- 2. 創角與自由配點畫面 -->
 <div id="screen-create" class="screen hidden">
   <div class="panel">
-    <h1>創立角色</h1>
-    <div class="subtitle">天堂W 初始能力配點（總點數 75｜單項 7~20）</div>
-    <input type="text" id="char-name" value="亞丁守護者" maxlength="10" placeholder="輸入角色名稱">
+    <h1>創立角色與能力分配</h1>
+    <div class="subtitle">選擇職業並分配額外能力點數（剩餘點數：<span id="free-pts" style="color:#6be875;font-weight:bold;">6</span>）</div>
+    <input type="text" id="char-name" value="說話之島領主" maxlength="10" placeholder="輸入角色名稱">
     <div class="class-grid" id="class-selector">
       <div class="class-btn active" data-cls="王族">王族</div>
       <div class="class-btn" data-cls="騎士">騎士</div>
@@ -103,15 +104,13 @@
       <div class="class-btn" data-cls="法師">法師</div>
       <div class="class-btn" data-cls="聖騎士">聖騎士</div>
     </div>
-    <div id="class-desc" style="font-size:12px; color:#ffd67a; background:#241c13; padding:6px; border-radius:4px; margin-bottom:8px; min-height:38px;"></div>
-    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px; color:#6be875;">
-      <span>剩餘可分配點數：<b id="remain-pts">0</b></span>
-      <span>總和：<b id="total-pts">75</b> / 75</span>
+    <div id="class-desc" style="font-size:12px; color:#e6c587; margin-bottom:8px; min-height:34px; line-height:1.4;">
+      王族：具備「王者之劍、激勵士氣」，可創立血盟並召喚盟友圍毆首領。
     </div>
     <div id="stats-box"></div>
     <div style="display:flex; gap:8px; margin-top:10px;">
-      <button style="flex:1;" onclick="rollStats()">🎲 隨機擲骰</button>
-      <button class="primary" style="flex:1; margin-top:0;" onclick="confirmCreate()">完成創角</button>
+      <button type="button" style="flex:1;" id="btn-reset-pts">重置點數</button>
+      <button type="button" class="primary" style="flex:1; margin-top:0;" id="btn-confirm-create">進入說話之島</button>
     </div>
   </div>
 </div>
@@ -130,17 +129,19 @@
       <div class="bar-wrap"><div id="mp-bar" class="bar-fill mp-fill" style="width:100%"></div><div id="mp-text" class="bar-text">50/50</div></div>
       <div class="bar-wrap" id="sp-wrap"><div id="sp-bar" class="bar-fill sp-fill" style="width:100%"></div><div id="sp-text" class="bar-text">聖光護盾 100/100</div></div>
       <div class="info-line">
-        <span id="hud-adena">金幣: 5000</span>
+        <span id="hud-adena">金幣: 10000</span>
         <span id="hud-exp">EXP: 0%</span>
       </div>
       <div class="info-line">
-        <span id="hud-gear">武器+0 / 防具+0</span>
-        <span id="hud-zone" style="color:#70d6ff;">說話之島村莊</span>
+        <span id="hud-buff" style="color:#f5c842;">變身:無 | 娃娃:無</span>
       </div>
-      <div class="info-line" style="color:#e8c170;">
-        <span id="hud-poly-doll">變身:無｜娃娃:無</span>
+      <div class="info-line">
+        <span id="hud-gear">武+0 / 防+0</span>
+        <span id="hud-zone" style="color:#78d2ff;">說話之島村莊</span>
       </div>
     </div>
 
-    <div class="top-btns">
-      <button class="mini-btn" id="btn-auto" onclick="toggleAuto()">⚔️ 內掛:關</button>
+    <div class="menu-wrap">
+      <div class="top-btns">
+        <button type="button" class="mini-btn" id="btn-auto">⚔️ 內掛:關</button>
+        <button type="button" class="mini-btn" onclick="openModal('inv')">🎒 背包/強化</button>
