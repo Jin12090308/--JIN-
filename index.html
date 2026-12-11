@@ -7,51 +7,23 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>天堂網頁版｜說話之島 2.5D</title>
 <style>
-:root {
-  --bg: #0b0d12;
-  --panel: #151922;
-  --border: #383e4d;
-  --gold: #d4af37;
-  --gold2: #f5da81;
-  --txt: #eaedf2;
-  --muted: #949ba8;
-}
-* {
-  box-sizing: border-box;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-html, body {
-  margin: 0; padding: 0; width: 100%; height: 100%;
-  background: #050608; color: var(--txt);
-  font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  overflow: hidden; display: flex; justify-content: center; align-items: center;
-}
-#app {
-  width: 100%; max-width: 460px; height: 100%; max-height: 920px;
-  background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden;
-}
+:root { --bg: #0b0d12; --panel: #151922; --border: #383e4d; --gold: #d4af37; --gold2: #f5da81; --txt: #eaedf2; --muted: #949ba8; }
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #050608; color: var(--txt); font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+#app { width: 100%; max-width: 460px; height: 100%; max-height: 920px; background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .screen { display: none; flex-direction: column; flex: 1; padding: 16px; overflow-y: auto; }
 .screen.active { display: flex; }
 h1, h2, h3 { margin: 0; color: var(--gold); }
 .sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; }
-.btn {
-  background: #222733; color: var(--txt); border: 1px solid var(--border);
-  padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; text-align: center; font-weight: bold;
-}
+.btn { background: #222733; color: var(--txt); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; text-align: center; font-weight: bold; }
 .btn:active { transform: scale(0.96); }
 .btn-gold { background: linear-gradient(180deg, #c2932b, #8a6212); border-color: var(--gold2); color: #fff; }
 .btn-red { background: #4d1c1e; border-color: #853033; color: #ffb8b8; }
 .btn-green { background: #1a472a; border-color: #2e7d4b; color: #b8f5cd; }
 .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
 label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
-input {
-  width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 10px;
-  background: #0d1016; border: 1px solid var(--border); border-radius: 6px;
-  color: #fff; font-size: 0.95rem; user-select: text; -webkit-user-select: text;
-}
+input { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 10px; background: #0d1016; border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 0.95rem; user-select: text; -webkit-user-select: text; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
 .tab { padding: 8px 2px; text-align: center; background: #10131a; border: 1px solid var(--border); border-radius: 6px; font-size: 0.76rem; cursor: pointer; }
@@ -90,81 +62,48 @@ canvas { width: 100%; height: 100%; display: block; }
 </head>
 <body>
 <div id="app">
-
 <div id="screen-login" class="screen active">
-  <div style="text-align:center; margin-top:16px;">
-    <h1>天堂網頁版</h1>
-    <div class="sub">說話之島 · 2.5D 終極離線版</div>
-  </div>
+  <div style="text-align:center; margin-top:16px;"><h1>天堂網頁版</h1><div class="sub">說話之島 · 2.5D 終極離線版</div></div>
   <div class="card">
-    <label>遊戲帳號（本機離線存檔）</label>
-    <input type="text" id="login-acc" value="wuren1209@gmail.com" />
-    <label>密碼</label>
-    <input type="password" id="login-pwd" value="00000000" />
-    <button type="button" class="btn btn-gold" style="width:100%;" onclick="handleLogin()">進入亞丁大陸</button>
+    <label>遊戲帳號（輸入任意英數字皆可登入）</label>
+    <input type="text" id="login-acc" placeholder="請輸入任意帳號（例如：player1）" />
+    <label>密碼（任意碼）</label>
+    <input type="password" id="login-pwd" placeholder="請輸入任意密碼" />
+    <button type="button" class="btn btn-gold" style="width:100%;" id="btn-login">進入亞丁大陸</button>
   </div>
   <div class="card" style="font-size:0.8rem; color:var(--muted); line-height:1.5;">
     <strong style="color:var(--gold2);">完整系統收錄：</strong><br/>
-    • 五大職業含<strong>「🛡️ 聖騎士（攻擊產盾吸傷）」</strong>。<br/>
+    • 支援任意帳號密碼建立本機離線存檔。<br/>
+    • 五大職業含<strong>「🛡️ 聖騎士（攻擊傷害直接補滿護盾最大值）」</strong>。<br/>
     • 內建血盟與召喚獸協戰、變身卷軸與 8-bit 復古音效。
   </div>
 </div>
-
 <div id="screen-char-select" class="screen">
-  <div class="row">
-    <div>
-      <h2>選擇角色</h2>
-      <div class="sub" id="acc-display">帳號：</div>
-    </div>
-    <button type="button" class="btn btn-sm" onclick="switchScreen('screen-login')">登出</button>
-  </div>
+  <div class="row"><div><h2>選擇角色</h2><div class="sub" id="acc-display">帳號：</div></div><button type="button" class="btn btn-sm" id="btn-logout">登出</button></div>
   <div id="char-list-container"></div>
-  <button type="button" class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="openCreateChar()">＋ 創立新角色</button>
+  <button type="button" class="btn btn-gold" style="width:100%; margin-top:14px;" id="btn-to-create">＋ 創立新角色</button>
 </div>
-
 <div id="screen-char-create" class="screen">
-  <div class="row">
-    <h2>創立角色</h2>
-    <button type="button" class="btn btn-sm" onclick="switchScreen('screen-char-select')">返回</button>
+  <div class="row"><h2>創立角色</h2><button type="button" class="btn btn-sm" id="btn-back-select">返回</button></div>
+  <div class="tabs" id="class-tabs">
+    <div class="tab on" data-cls="王族">👑王族</div>
+    <div class="tab" data-cls="騎士">⚔️騎士</div>
+    <div class="tab" data-cls="妖精">🏹妖精</div>
+    <div class="tab" data-cls="法師">🪄法師</div>
+    <div class="tab" data-cls="聖騎士">🛡️聖騎士</div>
   </div>
-  <div class="tabs">
-    <div class="tab on" data-cls="王族" onclick="selectClass('王族')">👑王族</div>
-    <div class="tab" data-cls="騎士" onclick="selectClass('騎士')">⚔️騎士</div>
-    <div class="tab" data-cls="妖精" onclick="selectClass('妖精')">🏹妖精</div>
-    <div class="tab" data-cls="法師" onclick="selectClass('法師')">🪄法師</div>
-    <div class="tab" data-cls="聖騎士" onclick="selectClass('聖騎士')">🛡️聖騎士</div>
-  </div>
-  <div class="preview">
-    <div id="create-avatar" style="font-size:2.3rem;">👑</div>
-    <div id="create-desc" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">均衡型領袖</div>
-  </div>
-  <div class="card">
-    <div class="row">
-      <span style="font-size:0.84rem; color:var(--gold2);">初始能力值（總和 75 點）</span>
-      <button type="button" class="btn btn-sm" onclick="rollStats()">🎲 重抽</button>
-    </div>
-    <div class="sgrid" id="stat-grid"></div>
-  </div>
-  <div class="card">
-    <label>角色名稱</label>
-    <input type="text" id="new-char-name" maxlength="12" placeholder="輸入角色名稱" />
-    <button type="button" class="btn btn-gold" style="width:100%;" onclick="confirmCreateChar()">完成創角並進入遊戲</button>
-  </div>
+  <div class="preview"><div id="create-avatar" style="font-size:2.3rem;">👑</div><div id="create-desc" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">均衡型領袖</div></div>
+  <div class="card"><div class="row"><span style="font-size:0.84rem; color:var(--gold2);">初始能力值（總和 75 點）</span><button type="button" class="btn btn-sm" id="btn-roll">🎲 重抽</button></div><div class="sgrid" id="stat-grid"></div></div>
+  <div class="card"><label>角色名稱</label><input type="text" id="new-char-name" maxlength="12" placeholder="輸入角色名稱" /><button type="button" class="btn btn-gold" style="width:100%;" id="btn-confirm-create">完成創角並進入遊戲</button></div>
 </div>
-
 <div id="screen-game" class="screen">
   <div class="topbar">
-    <div>
-      <div style="font-weight:bold; color:var(--gold2); font-size:0.88rem;" id="hud-name">角色 Lv.1</div>
-      <div style="font-size:0.71rem; color:var(--muted);" id="hud-info">AC:10 | 金幣:0</div>
-    </div>
-    <div class="row">
-      <button type="button" class="btn btn-sm" id="btn-sound" onclick="toggleSound()">🔊</button>
-      <button type="button" class="btn btn-sm" onclick="openMapModal()">🗺️傳送</button>
-      <button type="button" class="btn btn-sm" onclick="exitToCharSelect()">角色</button>
-    </div>
+    <div><div style="font-weight:bold; color:var(--gold2); font-size:0.88rem;" id="hud-name">角色 Lv.1</div><div style="font-size:0.71rem; color:var(--muted);" id="hud-info">AC:10 | 金幣:0</div></div>
+    <div class="row"><button type="button" class="btn btn-sm" id="btn-sound">🔊</button><button type="button" class="btn btn-sm" id="btn-map">🗺️傳送</button><button type="button" class="btn btn-sm" id="btn-exit-game">角色</button></div>
   </div>
-
   <div class="bars">
     <div class="bwrap"><div class="bfill" id="bar-hp" style="width:100%; background:#d93638;"></div><div class="btxt" id="txt-hp">HP 100/100</div></div>
     <div class="bwrap"><div class="bfill" id="bar-mp" style="width:100%; background:#2979ff;"></div><div class="btxt" id="txt-mp">MP 30/30</div></div>
+    <div class="bwrap full"><div class="bfill" id="bar-shield" style="width:0%; background:#00bcd4;"></div><div class="btxt" id="txt-shield">🛡️ 護盾 0 / 0</div></div>
+    <div class="bwrap full"><div class="bfill" id="bar-exp" style="width:0%; background:#2eb85c;"></div><div class="btxt" id="txt-exp">EXP 0.0%</div></div>
+  </div>
