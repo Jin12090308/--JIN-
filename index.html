@@ -2,124 +2,169 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>天堂W × 天堂M｜亞丁遠征</title>
 <style>
-  :root {
-    --bg: #090b10; --panel: #131720; --panel-light: #1c2230; --border: #3d3322;
-    --gold: #d4af37; --gold-light: #f6e05e; --hp: #c53030; --mp: #2b6cb0;
-    --shield: #319795; --exp: #d69e2e; --text: #e2e8f0; --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; display: flex; justify-content: center; min-height: 100vh; }
-  #app { width: 100%; max-width: 520px; background: var(--panel); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 100vh; padding: 12px; }
-  h1, h2, h3 { margin: 0 0 8px 0; color: var(--gold); letter-spacing: 1px; }
-  .banner { text-align: center; padding: 20px 10px; background: radial-gradient(circle, #2c2112 0%, #090b10 100%); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
-  .card { background: var(--panel-light); border: 1px solid var(--border); border-radius: 8px; padding: 11px; margin-bottom: 9px; }
-  .btn { background: linear-gradient(180deg, #4d3c20 0%, #2a2010 100%); color: var(--gold-light); border: 1px solid var(--gold); padding: 9px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; text-align: center; }
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-sm { padding: 5px 8px; font-size: 12px; }
-  .btn-danger { background: linear-gradient(180deg, #6b2121 0%, #3b1010 100%); border-color: #e53e3e; color: #feb2b2; }
-  .btn-active { background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 100%); border-color: #63b3ed; color: #fff; }
-  .btn-claim { background: linear-gradient(180deg, #2f855a 0%, #1c4532 100%); border-color: #68d391; color: #fff; }
-  input, select { width: 100%; padding: 9px; background: #0d1017; border: 1px solid var(--border); color: #fff; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
-  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .g7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #262e3d; font-size: 13px; }
-  .bar { background: #080a0e; height: 14px; border-radius: 7px; overflow: hidden; border: 1px solid #2d3748; position: relative; margin: 3px 0; }
-  .fill { height: 100%; transition: width 0.2s; }
-  .btxt { position: absolute; inset: 0; text-align: center; font-size: 10px; line-height: 13px; font-weight: bold; text-shadow: 1px 1px 1px #000; }
-  .arena { position: relative; height: 165px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px; }
-  .entities { display: flex; justify-content: space-around; align-items: center; flex: 1; }
-  .ebox { text-align: center; width: 45%; position: relative; }
-  .sprite { font-size: 40px; }
-  .shake { animation: shk 0.2s; }
-  @keyframes shk { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-  .float { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 13px; text-shadow: 1px 1px 2px #000; animation: fup 0.7s forwards; pointer-events: none; white-space: nowrap; }
-  @keyframes fup { 0%{opacity:1; top:0} 100%{opacity:0; top:-24px} }
-  .log { height: 105px; overflow-y: auto; background: #080a0e; border: 1px solid #262c3a; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.45; margin-bottom: 7px; }
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; display: flex; justify-content: center; align-items: center; padding: 12px; }
-  .mbody { background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; width: 100%; max-width: 490px; max-height: 86vh; overflow-y: auto; padding: 14px; }
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#090b10;color:#e2e8f0;font-family:-apple-system,"Microsoft JhengHei",sans-serif;display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:500px;background:#131720;border-inline:1px solid #3d3322;display:flex;flex-direction:column;min-height:100vh;padding:12px}
+h1,h2,h3{margin:0 0 8px;color:#d4af37}
+.bn{text-align:center;padding:18px 10px;background:radial-gradient(circle,#2c2112,#090b10);border:1px solid #3d3322;border-radius:8px;margin-bottom:12px}
+.cd{background:#1c2230;border:1px solid #3d3322;border-radius:8px;padding:10px;margin-bottom:8px}
+.btn{background:linear-gradient(#4d3c20,#2a2010);color:#f6e05e;border:1px solid #d4af37;padding:9px 8px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px;text-align:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bs{padding:5px 7px;font-size:12px}
+.bd{background:linear-gradient(#6b2121,#3b1010);border-color:#e53e3e;color:#feb2b2}
+.ba{background:linear-gradient(#2b6cb0,#1a365d);border-color:#63b3ed;color:#fff}
+.bc{background:linear-gradient(#2f855a,#1c4532);border-color:#68d391;color:#fff}
+input,select{width:100%;padding:9px;background:#0d1017;border:1px solid #3d3322;color:#fff;border-radius:6px;margin-bottom:8px;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #262e3d;font-size:13px}
+.bar{background:#080a0e;height:14px;border-radius:7px;overflow:hidden;border:1px solid #2d3748;position:relative;margin:3px 0}
+.fl{height:100%;transition:width .2s}
+.bt{position:absolute;inset:0;text-align:center;font-size:10px;line-height:13px;font-weight:bold;text-shadow:1px 1px 1px #000}
+.ar{position:relative;height:155px;border:1px solid #3d3322;border-radius:8px;margin:6px 0;display:flex;flex-direction:column;justify-content:space-between;padding:8px}
+.en{display:flex;justify-content:space-around;align-items:center;flex:1}
+.eb{text-align:center;width:45%;position:relative}
+.sp{font-size:38px}
+.log{height:100px;overflow-y:auto;background:#080a0e;border:1px solid #262c3a;border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.45;margin-bottom:6px}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;justify-content:center;align-items:center;padding:12px}
+.mb{background:#131720;border:1px solid #d4af37;border-radius:8px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;padding:12px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+
 <script>
-const CLASSES = {
-  royal: { name: '王族', icon: '👑', baseHp: 110, baseMp: 40, hpLv: 14, mpLv: 5, skillMp: 12, skillMult: 1.65, desc: '亞丁領導者，均衡近戰與命中加成，技能「王者之劍」。' },
-  knight: { name: '騎士', icon: '🛡️', baseHp: 140, baseMp: 25, hpLv: 18, mpLv: 3, skillMp: 10, skillMult: 1.85, desc: '最高血量與防禦，技能「衝擊之暈」可暈眩怪物 1 回合。' },
-  elf: { name: '妖精', icon: '🏹', baseHp: 95, baseMp: 55, hpLv: 11, mpLv: 7, skillMp: 14, skillMult: 2.1, desc: '敏捷遠程射手，技能「三重矢」連射三箭造成高傷。' },
-  wizard: { name: '法師', icon: '🔮', baseHp: 80, baseMp: 90, hpLv: 9, mpLv: 12, skillMp: 22, skillMult: 2.6, desc: '智力提供高額魔攻與回魔，技能「究極光裂術」。' },
-  darkelf: { name: '黑妖', icon: '🗡️', baseHp: 105, baseMp: 45, hpLv: 13, mpLv: 6, skillMp: 14, skillMult: 2.25, desc: '高爆擊暗影刺客，力敏雙加成近戰爆發。' },
-  gunslinger: { name: '槍手', icon: '🔫', baseHp: 100, baseMp: 50, hpLv: 12, mpLv: 6, skillMp: 15, skillMult: 2.15, desc: '火器專家，敏捷提供穩定遠程穿透傷害。' },
-  paladin: { name: '聖騎士', icon: '⚜️', baseHp: 125, baseMp: 60, hpLv: 15, mpLv: 8, skillMp: 15, skillMult: 1.95, desc: '敏捷(DEX)加成傷害、精神(WIS)轉化聖光護盾，上限=(初始精神+等級)×等級/2，攻擊自動回盾！' }
+const CLS={
+  royal:{n:'王族',i:'👑',hp:110,mp:40,hl:14,ml:5,sm:12,sx:1.65,d:'均衡近戰與命中加成，技能「王者之劍」。'},
+  knight:{n:'騎士',i:'🛡️',hp:140,mp:25,hl:18,ml:3,sm:10,sx:1.85,d:'最高血量與防禦，技能「衝擊之暈」暈眩怪物1回合。'},
+  elf:{n:'妖精',i:'🏹',hp:95,mp:55,hl:11,ml:7,sm:14,sx:2.1,d:'敏捷遠程射手，技能「三重矢」連射高傷。'},
+  wizard:{n:'法師',i:'🔮',hp:80,mp:90,hl:9,ml:12,sm:22,sx:2.6,d:'智力撐高魔攻與回魔，技能「究極光裂術」。'},
+  darkelf:{n:'黑妖',i:'🗡️',hp:105,mp:45,hl:13,ml:6,sm:14,sx:2.25,d:'高爆擊暗影刺客，力敏雙加成爆發。'},
+  gunslinger:{n:'槍手',i:'🔫',hp:100,mp:50,hl:12,ml:6,sm:15,sx:2.15,d:'火器專家，敏捷提供穩定遠程穿透傷害。'},
+  paladin:{n:'聖騎士',i:'⚜️',hp:125,mp:60,hl:15,ml:8,sm:15,sx:1.95,d:'敏捷加成傷害、護盾上限=(初始精神+等級)×等級/2，攻擊自動回盾！'}
 };
-const STAT_KEYS = ['STR', 'DEX', 'CON', 'INT', 'WIS'];
-const STAT_NAMES = { STR: '力量 STR', DEX: '敏捷 DEX', CON: '體質 CON', INT: '智力 INT', WIS: '精神 WIS' };
-
-const ITEMS_DB = {
-  red_pot: { name: '治癒藥水(紅水)', type: 'consumable', price: 30, heal: 60, desc: '恢復 60 HP' },
-  orange_pot: { name: '強力治癒藥水(澄水)', type: 'consumable', price: 120, heal: 150, desc: '恢復 150 HP' },
-  green_pot: { name: '自我加速藥水(綠水)', type: 'buff_spd', price: 200, desc: '30回合傷害+15%' },
-  scroll_wpn: { name: '對武器施法的卷軸', type: 'scroll_w', price: 2500, desc: '強化武器 (+1)，安定值 6' },
-  scroll_arm: { name: '對盔甲施法的卷軸', type: 'scroll_a', price: 1800, desc: '強化防具 (+1)，安定值 4' },
-  mat_leather: { name: '高級皮革', type: 'mat', price: 50, desc: '製作材料' },
-  mat_iron: { name: '鋼鐵塊', type: 'mat', price: 80, desc: '鍛造材料' },
-  mat_gem: { name: '魔物的精髓', type: 'mat', price: 150, desc: '高階結晶材料' },
-  w_dagger: { name: '瑟魯基之劍', type: 'weapon', atk: 12, safe: 6 },
-  w_bow: { name: '赤焰之弓', type: 'weapon', atk: 13, safe: 6 },
-  w_staff: { name: '力量魔法杖', type: 'weapon', atk: 11, matk: 8, safe: 6 },
-  w_claw: { name: '黑暗雙刀', type: 'weapon', atk: 15, safe: 6 },
-  w_rifle: { name: '獵魔者步槍', type: 'weapon', atk: 15, safe: 6 },
-  w_katana: { name: '日本刀', type: 'weapon', atk: 19, safe: 6 },
-  w_dk_sword: { name: '死亡騎士的烈炎之劍', type: 'weapon', atk: 32, safe: 6 },
-  a_leather: { name: '銀釘皮甲', type: 'armor', ac: 5, mr: 2, safe: 4 },
-  a_plate: { name: '金屬盔甲', type: 'armor', ac: 9, mr: 4, safe: 4 },
-  a_dk_armor: { name: '死亡騎士盔甲', type: 'armor', ac: 17, mr: 10, safe: 4 }
+const SK=new Array('STR','DEX','CON','INT','WIS');
+const SN={STR:'力量 STR',DEX:'敏捷 DEX',CON:'體質 CON',INT:'智力 INT',WIS:'精神 WIS'};
+const ITM={
+  red:{n:'治癒藥水(紅水)',t:'pot',p:30,h:60,d:'恢復 60 HP'},
+  ora:{n:'強力治癒藥水(澄水)',t:'pot',p:120,h:150,d:'恢復 150 HP'},
+  grn:{n:'自我加速藥水(綠水)',t:'spd',p:200,d:'30回合傷害+15%'},
+  sw:{n:'對武器施法的卷軸',t:'sw',p:2500,d:'強化武器(+1)，安定值6'},
+  sa:{n:'對盔甲施法的卷軸',t:'sa',p:1800,d:'強化防具(+1)，安定值4'},
+  ml:{n:'高級皮革',t:'mat',p:50,d:'製作材料'},
+  mi:{n:'鋼鐵塊',t:'mat',p:80,d:'鍛造材料'},
+  mg:{n:'魔物的精髓',t:'mat',p:150,d:'高階結晶'},
+  wd:{n:'瑟魯基之劍',t:'wpn',a:12,s:6},
+  wb:{n:'赤焰之弓',t:'wpn',a:13,s:6},
+  ws:{n:'力量魔法杖',t:'wpn',a:11,ma:8,s:6},
+  wc:{n:'黑暗雙刀',t:'wpn',a:15,s:6},
+  wr:{n:'獵魔者步槍',t:'wpn',a:15,s:6},
+  wk:{n:'日本刀',t:'wpn',a:19,s:6},
+  wdk:{n:'死亡騎士烈炎之劍',t:'wpn',a:32,s:6},
+  al:{n:'銀釘皮甲',t:'arm',ac:5,mr:2,s:4},
+  ap:{n:'金屬盔甲',t:'arm',ac:9,mr:4,s:4},
+  adk:{n:'死亡騎士盔甲',t:'arm',ac:17,mr:10,s:4}
 };
+const RCP=new Array(
+  {t:'sw',r:{mi:5,mg:3,ad:1000}},{t:'sa',r:{ml:5,mg:2,ad:800}},
+  {t:'wk',r:{mi:15,mg:8,ad:5000}},{t:'ap',r:{mi:12,ml:10,ad:4000}},{t:'wdk',r:{mi:40,mg:25,ad:30000}}
+);
+const MPH=new Array(
+  {id:'m1',n:'妖魔巡守',g:'一般',a:2,i:'👹'},{id:'m2',n:'銀光騎士',g:'高級',a:5,i:'🗡️'},
+  {id:'m3',n:'警衛(矛)',g:'高級',a:6,i:'🔱'},{id:'m4',n:'黃金騎士',g:'稀有',a:10,i:'🏅'},
+  {id:'m5',n:'黑暗巡守',g:'稀有',a:11,i:'🏹'},{id:'m6',n:'真死亡騎士',g:'英雄',a:18,i:'💀'},
+  {id:'m7',n:'屠龍者',g:'傳說',a:30,i:'🐉'},{id:'m8',n:'神話哈爾巴斯',g:'神話',a:48,i:'👑'}
+);
+const DLL=new Array(
+  {id:'d1',n:'木刻人偶',g:'一般',e:.1,a:1,c:1},{id:'d2',n:'史巴托娃娃',g:'高級',e:.2,a:3,c:2},
+  {id:'d3',n:'長老娃娃',g:'高級',e:.22,a:4,c:2},{id:'d4',n:'思克巴女皇',g:'稀有',e:.35,a:6,c:4},
+  {id:'d5',n:'巨人娃娃',g:'稀有',e:.38,a:7,c:5},{id:'d6',n:'鐮刀死神',g:'英雄',e:.65,a:12,c:8},
+  {id:'d7',n:'安塔瑞斯',g:'傳說',e:1,a:20,c:14},{id:'d8',n:'神話吉爾塔斯',g:'神話',e:1.5,a:35,c:22}
+);
+const MAP=new Array(
+  {n:'01.說話之島(Lv.1~15)',bg:'#18241d',m:new Array(
+    {n:'妖魔',lv:2,hp:55,a:8,c:1,e:20,m1:25,m2:45,d:0,b:0,i:'👺',dr:new Array({k:'ml',r:.4},{k:'red',r:.3})},
+    {n:'狼人',lv:6,hp:130,a:16,c:3,e:48,m1:60,m2:110,d:0,b:0,i:'🐺',dr:new Array({k:'ml',r:.5},{k:'wd',r:.04},{k:'sa',r:.03})},
+    {n:'【BOSS】巴風特',lv:15,hp:650,a:42,c:8,e:300,m1:400,m2:750,d:30,b:1,i:'🐐',dr:new Array({k:'sw',r:.35},{k:'wk',r:.12},{k:'mg',r:.8})}
+  )},
+  {n:'02.古魯丁地監(Lv.15~30)',bg:'#1b1726',m:new Array(
+    {n:'骷髏弓箭手',lv:18,hp:320,a:34,c:6,e:105,m1:140,m2:240,d:0,b:0,i:'💀',dr:new Array({k:'mi',r:.45},{k:'al',r:.06},{k:'sa',r:.05})},
+    {n:'食屍鬼',lv:24,hp:520,a:48,c:9,e:170,m1:230,m2:380,d:0,b:0,i:'🧟',dr:new Array({k:'mg',r:.3},{k:'sw',r:.05},{k:'ora',r:.25})},
+    {n:'【BOSS】死亡騎士',lv:30,hp:1800,a:88,c:16,e:1050,m1:1500,m2:2800,d:80,b:1,i:'⚔️',dr:new Array({k:'wdk',r:.08},{k:'adk',r:.08},{k:'sw',r:.5})}
+  )},
+  {n:'03.傲慢之塔頂層(Lv.30+)',bg:'#261414',m:new Array(
+    {n:'火焰弓箭手',lv:35,hp:1100,a:78,c:14,e:380,m1:480,m2:850,d:5,b:0,i:'🔥',dr:new Array({k:'mg',r:.5},{k:'sw',r:.08},{k:'sa',r:.1})},
+    {n:'【BOSS】鐮刀死神',lv:50,hp:5500,a:165,c:28,e:3800,m1:5000,m2:9000,d:200,b:1,i:'☠️',dr:new Array({k:'wdk',r:.2},{k:'adk',r:.2},{k:'sw',r:.8})}
+  )}
+);
+const QST=new Array(
+  {id:'q1',t:'討伐怪物 10 隻',k:'kill',g:10},{id:'q2',t:'討伐怪物 30 隻',k:'kill',g:30},
+  {id:'q3',t:'討伐怪物 60 隻',k:'kill',g:60},{id:'q4',t:'使用技能 5 次',k:'skill',g:5},
+  {id:'q5',t:'使用技能 15 次',k:'skill',g:15},{id:'q6',t:'擊敗 BOSS 1 次',k:'boss',g:1},
+  {id:'q7',t:'使用治癒藥水 3 次',k:'pot',g:3},{id:'q8',t:'累計獲得 1,500 金幣',k:'ad',g:1500},
+  {id:'q9',t:'進行抽卡 10 次',k:'gacha',g:10},{id:'q10',t:'強化或製作 1 次',k:'craft',g:1}
+);
+</script>
 
-const RECIPES = [
-  { id: 'r1', target: 'scroll_wpn', req: { mat_iron: 5, mat_gem: 3, adena: 1000 } },
-  { id: 'r2', target: 'scroll_arm', req: { mat_leather: 5, mat_gem: 2, adena: 800 } },
-  { id: 'r3', target: 'w_katana', req: { mat_iron: 15, mat_gem: 8, adena: 5000 } },
-  { id: 'r4', target: 'a_plate', req: { mat_iron: 12, mat_leather: 10, adena: 4000 } },
-  { id: 'r5', target: 'w_dk_sword', req: { mat_iron: 40, mat_gem: 25, adena: 30000 } }
-];
+<script>
+let acc='aden_hero',P=null,sCls='paladin',rol={STR:15,DEX:15,CON:15,INT:15,WIS:15};
+let mIdx=0,bIdx=0,mSt={hp:55,max:55,stn:0},aHunt=0,aPot=1,tmr=null,logs=new Array();
 
-const MORPHS_DB = [
-  { id: 'm1', name: '妖魔巡守', grade: '一般', atk: 2, icon: '👹' },
-  { id: 'm2', name: '銀光騎士', grade: '高級', atk: 5, icon: '🗡️' },
-  { id: 'm3', name: '警衛(矛)', grade: '高級', atk: 6, icon: '🔱' },
-  { id: 'm4', name: '黃金騎士', grade: '稀有', atk: 10, icon: '🏅' },
-  { id: 'm5', name: '黑暗巡守', grade: '稀有', atk: 11, icon: '🏹' },
-  { id: 'm6', name: '真死亡騎士', grade: '英雄', atk: 18, icon: '💀' },
-  { id: 'm7', name: '屠龍者', grade: '傳說', atk: 30, icon: '🐉' },
-  { id: 'm8', name: '神話哈爾巴斯', grade: '神話', atk: 48, icon: '👑' }
-];
-
-const DOLLS_DB = [
-  { id: 'd1', name: '木刻人偶', grade: '一般', exp: 0.1, dmg: 1, ac: 1 },
-  { id: 'd2', name: '史巴托娃娃', grade: '高級', exp: 0.2, dmg: 3, ac: 2 },
-  { id: 'd3', name: '長老娃娃', grade: '高級', exp: 0.22, dmg: 4, ac: 2 },
-  { id: 'd4', name: '思克巴女皇', grade: '稀有', exp: 0.35, dmg: 6, ac: 4 },
-  { id: 'd5', name: '巨人娃娃', grade: '稀有', exp: 0.38, dmg: 7, ac: 5 },
-  { id: 'd6', name: '鐮刀死神', grade: '英雄', exp: 0.65, dmg: 12, ac: 8 },
-  { id: 'd7', name: '安塔瑞斯', grade: '傳說', exp: 1.0, dmg: 20, ac: 14 },
-  { id: 'd8', name: '神話吉爾塔斯', grade: '神話', exp: 1.5, dmg: 35, ac: 22 }
-];
-
-const MAPS = [
-  { name: '01. 說話之島 (Lv.1~15)', bg: '#18241d', mobs: [
-    { name: '妖魔', lv: 2, hp: 55, atk: 8, ac: 1, exp: 20, minA: 25, maxA: 45, dia: 0, boss: false, icon: '👺', drops: [['mat_leather', 0.4], ['red_pot', 0.3]] },
-    { name: '狼人', lv: 6, hp: 130, atk: 16, ac: 3, exp: 48, minA: 60, maxA: 110, dia: 0, boss: false, icon: '🐺', drops: [['mat_leather', 0.5], ['w_dagger', 0.04], ['scroll_arm', 0.03]] },
-    { name: '【BOSS】巴風特', lv: 15, hp: 650, atk: 42, ac: 8, exp: 300, minA: 400, maxA: 750, dia: 30, boss: true, icon: '🐐', drops: [['scroll_wpn', 0.35], ['w_katana', 0.12], ['mat_gem', 0.8]] }
-  ]},
-  { name: '02. 古魯丁地監 (Lv.15~30)', bg: '#1b1726', mobs: [
-    { name: '骷髏弓箭手', lv: 18, hp: 320, atk: 34, ac: 6, exp: 105, minA: 140, maxA: 240, dia: 0, boss: false, icon: '💀', drops: [['mat_iron', 0.45], ['a_leather', 0.06], ['scroll_arm', 0.05]] },
-    { name: '食屍鬼', lv: 24, hp: 520, atk: 48, ac: 9, exp: 170, minA: 230, maxA: 380, dia: 0, boss: false, icon: '🧟', drops: [['mat_gem', 0.3], ['scroll_wpn', 0.05], ['orange_pot', 0.25]] },
-    { name: '【BOSS】死亡騎士', lv: 30, hp: 1800, atk: 88, ac: 16, exp: 1050, minA: 1500, maxA: 2800, dia: 80, boss: true, icon: '⚔️', drops: [['w_dk_sword', 0.08], ['a_dk_armor', 0.08], ['scroll_wpn', 0.5]] }
-  ]},
+function el(t,a,c){
+  const n=document.createElement(t);
+  if(a)for(const k in a){
+    if(k==='c')n.className=a[k];
+    else if(k==='s')n.style.cssText=a[k];
+    else if(k.startsWith('on'))n.addEventListener(k.slice(2).toLowerCase(),a[k]);
+    else n[k]=a[k];
+  }
+  if(c)(Array.isArray(c)?c:new Array(c)).forEach(function(x){
+    if(x!==null&&x!==undefined)n.appendChild(typeof x==='string'||typeof x==='number'?document.createTextNode(String(x)):x);
+  });
+  return n;
+}
+function cycKey(){const d=new Date(Date.now()-216e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function chkDaily(){
+  if(!P)return 0;const c=cycKey();
+  if(!P.dy||P.dy.c!==c){
+    P.dy={c:c,p:{},cl:{},bn:0};P.tk=P.tk||{m:0,d:0};P.tk.m+=50;P.tk.d+=50;save();return 1;
+  }
+  return 0;
+}
+function save(){if(P)try{localStorage.setItem('lwm2_'+acc,JSON.stringify(P));}catch(e){}}
+function log(m,col){
+  logs.push({m:m,c:col||'#e2e8f0'});if(logs.length>30)logs.shift();
+  const b=document.getElementById('lbox');
+  if(b){b.appendChild(el('div',{s:'color:'+(col||'#e2e8f0')},m));if(b.children.length>30)b.removeChild(b.firstChild);b.scrollTop=b.scrollHeight;}
+}
+function nExp(lv){return Math.floor(100*Math.pow(1.28,lv-1));}
+function stats(){
+  const s=P.st,c=CLS[P.cls],w=P.eq.w?ITM[P.eq.w.id]:null,a=P.eq.a?ITM[P.eq.a.id]:null;
+  const wp=P.eq.w?P.eq.w.p:0,ap=P.eq.a?P.eq.a.p:0;
+  const m=MPH.find(function(x){return x.id===P.am;})||{a:0};
+  const d=DLL.find(function(x){return x.id===P.ad;})||{e:0,a:0,c:0};
+  const mhp=c.hp+(P.lv-1)*c.hl+(s.CON-10)*18,mmp=c.mp+(P.lv-1)*c.ml+(s.WIS-10)*6;
+  let atk=5+Math.floor(P.lv*.8)+m.a+d.a+(w?(w.a||0)+wp*2:0);
+  if(P.cls==='elf'||P.cls==='gunslinger')atk+=Math.floor(s.DEX*.9);
+  else if(P.cls==='wizard')atk+=Math.floor(s.INT*.95)+(w&&w.ma?w.ma:0);
+  else if(P.cls==='darkelf')atk+=Math.floor(s.STR*.75)+Math.floor(s.DEX*.45);
+  else if(P.cls==='paladin')atk+=Math.floor(s.STR*.6)+Math.floor(s.DEX*.95);
+  else atk+=Math.floor(s.STR*.85);
+  if(P.bf>0)atk=Math.floor(atk*1.15);
+  const ac=Math.floor(s.DEX*.35)+(a?a.ac+ap:0)+d.c+Math.floor(P.lv*.25);
+  const mr=s.WIS*2+(a?a.mr:0);
+  let cr=Math.min(50,5+Math.floor((s.STR+s.DEX+s.INT)*.25));if(P.cls==='darkelf')cr=Math.min(60,cr+8);
+  const msh=P.cls==='paladin'?Math.floor(((P.iw+P.lv)*P.lv)/2):0;
+  return{mhp:mhp,mmp:mmp,msh:msh,atk:atk,ac:ac,mr:mr,cr:cr,eb:d.e};
+}
+function spMob(){const m=MAP[mIdx].m[bIdx];mSt={hp:m.hp,max:m.hp,stn:0};}
+function atk(sk){
+  const d=stats(),mb=MAP[mIdx].m[bIdx],c=CLS[P.cls];let x=1;
+  if(sk){
+    if(P.mp<c.sm){if(!aHunt)log('魔力不足！','#fc8181');return;}
