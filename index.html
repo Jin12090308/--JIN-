@@ -54,7 +54,7 @@
   .item-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid #292015; font-size: 12px; gap: 6px; }
 </style>
 </head>
-<body>
+<body onload="initGame()">
 
 <div id="screen-login" class="screen">
   <div class="panel">
@@ -64,8 +64,8 @@
     <input type="text" id="login-user" value="Player01">
     <label>密碼</label>
     <input type="password" id="login-pass" value="00000000">
-    <button type="button" class="primary" id="btn-login" onclick="handleLogin()">登入亞丁世界</button>
-    <div id="login-msg" style="color:#ffd67a;font-size:12px;text-align:center;margin-top:8px;">系統就緒，請點擊登入</div>
+    <button type="button" class="primary" id="btn-login">登入亞丁世界</button>
+    <div id="login-msg" style="color:#6be875;font-size:12px;text-align:center;margin-top:8px;">點擊上方按鈕即可進入遊戲</div>
   </div>
 </div>
 
@@ -75,19 +75,19 @@
     <div class="subtitle">天堂W 能力點數額外加成系統</div>
     <input type="text" id="char-name" value="亞丁聖騎士" maxlength="10">
     <div class="class-grid" id="class-selector">
-      <div class="class-btn active" onclick="selectClass('王族',this)">王族</div>
-      <div class="class-btn" onclick="selectClass('騎士',this)">騎士</div>
-      <div class="class-btn" onclick="selectClass('妖精',this)">妖精</div>
-      <div class="class-btn" onclick="selectClass('法師',this)">法師</div>
-      <div class="class-btn" onclick="selectClass('聖騎士',this)">聖騎士</div>
+      <div class="class-btn active" data-cls="王族">王族</div>
+      <div class="class-btn" data-cls="騎士">騎士</div>
+      <div class="class-btn" data-cls="妖精">妖精</div>
+      <div class="class-btn" data-cls="法師">法師</div>
+      <div class="class-btn" data-cls="聖騎士">聖騎士</div>
     </div>
     <div id="class-desc" style="font-size:12px;color:#e6c68a;margin-bottom:8px;min-height:36px;"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;background:#1f1810;padding:6px 10px;margin-bottom:6px;font-size:13px;">
       <span>剩餘點數：<b id="pts-left" style="color:#ffd67a;font-size:16px;">5</b></span>
-      <button type="button" style="padding:3px 8px;font-size:12px;" onclick="resetAlloc()">重置</button>
+      <button type="button" id="btn-reset-pts" style="padding:3px 8px;font-size:12px;">重置</button>
     </div>
     <div id="stats-box"></div>
-    <button type="button" class="primary" onclick="confirmCreate()">進入說話之島</button>
+    <button type="button" class="primary" id="btn-confirm-create">進入說話之島</button>
   </div>
 </div>
 
@@ -104,14 +104,22 @@
       <div class="info-line"><span id="hud-gear">武+0 防+0 | AC:0</span><span id="hud-zone" style="color:#70d6ff;">說話之島</span></div>
     </div>
     <div class="top-btns">
-      <button type="button" class="mini-btn" id="btn-auto" onclick="toggleAuto()">⚔️ 內掛:關</button>
-      <button type="button" class="mini-btn" onclick="openModal('inv')">🎒 背包/書</button>
-      <button type="button" class="mini-btn" onclick="openModal('poly')">🎭 變身/娃</button>
-      <button type="button" class="mini-btn" onclick="openModal('map')">🗺️ 傳送</button>
-      <button type="button" class="mini-btn" onclick="openModal('shop')">💰 商店</button>
-      <button type="button" class="mini-btn" onclick="openModal('clan')">🛡️ 血盟</button>
-      <button type="button" class="mini-btn" onclick="openModal('stat')">📊 素質</button>
-      <button type="button" class="mini-btn" onclick="saveGame(true)">💾 存檔</button>
+      <button type="button" class="mini-btn" id="btn-auto">⚔️ 內掛:關</button>
+      <button type="button" class="mini-btn" data-tab="inv">🎒 背包/書</button>
+      <button type="button" class="mini-btn" data-tab="poly">🎭 變身/娃</button>
+      <button type="button" class="mini-btn" data-tab="map">🗺️ 傳送</button>
+      <button type="button" class="mini-btn" data-tab="shop">💰 商店</button>
+      <button type="button" class="mini-btn" data-tab="clan">🛡️ 血盟</button>
+      <button type="button" class="mini-btn" data-tab="stat">📊 素質</button>
+      <button type="button" class="mini-btn" id="btn-save">💾 存檔</button>
     </div>
   </div>
   <div id="chat-log"></div>
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
+  <div class="action-pad" id="action-pad"></div>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div id="modal-box" class="modal"></div>
+</div>
+
