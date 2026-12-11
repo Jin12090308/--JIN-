@@ -5,308 +5,467 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>天堂網頁版｜說話之島</title>
+  <title>天堂網頁版｜說話之島 · 2.5D 終極離線版</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-    body {
-      background: #090a0d;
-      color: #e6dfd3;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    :root {
+      --bg-dark: #0b0d12;
+      --panel-bg: #151922;
+      --panel-border: #383e4d;
+      --gold: #d4af37;
+      --gold-light: #f5da81;
+      --text-main: #eaedf2;
+      --text-muted: #949ba8;
+      --hp-color: #d93638;
+      --mp-color: #2979ff;
+      --exp-color: #2eb85c;
+      --shield-color: #00bcd4;
+      --btn-bg: #222733;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050608;
+      color: var(--text-main);
+      font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, sans-serif;
+      overflow: hidden;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      align-items: center;
     }
+
     #app {
       width: 100%;
       max-width: 460px;
-      background: #141619;
-      border-left: 1px solid #2b2924;
-      border-right: 1px solid #2b2924;
+      height: 100%;
+      max-height: 920px;
+      background-color: var(--bg-dark);
+      border-left: 1px solid #1f2430;
+      border-right: 1px solid #1f2430;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
       position: relative;
+      overflow: hidden;
     }
-    .top-bar {
-      background: #111315;
-      border-bottom: 1px solid #3a3426;
-      padding: 10px 12px;
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
-    .game-title { font-size: 0.95rem; color: #d8b878; font-weight: bold; }
-    .top-icons { display: flex; gap: 8px; }
-    .icon-btn {
-      background: #1c1e22;
-      border: 1px solid #4a4231;
-      color: #d8b878;
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-size: 0.78rem;
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      background: var(--btn-bg);
+      color: var(--text-main);
+      border: 1px solid var(--panel-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: background 0.12s, transform 0.08s;
+      text-align: center;
+      font-weight: 500;
     }
-    .hud-box {
-      padding: 8px 12px;
-      background: #181a1e;
-      border-bottom: 1px solid #2c2a24;
-      font-size: 0.82rem;
+
+    .btn:active {
+      transform: scale(0.96);
     }
-    .hud-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .bar-bg { background: #0a0b0d; height: 14px; border-radius: 3px; border: 1px solid #333; position: relative; overflow: hidden; margin-bottom: 4px; }
-    .bar-hp { background: linear-gradient(90deg, #8a1919, #d93838); height: 100%; transition: width 0.15s; }
-    .bar-exp { background: linear-gradient(90deg, #1d4ed8, #3b82f6); height: 100%; transition: width 0.15s; }
-    .bar-lbl { position: absolute; inset: 0; text-align: center; font-size: 0.7rem; line-height: 13px; color: #fff; text-shadow: 1px 1px 1px #000; }
-    .map-wrap { padding: 8px 12px; background: #101410; }
-    .map-info { display: flex; justify-content: space-between; font-size: 0.76rem; color: #9eb38c; margin-bottom: 4px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: 2px;
-      aspect-ratio: 9 / 7;
-      border: 1px solid #4a3e28;
-      padding: 2px;
-      background: #172417;
+
+    .btn-primary {
+      background: linear-gradient(180deg, #c2932b, #8a6212);
+      border-color: var(--gold-light);
+      color: #fff;
+      font-weight: bold;
     }
-    .cell {
-      background: #1d2e1d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      border-radius: 2px;
+
+    .btn-danger {
+      background: #4d1c1e;
+      border-color: #853033;
+      color: #ffb8b8;
     }
-    .cell.town { background: #2e261b; border: 1px dashed #7a623c; }
-    .cell.anchor { box-shadow: inset 0 0 0 1.5px #ef4444; }
-    .bottom-area {
+
+    .btn-success {
+      background: #1a472a;
+      border-color: #2e7d4b;
+      color: #b8f5cd;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
       padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #141619;
-      border-top: 1px solid #2b2924;
-    }
-    .dpad { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; }
-    .dpad button {
-      height: 38px;
-      background: #22252a;
-      border: 1px solid #444;
-      color: #ddd;
-      border-radius: 4px;
-      font-size: 0.95rem;
-      touch-action: manipulation;
-    }
-    .quick-slots { display: flex; gap: 6px; }
-    .slot-btn {
-      width: 48px; height: 48px;
-      background: #1d1f24;
-      border: 1px solid #594d36;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      background: #0d1016;
+      border: 1px solid var(--panel-border);
       border-radius: 6px;
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.95rem;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .row {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
+      gap: 6px;
     }
-    .auto-circle {
-      width: 60px; height: 60px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #2a2d34 0%, #141619 100%);
-      border: 2px solid #5c5340;
-      color: #a3a3a3;
-      font-weight: bold;
-      font-size: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(0,0,0,0.6);
-      touch-action: manipulation;
+
+    /* 創角介面 */
+    .class-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
     }
-    .auto-circle.on {
-      border-color: #4ade80;
-      color: #4ade80;
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
-    }
-    .log-box {
-      flex: 1;
-      min-height: 90px;
-      max-height: 120px;
-      overflow-y: auto;
-      background: #0b0c0e;
-      padding: 8px 12px;
+
+    .class-tab {
+      padding: 8px 2px;
+      text-align: center;
+      background: #10131a;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
       font-size: 0.78rem;
-      line-height: 1.45;
-      border-top: 1px solid #24262b;
+      cursor: pointer;
     }
-    .assist-modal {
-      display: none;
+
+    .class-tab.selected {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: #262115;
+      font-weight: bold;
+    }
+
+    .preview-box {
+      min-height: 96px;
+      padding: 10px;
+      background: radial-gradient(circle, #252b38 0%, #10131a 100%);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .stat-item {
+      background: #0f1218;
+      padding: 7px 8px;
+      border-radius: 6px;
+      border: 1px solid #262c38;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    /* 主遊戲畫面 */
+    #screen-game {
+      padding: 9px;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+    }
+
+    .bars {
+      margin-top: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .bar-wrap {
+      background: #0c0e14;
+      border: 1px solid #2a303d;
+      border-radius: 5px;
+      height: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-wrap.full {
+      grid-column: span 2;
+      height: 13px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      transition: width 0.15s ease-out;
+    }
+
+    .bar-text {
       position: absolute;
       inset: 0;
-      background: #151618;
-      z-index: 100;
-      flex-direction: column;
-      border: 1px solid #695838;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px #000;
     }
-    .assist-modal.open { display: flex; }
-    .assist-header {
+
+    /* 2.5D Canvas 視窗 */
+    .viewport {
+      margin-top: 6px;
+      flex: 1;
+      min-height: 205px;
+      background: #0d120e;
+      border: 2px solid var(--panel-border);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: #1b1c1f;
-      border-bottom: 1px solid #4f422b;
+      align-items: flex-start;
+      pointer-events: none;
     }
-    .assist-header h2 { font-size: 1.05rem; color: #e6dcc8; font-weight: bold; }
-    .close-btn {
-      background: #232428;
-      border: 1px solid #5c4e36;
-      color: #d8c8a8;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
+
+    .badge {
+      background: rgba(0, 0, 0, 0.76);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      pointer-events: auto;
     }
-    .tabs {
+
+    /* 戰鬥紀錄 */
+    .combat-log {
+      margin-top: 5px;
+      height: 54px;
+      background: #0b0d12;
+      border: 1px solid #252a36;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      color: #b4bcc9;
+      overflow-y: auto;
+      line-height: 1.35;
+    }
+
+    /* 快捷與功能列（兩排 8 功能） */
+    .quick-bar {
+      margin-top: 5px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #101113;
-      border-bottom: 1px solid #3d3423;
+      gap: 4px;
     }
-    .tab-btn {
-      padding: 10px 4px;
+
+    .q-btn {
+      background: #1a1f2b;
+      border: 1px solid #353c4d;
+      border-radius: 6px;
+      padding: 5px 2px;
+      font-size: 0.71rem;
+      color: var(--text-main);
       text-align: center;
-      font-size: 0.85rem;
-      color: #8c8880;
-      background: #16171a;
-      border: none;
-      border-right: 1px solid #292722;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: #26231c;
-      color: #f0c975;
-      border-bottom: 2px solid #d4af37;
+
+    .q-btn.active-auto {
+      background: #1f4d2e;
+      border-color: #4ade80;
+      color: #bbf7d0;
       font-weight: bold;
     }
-    .assist-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 14px;
-    }
-    .sec-title {
-      color: #c9a656;
-      font-size: 0.82rem;
-      padding-bottom: 6px;
-      margin: 6px 0 8px 0;
-      border-bottom: 1px solid #2e2c27;
-    }
-    .setting-row {
+
+    /* 底部操作區 */
+    .controls-area {
+      margin-top: 6px;
+      padding-bottom: 3px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #222326;
-      gap: 10px;
+      gap: 9px;
     }
-    .setting-info { flex: 1; }
-    .setting-name { font-size: 0.9rem; color: #ece6da; margin-bottom: 3px; }
-    .setting-desc { font-size: 0.75rem; color: #8c8982; line-height: 1.35; }
-    .gold-outline-btn {
-      background: #1f1d18;
-      border: 1px solid #7d673e;
-      color: #e8cfa0;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 3px;
-      white-space: nowrap;
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 42px);
+      grid-template-rows: repeat(3, 42px);
+      gap: 4px;
+    }
+
+    .dpad-btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       cursor: pointer;
     }
-    .switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0;
-      background-color: #2c2d30; border: 1px solid #4a4b50;
-      transition: .2s; border-radius: 24px;
+
+    .dpad-btn:active {
+      background: var(--gold);
+      color: #000;
     }
-    .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px;
-      left: 2px; bottom: 2px; background-color: #9e9e9e;
-      transition: .2s; border-radius: 50%;
+
+    .action-pad {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
     }
-    input:checked + .slider { background-color: #6e5323; border-color: #d4af37; }
-    input:checked + .slider:before { transform: translateX(22px); background-color: #fff3d1; }
-    .range-wrap { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    input[type="range"] { flex: 1; accent-color: #d4af37; }
-    .range-val { font-size: 0.82rem; color: #f0c975; min-width: 44px; text-align: right; }
+
+    .action-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .act-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      color: var(--text-main);
+      font-weight: bold;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .act-btn:active {
+      transform: scale(0.95);
+    }
+
+    .act-atk {
+      background: linear-gradient(180deg, #5c2225, #381315);
+      border-color: #a83e43;
+      height: 50px;
+      font-size: 0.92rem;
+      color: #ffe4e4;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 15px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #10131a;
+      border: 1px solid #282e3b;
+      border-radius: 7px;
+      margin-top: 7px;
+      font-size: 0.83rem;
+    }
   </style>
 </head>
 <body>
 <div id="app">
-  <div class="top-bar">
-    <div class="game-title">⚔️ 天堂網頁版｜說話之島</div>
-    <div class="top-icons">
-      <button class="icon-btn" onclick="openShop()">🏪 強化</button>
-      <button class="icon-btn" onclick="toggleAssist(true)">⚙️ 輔助</button>
-    </div>
-  </div>
 
-  <div class="hud-box">
-    <div class="hud-row">
-      <span id="ui-lv">Lv.1 騎士 (+0劍)</span>
-      <span style="color:#f0c975;">💰 <span id="ui-adena">300</span> 天幣</span>
-    </div>
-    <div class="bar-bg">
-      <div class="bar-hp" id="bar-hp" style="width:100%"></div>
-      <div class="bar-lbl" id="txt-hp">HP 100 / 100</div>
-    </div>
-    <div class="bar-bg" style="margin-bottom:0;">
-      <div class="bar-exp" id="bar-exp" style="width:0%"></div>
-      <div class="bar-lbl" id="txt-exp">EXP 0.00%</div>
-    </div>
-  </div>
-
-  <div class="map-wrap">
-    <div class="map-info">
-      <span id="ui-loc">⛺ 說話之島村莊（安全區）</span>
-      <span id="ui-anchor-txt">記憶座標：未設定</span>
-    </div>
-    <div class="grid" id="map-grid"></div>
-  </div>
-
-  <div class="bottom-area">
-    <div class="dpad">
-      <div></div><button onclick="manualMove(0,-1)">▲</button><div></div>
-      <button onclick="manualMove(-1,0)">◀</button><button onclick="manualAttack()">⚔️</button><button onclick="manualMove(1,0)">▶</button>
-      <div></div><button onclick="manualMove(0,1)">▼</button><div></div>
-    </div>
-
-    <div class="quick-slots">
-      <button class="slot-btn" onclick="usePotion()">
-        <span>🧪 紅水</span>
-        <b id="ui-pot" style="color:#f87171;">15</b>
-      </button>
-      <button class="slot-btn" onclick="useTeleport()">
-        <span>📜 瞬卷</span>
-        <b id="ui-tele" style="color:#60a5fa;">8</b>
-      </button>
-      <button class="slot-btn" onclick="useHomeScroll()">
-        <span>🏠 回卷</span>
-        <b id="ui-home" style="color:#facc15;">5</b>
-      </button>
-    </div>
-
-    <div class="auto-circle" id="btn-auto" onclick="toggleAuto()">
-      <span>AUTO</span>
-      <span id="auto-status" style="font-size:0.65rem;">OFF</span>
-    </div>
-  </div>
-
-  <div class="log-box" id="log-box"></div>
-
-  <div class="assist-modal" id="assist-modal">
-    <div class="assist-header">
-      <h2>⚙️ 輔助系統</h2>
