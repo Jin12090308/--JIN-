@@ -56,10 +56,7 @@ input {
 .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
 .tab { padding: 8px 2px; text-align: center; background: #10131a; border: 1px solid var(--border); border-radius: 6px; font-size: 0.76rem; cursor: pointer; }
 .tab.on { border-color: var(--gold); color: var(--gold2); background: #262115; font-weight: bold; }
-.preview {
-  padding: 10px; background: #10131a; border: 1px solid var(--border); border-radius: 8px;
-  margin-top: 10px; text-align: center;
-}
+.preview { padding: 10px; background: #10131a; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; text-align: center; }
 .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
 .sitem { background: #0f1218; padding: 6px 8px; border-radius: 6px; border: 1px solid #262c38; display: flex; justify-content: space-between; font-size: 0.82rem; }
 #screen-game { padding: 8px; overflow: hidden; }
@@ -104,7 +101,7 @@ canvas { width: 100%; height: 100%; display: block; }
     <input type="text" id="login-acc" value="wuren1209@gmail.com" />
     <label>密碼</label>
     <input type="password" id="login-pwd" value="00000000" />
-    <div class="btn btn-gold" onclick="handleLogin()">進入亞丁大陸</div>
+    <button type="button" class="btn btn-gold" style="width:100%;" onclick="handleLogin()">進入亞丁大陸</button>
   </div>
   <div class="card" style="font-size:0.8rem; color:var(--muted); line-height:1.5;">
     <strong style="color:var(--gold2);">完整系統收錄：</strong><br/>
@@ -119,16 +116,16 @@ canvas { width: 100%; height: 100%; display: block; }
       <h2>選擇角色</h2>
       <div class="sub" id="acc-display">帳號：</div>
     </div>
-    <div class="btn btn-sm" onclick="switchScreen('screen-login')">登出</div>
+    <button type="button" class="btn btn-sm" onclick="switchScreen('screen-login')">登出</button>
   </div>
   <div id="char-list-container"></div>
-  <div class="btn btn-gold" style="margin-top:14px;" onclick="openCreateChar()">＋ 創立新角色</div>
+  <button type="button" class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="openCreateChar()">＋ 創立新角色</button>
 </div>
 
 <div id="screen-char-create" class="screen">
   <div class="row">
     <h2>創立角色</h2>
-    <div class="btn btn-sm" onclick="switchScreen('screen-char-select')">返回</div>
+    <button type="button" class="btn btn-sm" onclick="switchScreen('screen-char-select')">返回</button>
   </div>
   <div class="tabs">
     <div class="tab on" data-cls="王族" onclick="selectClass('王族')">👑王族</div>
@@ -144,14 +141,14 @@ canvas { width: 100%; height: 100%; display: block; }
   <div class="card">
     <div class="row">
       <span style="font-size:0.84rem; color:var(--gold2);">初始能力值（總和 75 點）</span>
-      <div class="btn btn-sm" onclick="rollStats()">🎲 重抽</div>
+      <button type="button" class="btn btn-sm" onclick="rollStats()">🎲 重抽</button>
     </div>
     <div class="sgrid" id="stat-grid"></div>
   </div>
   <div class="card">
     <label>角色名稱</label>
     <input type="text" id="new-char-name" maxlength="12" placeholder="輸入角色名稱" />
-    <div class="btn btn-gold" onclick="confirmCreateChar()">完成創角並進入遊戲</div>
+    <button type="button" class="btn btn-gold" style="width:100%;" onclick="confirmCreateChar()">完成創角並進入遊戲</button>
   </div>
 </div>
 
@@ -162,16 +159,12 @@ canvas { width: 100%; height: 100%; display: block; }
       <div style="font-size:0.71rem; color:var(--muted);" id="hud-info">AC:10 | 金幣:0</div>
     </div>
     <div class="row">
-      <div class="btn btn-sm" id="btn-sound" onclick="toggleSound()">🔊</div>
-      <div class="btn btn-sm" onclick="openMapModal()">🗺️傳送</div>
-      <div class="btn btn-sm" onclick="exitToCharSelect()">角色</div>
+      <button type="button" class="btn btn-sm" id="btn-sound" onclick="toggleSound()">🔊</button>
+      <button type="button" class="btn btn-sm" onclick="openMapModal()">🗺️傳送</button>
+      <button type="button" class="btn btn-sm" onclick="exitToCharSelect()">角色</button>
     </div>
   </div>
 
   <div class="bars">
     <div class="bwrap"><div class="bfill" id="bar-hp" style="width:100%; background:#d93638;"></div><div class="btxt" id="txt-hp">HP 100/100</div></div>
     <div class="bwrap"><div class="bfill" id="bar-mp" style="width:100%; background:#2979ff;"></div><div class="btxt" id="txt-mp">MP 30/30</div></div>
-    <div class="bwrap full"><div class="bfill" id="bar-shield" style="width:0%; background:#00bcd4;"></div><div class="btxt" id="txt-shield">🛡️ 護盾 0 / 0</div></div>
-    <div class="bwrap full"><div class="bfill" id="bar-exp" style="width:0%; background:#2eb85c;"></div><div class="btxt" id="txt-exp">EXP 0.0%</div></div>
-  </div>
-
