@@ -2,184 +2,1257 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
-<title>天堂網頁版：血精靈聖騎士終極整合單檔版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>天堂網頁版・抽卡無限進化完全版</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-body{background:#0b0e14;color:#e5e7eb;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;overflow-x:hidden}
-.wrap{max-width:1120px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-.panel{background:#131822;border:1px solid #293245;border-radius:8px;padding:10px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn{background:#1f2937;color:#f3f4f6;border:1px solid #374151;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;transition:.15s}
-.btn:hover{background:#374151}.btn-gold{background:#78350f;border-color:#d97706;color:#fef3c7}
-.btn-red{background:#7f1d1d;border-color:#dc2626;color:#fee2e2}.btn-blue{background:#1e3a8a;border-color:#3b82f6;color:#dbeafe}
-.btn-emerald{background:#064e3b;border-color:#10b981;color:#d1fae5}
-.tag{font-size:11px;padding:2px 6px;border-radius:4px;background:#1e293b;border:1px solid #334155}
-.bar-bg{height:10px;background:#090d16;border-radius:5px;overflow:hidden;border:1px solid #1f2937;flex:1}
-.bar-fill{height:100%;transition:width .15s}
-canvas{width:100%;height:340px;background:#090c12;border:1px solid #2b3548;border-radius:8px;display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
-input,select,textarea{background:#0b0f19;color:#f9fafb;border:1px solid #374151;border-radius:6px;padding:6px 8px;font-size:12px}
-.log{height:110px;overflow-y:auto;font-size:12px;line-height:1.5;background:#080b11;padding:6px 8px;border-radius:6px;border:1px solid #1f2937}
-.card-common{color:#e5e7eb;border-color:#6b7280}.card-adv{color:#4ade80;border-color:#16a34a}
-.card-rare{color:#60a5fa;border-color:#2563eb}.card-hero{color:#f87171;border-color:#dc2626}
-.card-mythic{color:#fbbf24;border-color:#f59e0b;background:rgba(120,53,15,.35)}
+  :root {
+    --bg: #0b0e14;
+    --panel: #131823;
+    --panel2: #1a2130;
+    --border: #2a3447;
+    --gold: #eab308;
+    --gold-dim: #a16207;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --white-c: #e2e8f0;
+    --green-c: #22c55e;
+    --blue-c: #3b82f6;
+    --red-c: #ef4444;
+    --purple-c: #a855f7;
+    --myth-c: #f59e0b;
+    --hp-c: #dc2626;
+    --mp-c: #2563eb;
+    --sh-c: #06b6d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-x: hidden;
+    padding-bottom: 58px;
+  }
+  .btn {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: linear-gradient(180deg, #b45309, #78350f); border-color: var(--gold); color: #fef08a; }
+  .btn.success { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+  .btn.danger { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+  .btn.info { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .field {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .header {
+    background: linear-gradient(180deg, #171e2e, #0f131c);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .char-title { font-weight: 700; font-size: 14px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; }
+  .res-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; }
+  .res-pill { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; display: flex; align-items: center; gap: 4px; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .bar-box { background: #090c10; border: 1px solid var(--border); border-radius: 4px; height: 16px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.15s; }
+  .bar-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+  .exp-bar { height: 6px; background: #090c10; border-radius: 3px; margin-top: 5px; overflow: hidden; border: 1px solid #1e293b; }
+  .exp-fill { height: 100%; background: linear-gradient(90deg, #eab308, #fde047); width: 0%; transition: width 0.2s; }
+  .stage-wrap {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #1c2538 0%, #0b0e14 85%);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px 8px;
+  }
+  canvas#battleCanvas { width: 100%; height: 185px; display: block; border-radius: 6px; background: rgba(7, 10, 16, 0.65); border: 1px solid #1e293b; }
+  .stage-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+  .combat-log {
+    margin-top: 6px;
+    background: #080b10;
+    border: 1px solid #1e293b;
+    border-radius: 5px;
+    height: 62px;
+    overflow-y: auto;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .combat-log div { margin-bottom: 2px; }
+  .panel { padding: 10px; display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .card-title { font-weight: 700; font-size: 13px; color: var(--gold); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #101520;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    z-index: 30;
+    height: 52px;
+  }
+  .nav-btn {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+    cursor: pointer;
+  }
+  .nav-btn.active { color: var(--gold); background: rgba(234, 179, 8, 0.08); border-top: 2px solid var(--gold); }
+  .badge-dot { position: absolute; top: 5px; right: 16%; background: #ef4444; color: #fff; font-size: 9px; padding: 0 4px; border-radius: 8px; }
+  .gacha-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    position: relative;
+  }
+  .grade-white { border-color: #64748b; color: var(--white-c); }
+  .grade-green { border-color: var(--green-c); color: var(--green-c); }
+  .grade-blue { border-color: var(--blue-c); color: var(--blue-c); }
+  .grade-red { border-color: var(--red-c); color: var(--red-c); }
+  .grade-purple { border-color: var(--purple-c); color: var(--purple-c); }
+  .grade-myth { border-color: var(--myth-c); color: var(--myth-c); box-shadow: 0 0 8px rgba(245, 158, 11, 0.35); }
+  .inv-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .pixel-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 4px; background: #090d14; border: 1px solid #334155;
+    image-rendering: pixelated;
+  }
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-box {
+    background: var(--panel); border: 1px solid var(--gold); border-radius: 10px;
+    width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto; padding: 14px;
+  }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #243044; }
 </style>
 </head>
 <body>
-<div id="loginBox" class="wrap" style="max-width:440px;margin-top:32px">
-  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
-    <div style="font-size:16px;font-weight:700;color:#fbbf24">亞丁大陸：天堂網頁終極完全版</div>
-    <div style="font-size:12px;color:#9ca3af">輸入任意帳號密碼自動讀取或建立專屬存檔，支援 Base64 匯入還原。</div>
-    <input id="accInput" placeholder="請輸入遊戲帳號 (預設: adena01)" value="adena01" />
-    <input id="pwdInput" type="password" placeholder="請輸入密碼 (預設: 1234)" value="1234" />
-    <div class="row">
-      <button class="btn btn-gold" onclick="loginGame()" style="flex:1">進入亞丁世界</button>
-      <button class="btn" onclick="importSavePrompt()">匯入存檔碼</button>
+<div id="createModal" class="modal-mask" style="display:none;">
+  <div class="modal-box">
+    <div class="card-title"><span>⚔️ 天堂網頁版・創立角色</span><span class="tag">初始抽卡 1000 次</span></div>
+    <div style="margin-bottom:8px;">
+      <label style="font-size:12px;color:var(--muted);">角色名稱：</label>
+      <input type="text" id="inpName" class="field" value="亞丁守護者" maxlength="12" style="width:100%;margin-top:4px;">
     </div>
+    <div style="margin-bottom:8px;">
+      <label style="font-size:12px;color:var(--muted);">選擇職業（血精靈聖騎士享有專屬護盾與高權重骰點）：</label>
+      <select id="selClass" class="field" style="width:100%;margin-top:4px;" onchange="rollDice()">
+        <option value="paladin">血精靈聖騎士（護盾公式 + 高權重敏20精20）</option>
+        <option value="knight">王族騎士（高血量近戰輸出）</option>
+        <option value="elf">妖精射手（高敏捷遠程連擊）</option>
+        <option value="mage">黑魔法師（高智力元素爆擊）</option>
+      </select>
+    </div>
+    <div class="card" style="background:#0d121b;">
+      <div class="card-title">
+        <span>🎲 創角能力骰子（總和 75 點｜單項 7~20）</span>
+        <button class="btn primary" onclick="rollDice()">重骰點數</button>
+      </div>
+      <div class="grid3" id="diceDisplay"></div>
+    </div>
+    <button class="btn primary" style="width:100%;padding:10px;font-size:14px;" onclick="confirmCreate()">進入亞丁大陸（領取 1000 抽）</button>
   </div>
 </div>
-<div id="createBox" class="wrap" style="max-width:520px;margin-top:24px;display:none">
-  <div class="panel" style="display:flex;flex-direction:column;gap:10px">
-    <div style="font-size:15px;font-weight:700;color:#fde68a">創建角色（總和 75 點骰子，單項 7~20）</div>
-    <div class="row" id="classBtns">
-      <button class="btn" onclick="selectClass('royal')">王族</button>
-      <button class="btn" onclick="selectClass('knight')">騎士</button>
-      <button class="btn" onclick="selectClass('elf')">妖精</button>
-      <button class="btn" onclick="selectClass('mage')">法師</button>
-      <button class="btn btn-gold" onclick="selectClass('paladin')">血精靈聖騎士</button>
+<div id="gachaModal" class="modal-mask" style="display:none;" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-box">
+    <div class="card-title">
+      <span id="gachaModalTitle">抽卡結果</span>
+      <button class="btn" onclick="document.getElementById('gachaModal').style.display='none'">關閉</button>
     </div>
-    <div id="classDesc" style="font-size:12px;color:#a7f3d0">血精靈聖騎士：金髮綠眼白金紅紋重甲，高權重骰出敏20精20，護盾=(基礎WIS+Lv)*Lv。</div>
-    <div id="statRollView" class="row" style="justify-content:space-between;background:#0b0f19;padding:8px;border-radius:6px"></div>
-    <div class="row">
-      <button class="btn btn-blue" onclick="rerollStats()">重新擲骰 (75點)</button>
-      <button class="btn btn-emerald" onclick="confirmCreate()" style="flex:1">確認創角並開始冒險</button>
-    </div>
+    <div id="gachaResultGrid" class="grid3" style="max-height:58vh;overflow-y:auto;"></div>
   </div>
 </div>
-<div id="gameBox" class="wrap" style="display:none">
-  <div class="panel row" style="justify-content:space-between">
-    <div class="row">
-      <span id="hudName" style="font-weight:700;color:#fbbf24"></span>
-      <span id="hudLv" class="tag"></span>
-      <span id="hudGold" class="tag" style="color:#fde047"></span>
-      <span id="hudRebirth" class="tag" style="color:#c4b5fd"></span>
+<div class="header">
+  <div class="top-row">
+    <div class="char-title">
+      <span id="uiName">亞丁守護者</span>
+      <span class="tag" id="uiClass">血精靈聖騎士</span>
+      <span class="tag" style="color:#fde047;border-color:#ca8a04;">Lv.<span id="uiLv">1</span></span>
     </div>
-    <div class="row">
-      <button class="btn btn-emerald" onclick="toggleAuto()">自動掛機: <span id="autoTxt">開啟</span></button>
-      <button class="btn" onclick="toggleAudio()">音效: <span id="audioTxt">開啟</span></button>
-      <button class="btn btn-blue" onclick="saveGame(true)">立即存檔</button>
-      <button class="btn" onclick="exportSavePrompt()">匯出碼</button>
-      <button class="btn" onclick="importSavePrompt()">匯入碼</button>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <button class="btn" id="btnAudio" onclick="toggleAudio()">🔊 音效</button>
+      <button class="btn" onclick="saveGame(true)">💾 存檔</button>
     </div>
   </div>
-  <div class="panel" style="display:flex;flex-direction:column;gap:6px">
-    <div class="row"><span style="width:52px;font-size:12px;color:#fca5a5">生命 HP</span><div class="bar-bg"><div id="hpBar" class="bar-fill" style="background:#ef4444;width:100%"></div></div><span id="hpTxt" style="font-size:12px;min-width:95px;text-align:right"></span></div>
-    <div class="row"><span style="width:52px;font-size:12px;color:#93c5fd">魔力 MP</span><div class="bar-bg"><div id="mpBar" class="bar-fill" style="background:#3b82f6;width:100%"></div></div><span id="mpTxt" style="font-size:12px;min-width:95px;text-align:right"></span></div>
-    <div class="row" id="shieldRow"><span style="width:52px;font-size:12px;color:#fde68a">聖光盾</span><div class="bar-bg"><div id="shBar" class="bar-fill" style="background:#f59e0b;width:100%"></div></div><span id="shTxt" style="font-size:12px;min-width:95px;text-align:right"></span></div>
-    <div class="row"><span style="width:52px;font-size:12px;color:#6ee7b7">經驗 EXP</span><div class="bar-bg"><div id="expBar" class="bar-fill" style="background:#10b981;width:0%"></div></div><span id="expTxt" style="font-size:12px;min-width:95px;text-align:right"></span></div>
+  <div class="res-row">
+    <div class="res-pill">🎟️ 免費抽獎：<strong id="uiTickets" style="color:#fde047;">1000</strong> 次</div>
+    <div class="res-pill">💰 金幣：<strong id="uiGold" style="color:#fbbf24;">10000</strong></div>
+    <div class="res-pill" id="uiPointBadge" style="display:none;border-color:#22c55e;">✨ 自由配點：<strong id="uiFreePts" style="color:#4ade80;">0</strong></div>
   </div>
-  <div class="panel row" style="justify-content:space-between">
-    <div class="row" id="zoneBtns"></div>
-    <div class="row">
-      <button class="btn btn-red" onclick="summonZoneBoss()">召喚本區BOSS</button>
-      <button class="btn btn-gold" onclick="doRebirth()" id="rebirthBtn" style="display:none">使用重生卷軸轉生(保留能力)</button>
+  <div class="bars">
+    <div class="bar-box"><div class="bar-fill" id="barHp" style="background:var(--hp-c);width:100%;"></div><div class="bar-txt" id="txtHp">HP 100/100</div></div>
+    <div class="bar-box"><div class="bar-fill" id="barMp" style="background:var(--mp-c);width:100%;"></div><div class="bar-txt" id="txtMp">MP 50/50</div></div>
+    <div class="bar-box"><div class="bar-fill" id="barSh" style="background:var(--sh-c);width:100%;"></div><div class="bar-txt" id="txtSh">護盾 0/0</div></div>
+  </div>
+  <div class="exp-bar"><div class="exp-fill" id="barExp"></div></div>
+</div>
+<div class="stage-wrap">
+  <canvas id="battleCanvas" width="600" height="185"></canvas>
+  <div class="stage-controls">
+    <select id="selMap" class="field" onchange="changeMap(this.value)" style="flex:1;min-width:125px;">
+      <option value="0">1. 說話之島（Lv.1~15）</option>
+      <option value="1">2. 古魯丁地監（Lv.15~30）</option>
+      <option value="2">3. 妖精森林（Lv.30~50）</option>
+      <option value="3">4. 奇岩地監（Lv.50~70）</option>
+      <option value="4">5. 龍之谷（Lv.70~90）</option>
+      <option value="5">6. 傲慢之塔頂層（Lv.90~100）</option>
+    </select>
+    <button class="btn danger" onclick="summonBoss()">👹 召喚區域 BOSS</button>
+    <button class="btn success" id="btnAutoBattle" onclick="toggleAuto()">⚔️ 自動狩獵：開</button>
+  </div>
+  <div class="combat-log" id="combatLog"></div>
+</div>
+<div id="tab-gacha" class="panel active">
+  <div class="card">
+    <div class="card-title">
+      <span>🎴 天堂W 變身 / 魔法娃娃雙卡池</span>
+      <button class="btn primary" id="btnDailySign" onclick="claimDailySign()">📅 每日簽到 +10抽</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+      共用免費抽獎池（初始 1000 次・每日登入自動 +10 次・每領取 1 任務 +100 次）<br/>
+      機率（天堂W基準+20%）：一般白卡 74.9788%｜高級綠卡 24.2540%｜稀有藍卡 0.6611%｜英雄紅卡 0.1058%｜傳說紫/神話金彩蛋 0.0003%
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button id="poolMorphBtn" class="btn primary" style="flex:1;" onclick="switchGachaPool('morph')">🧙 變身卡池</button>
+      <button id="poolDollBtn" class="btn" style="flex:1;" onclick="switchGachaPool('doll')">🧸 魔法娃娃卡池</button>
+    </div>
+    <div class="grid3">
+      <button class="btn" onclick="doGacha(1)">單抽<br/><span style="font-size:10px;color:var(--muted);">消耗 1 次</span></button>
+      <button class="btn info" onclick="doGacha(10)">10連抽 (+1張)<br/><span style="font-size:10px;color:#93c5fd;">共11張・耗10次</span></button>
+      <button class="btn primary" onclick="doGacha(100)">快速100連 (+10張)<br/><span style="font-size:10px;color:#fef08a;">共110張・耗100次</span></button>
     </div>
   </div>
-  <canvas id="stage" width="960" height="340"></canvas>
-  <div class="panel row" id="skillBar" style="justify-content:space-between"></div>
-  <div class="grid2">
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-      <div class="row" style="justify-content:space-between">
-        <span style="font-weight:700;font-size:13px;color:#93c5fd">能力配點 / 變身娃娃抽卡 / 合成</span>
-        <span id="freePtsTxt" class="tag" style="color:#6ee7b7">自由點數: 0</span>
-      </div>
-      <div class="row" id="statAllocRow"></div>
-      <div class="row">
-        <button class="btn btn-blue" onclick="drawGacha('morph',1)">變身單抽 (5萬)</button>
-        <button class="btn btn-gold" onclick="drawGacha('morph',11)">變身10+1抽 (50萬)</button>
-        <button class="btn btn-blue" onclick="drawGacha('doll',1)">娃娃單抽 (5萬)</button>
-        <button class="btn btn-gold" onclick="drawGacha('doll',11)">娃娃10+1抽 (50萬)</button>
-      </div>
-      <div style="font-size:11px;color:#9ca3af">機率公示(已+20%): 白卡74.9788% | 綠卡24.2540% | 藍卡0.6611% | 紅卡0.1058% | 紫/金彩蛋0.0003%</div>
-      <div class="row">
-        <button class="btn" onclick="fuseCards('morph')">同階4張變身合成</button>
-        <button class="btn" onclick="fuseCards('doll')">同階4張娃娃合成</button>
-        <button class="btn btn-emerald" onclick="summonClanPet()">召喚血盟守護獸</button>
-      </div>
-      <div id="cardBox" style="font-size:12px;max-height:90px;overflow-y:auto"></div>
+  <div class="card">
+    <div class="card-title">
+      <span id="collectionTitle">🧙 已持有變身卡片（同階 4 張可合成進階）</span>
+      <button class="btn success" onclick="fuseAllCards()">⚡ 一鍵合成全部</button>
     </div>
-    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-      <div class="row" style="justify-content:space-between">
-        <span style="font-weight:700;font-size:13px;color:#fde68a">背包堆疊 / 武防強化 / 工坊 / 自動販賣</span>
-        <span style="font-size:11px;color:#fbbf24">全物品均一價 5,000 金幣</span>
-      </div>
-      <div class="row">
-        <button class="btn" onclick="buyShop('hpPot')">買治癒藥水(500)</button>
-        <button class="btn" onclick="buyShop('weaponScroll')">買對武器施法的卷軸(3萬)</button>
-        <button class="btn" onclick="buyShop('armorScroll')">買對盔甲施法的卷軸(2萬)</button>
-        <button class="btn btn-emerald" onclick="craftItem()">工坊鍛造神兵(10材料)</button>
-      </div>
-      <div class="row" id="autoSellFilters" style="font-size:11px"></div>
-      <div id="questBox" style="font-size:11px;color:#a7f3d0"></div>
-      <div id="invBox" style="font-size:12px;max-height:110px;overflow-y:auto"></div>
-    </div>
+    <div id="cardCollectionGrid" class="grid2"></div>
   </div>
-  <div class="panel"><div id="logBox" class="log"></div></div>
+</div>
+<div id="tab-quest" class="panel">
+  <div class="card">
+    <div class="card-title"><span>📜 主線與每日任務（每完成領取 +100 次抽獎）</span></div>
+    <div id="questList"></div>
+  </div>
+</div>
+<div id="tab-char" class="panel">
+  <div class="card">
+    <div class="card-title">
+      <span>📊 能力素質與自由配點</span>
+      <span class="tag">Lv.51 起每級 +1 點（單項上限 35）</span>
+    </div>
+    <div id="statList"></div>
+    <div style="margin-top:8px;font-size:11px;color:var(--muted);" id="derivedStats"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>🛡️ 職業專屬技能與護盾系統</span></div>
+    <div id="skillList" style="font-size:12px;"></div>
+  </div>
+  <div class="card" id="rebirthCard">
+    <div class="card-title"><span>♻️ Lv.100 輪迴轉生系統</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+      達到 Lv.100 可使用「重生卷軸」轉生回 Lv.1，完整保留當前素質、卡片、裝備與抽獎次數，並永久提升全傷害 +25%（目前轉生次數：<strong id="uiRebirth" style="color:var(--gold);">0</strong> 次）。
+    </div>
+    <button class="btn primary" id="btnRebirth" style="width:100%;" onclick="doRebirth()">使用重生卷軸轉生（需 Lv.100）</button>
+  </div>
+</div>
+<div id="tab-inv" class="panel">
+  <div class="card">
+    <div class="card-title">
+      <span>🎒 裝備與堆疊背包（全物品統一 5,000 金幣販賣）</span>
+      <button class="btn danger" onclick="sellAllUnEquipped()">💰 一鍵賣出未裝備物</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;background:#0c1018;padding:6px 8px;border-radius:6px;border:1px solid #1e293b;">
+      <label style="display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;">
+        <input type="checkbox" id="chkAutoSellWhite" onchange="toggleAutoSell('white', this.checked)"> 自動販賣一般白裝/素材
+      </label>
+      <label style="display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;">
+        <input type="checkbox" id="chkAutoSellGreen" onchange="toggleAutoSell('green', this.checked)"> 自動販賣高級綠裝
+      </label>
+      <label style="display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;">
+        <input type="checkbox" id="chkAutoSellBlue" onchange="toggleAutoSell('blue', this.checked)"> 自動販賣稀有藍裝
+      </label>
+    </div>
+    <div id="equipSlots" class="grid3" style="margin-bottom:8px;"></div>
+    <div id="invList"></div>
+  </div>
+</div>
+<div id="tab-craft" class="panel">
+  <div class="card">
+    <div class="card-title"><span>⚒️ 正統《天堂》材料製作工坊</span></div>
+    <div id="craftList"></div>
+  </div>
+</div>
+<div id="tab-save" class="panel">
+  <div class="card">
+    <div class="card-title"><span>💾 雙重存檔與匯出備份</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+      系統自動同步寫入「主存檔槽」與「備援存檔槽」，若主存檔異常將自動無縫還原。您也可匯出存檔字串備份。
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button class="btn primary" style="flex:1;" onclick="saveGame(true)">立即雙重寫入存檔</button>
+      <button class="btn info" style="flex:1;" onclick="exportSaveText()">匯出存檔碼</button>
+      <button class="btn danger" style="flex:1;" onclick="resetNewChar()">重創角色</button>
+    </div>
+    <textarea id="saveCodeBox" rows="4" style="width:100%;background:#080b10;color:#94a3b8;border:1px solid #2a3447;border-radius:6px;padding:6px;font-size:11px;" placeholder="點擊匯出可取得存檔碼，或貼上存檔碼後按下方匯入"></textarea>
+    <button class="btn success" style="width:100%;margin-top:6px;" onclick="importSaveText()">📥 匯入存檔碼還原進度</button>
+  </div>
+</div>
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="switchTab('gacha', this)">🎴<span>抽卡變身</span><span class="badge-dot" id="dotGacha">1000</span></button>
+  <button class="nav-btn" onclick="switchTab('quest', this)">📜<span>任務+100</span><span class="badge-dot" id="dotQuest" style="display:none;">!</span></button>
+  <button class="nav-btn" onclick="switchTab('char', this)">⚔️<span>素質技能</span><span class="badge-dot" id="dotStat" style="display:none;">+</span></button>
+  <button class="nav-btn" onclick="switchTab('inv', this)">🎒<span>背包販賣</span></button>
+  <button class="nav-btn" onclick="switchTab('craft', this)">⚒️<span>製作工坊</span></button>
+  <button class="nav-btn" onclick="switchTab('save', this)">💾<span>雙重存檔</span></button>
 </div>
 <script>
-const ZONES=[
-  {id:0,name:'說話之島',mob:'史萊姆/妖魔',mobHp:180,mobAtk:16,mobDef:2,exp:45,boss:'巴風特',bossHp:4500,bossAtk:95,bossDef:18,mr:35},
-  {id:1,name:'古魯丁地監',mob:'骷髏/殭屍',mobHp:480,mobAtk:34,mobDef:6,exp:130,boss:'死亡騎士',bossHp:11000,bossAtk:175,bossDef:32,mr:50},
-  {id:2,name:'妖精森林',mob:'安特/樹精',mobHp:920,mobAtk:56,mobDef:11,exp:290,boss:'黑長者',bossHp:18000,bossAtk:245,bossDef:45,mr:75},
-  {id:3,name:'奇岩地監',mob:'思克巴/魔法師',mobHp:1650,mobAtk:88,mobDef:18,exp:620,boss:'克特',bossHp:29000,bossAtk:340,bossDef:62,mr:65},
-  {id:4,name:'龍之谷',mob:'飛龍/巨斧牛人',mobHp:3100,mobAtk:135,mobDef:28,exp:1350,boss:'安塔瑞斯',bossHp:55000,bossAtk:490,bossDef:85,mr:90},
-  {id:5,name:'傲慢之塔',mob:'潔尼斯女王/吸血鬼',mobHp:5800,mobAtk:210,mobDef:42,exp:2900,boss:'鐮刀死神',bossHp:95000,bossAtk:680,bossDef:115,mr:110}
+const SAVE_KEY_A = "lineage_web_v3_primary";
+const SAVE_KEY_B = "lineage_web_v3_backup";
+
+const GRADES = [
+  { id: "white", name: "一般白卡", cls: "grade-white", prob: 0.749788, atk: 3, def: 1, spd: 0.04 },
+  { id: "green", name: "高級綠卡", cls: "grade-green", prob: 0.242540, atk: 9, def: 4, spd: 0.10 },
+  { id: "blue",  name: "稀有藍卡", cls: "grade-blue",  prob: 0.006611, atk: 24, def: 11, spd: 0.20 },
+  { id: "red",   name: "英雄紅卡", cls: "grade-red",   prob: 0.001058, atk: 60, def: 26, spd: 0.35 },
+  { id: "purple",name: "傳說紫卡", cls: "grade-purple",prob: 0.000002, atk: 140, def: 60, spd: 0.55 },
+  { id: "myth",  name: "神話金彩蛋", cls: "grade-myth", prob: 0.000001, atk: 320, def: 130, spd: 0.85 }
 ];
-const MORPHS=['一般冒險者','甘特','妖魔巡守','骷髏警衛','黑暗妖精','火焰弓箭手','死亡騎士(白)','死亡騎士(綠)','黃金騎士','暗影刺客','屠龍者','真死亡騎士(紅)','宙斯(紫)','神話戰神(金)'];
-const DOLLS=['木偶娃娃','肥肥娃娃','小思克巴','長老娃娃','希爾黛絲','騎士范德','巫妖娃娃','死亡騎士娃娃','巴風特娃娃','安塔瑞斯娃娃'];
-const DROPS=[{id:'mat_mithril',name:'秘銀原石'},{id:'mat_ori',name:'奧里哈魯根'},{id:'eq_sword',name:'大馬士革刀',type:'weapon',atk:18},{id:'eq_plate',name:'精靈鏈甲',type:'armor',ac:12},{id:'scroll_rebirth',name:'重生卷軸'}];
-let selCls='paladin', draftStats={str:12,dex:20,con:10,int:7,wis:20,cha:6}, state=null, audioOn=true, ctxAudio=null;
-function mkBtn(cls,fn,txt,st){const e=document.createElement('button');e.className=cls;if(st)e.setAttribute('style',st);e.textContent=txt;e.setAttribute('onclick',fn);return e.outerHTML;}
-function beep(freq,dur){if(!audioOn)return;try{if(!ctxAudio)ctxAudio=new(window.AudioContext||window.webkitAudioContext)();const o=ctxAudio.createOscillator(),g=ctxAudio.createGain();o.type='square';o.frequency.value=freq;g.gain.value=0.04;o.connect(g);g.connect(ctxAudio.destination);o.start();o.stop(ctxAudio.currentTime+dur);}catch(e){}}
-function selectClass(c){selCls=c;rerollStats();const d={royal:'王族：高魅力統御血盟與攻城光環。',knight:'騎士：高體魄近戰爆發與衝擊之暈。',elf:'妖精：遠程精準射擊與屬性精靈魔法。',mage:'法師：高智力群體究光與聖結界。',paladin:'血精靈聖騎士：金髮綠眼白金紅紋重甲，高權重骰出敏20精20，護盾=(基礎WIS+Lv)*Lv。'};document.getElementById('classDesc').textContent=d[c];}
-function rerollStats(){if(selCls==='paladin'){const rem=75-40;let a=[7,7,7,7];let left=rem-28;while(left>0){const i=Math.floor(Math.random()*4);if(a[i]<20){a[i]++;left--;}}draftStats={str:a[0],dex:20,con:a[1],int:a[2],wis:20,cha:a[3]};}else{let a=[7,7,7,7,7,7],left=75-42;while(left>0){const i=Math.floor(Math.random()*6);if(a[i]<20){a[i]++;left--;}}draftStats={str:a[0],dex:a[1],con:a[2],int:a[3],wis:a[4],cha:a[5]};}renderDraft();}
-function renderDraft(){const el=document.getElementById('statRollView');el.innerHTML=['STR','DEX','CON','INT','WIS','CHA'].map(k=>`<span>${k}: <b style='color:#fbbf24'>${draftStats[k.toLowerCase()]}</b></span>`).join('');}
-function loginGame(){const acc=(document.getElementById('accInput').value||'adena01').trim();const raw=localStorage.getItem('lineage_ult_'+acc);if(raw){try{state=JSON.parse(raw);startMainUI();addLog('成功讀取帳號 ['+acc+'] 存檔！','#6ee7b7');return;}catch(e){}}document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='flex';rerollStats();}
-function confirmCreate(){const acc=(document.getElementById('accInput').value||'adena01').trim();state={account:acc,cls:selCls,level:1,rebirth:0,exp:0,adena:150000,baseWis:draftStats.wis,stats:{...draftStats},freePts:0,zone:0,auto:true,hp:300,maxHp:300,mp:150,maxMp:150,shield:draftStats.wis+1,weaponEnch:0,armorEnch:0,morphIdx:0,dollIdx:-1,clanPet:false,cards:[],inv:[{id:'hpPot',name:'治癒藥水',count:30}],autoSell:{},kills:0,dailyDone:false,avenging:0};saveGame(false);startMainUI();addLog('角色創建完成！歡迎踏入亞丁大陸。','#fde047');}
-function saveGame(manual){if(!state)return;try{localStorage.setItem('lineage_ult_'+state.account,JSON.stringify(state));}catch(e){}if(manual)addLog('已執行手動立即存檔！','#6ee7b7');}
-function exportSavePrompt(){if(!state)return;const code=btoa(unescape(encodeURIComponent(JSON.stringify(state))));prompt('請複製以下 Base64 存檔碼妥善保存：',code);}
-function importSavePrompt(){const code=prompt('請貼上 Base64 存檔碼：');if(!code)return;try{const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(obj&&obj.account){state=obj;saveGame(false);startMainUI();addLog('存檔碼匯入成功！','#6ee7b7');}}catch(e){alert('存檔碼格式無效');}}
-function startMainUI(){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='none';document.getElementById('gameBox').style.display='flex';renderZones();renderFilters();refreshUI();}
-function reqExp(lv){return Math.floor(100*Math.pow(2,Math.floor((lv-1)/5))*(1+(lv-1)*0.25));}
-function maxShield(){return state.cls==='paladin'?(state.baseWis+state.level)*state.level:0;}
-function renderZones(){document.getElementById('zoneBtns').innerHTML=ZONES.map(z=>mkBtn('btn '+(state.zone===z.id?'btn-gold':''),'setZone('+z.id+')',z.name)).join('');}
-function setZone(id){state.zone=id;spawnEnemy(false);renderZones();addLog('傳送至【'+ZONES[id].name+'】','#93c5fd');saveGame(false);}
-function renderFilters(){document.getElementById('autoSellFilters').innerHTML='<span style="color:#9ca3af">自動販賣勾選：</span>'+DROPS.filter(d=>d.id!=='scroll_rebirth').map(d=>{const cb=document.createElement('input');cb.type='checkbox';if(state.autoSell[d.id])cb.setAttribute('checked','');cb.setAttribute('onchange','state.autoSell["'+d.id+'"]=this.checked');return '<label style="display:inline-flex;align-items:center;gap:3px;margin-right:6px">'+cb.outerHTML+d.name+'</label>';}).join('');}
-let enemy={name:'史萊姆',hp:180,maxHp:180,atk:16,def:2,exp:45,isBoss:false,warn:0,x:680};
-function spawnEnemy(isBoss){const z=ZONES[state.zone];enemy=isBoss?{name:z.boss,hp:z.bossHp,maxHp:z.bossHp,atk:z.bossAtk,def:z.bossDef,exp:z.exp*18,isBoss:true,warn:0,x:700}:{name:z.mob,hp:z.mobHp,maxHp:z.mobHp,atk:z.mobAtk,def:z.mobDef,exp:z.exp,isBoss:false,warn:0,x:680};}
-function summonZoneBoss(){spawnEnemy(true);beep(220,0.2);addLog('⚠️ 主動召喚區域首領【'+enemy.name+'】！請留意預警圈！','#f87171');}
-function addLog(msg,col){const b=document.getElementById('logBox');if(!b)return;const d=document.createElement('div');d.style.color=col||'#e5e7eb';d.textContent='['+new Date().toLocaleTimeString()+'] '+msg;b.prepend(d);if(b.children.length>45)b.removeChild(b.lastChild);}
-function toggleAuto(){state.auto=!state.auto;document.getElementById('autoTxt').textContent=state.auto?'開啟':'暫停';}
-function toggleAudio(){audioOn=!audioOn;document.getElementById('audioTxt').textContent=audioOn?'開啟':'靜音';}
-function allocStat(k){if(state.freePts>0&&state.stats[k]<35){state.stats[k]++;state.freePts--;recalcStats();refreshUI();saveGame(false);}}
-function recalcStats(){state.maxHp=260+state.level*38+state.stats.con*14;state.maxMp=120+state.level*18+state.stats.wis*10;if(state.hp>state.maxHp)state.hp=state.maxHp;if(state.mp>state.maxMp)state.mp=state.maxMp;}
-function doRebirth(){if(state.level<100)return;state.level=1;state.exp=0;state.rebirth=(state.rebirth||0)+1;state.shield=maxShield();addLog('✨ 消耗重生卷軸完成第 '+state.rebirth+' 次轉生！保留全部屬性！','#fbbf24');beep(880,0.25);saveGame(false);refreshUI();}
-function drawGacha(type,cnt){const cost=cnt===11?500000:50000;if(state.adena<cost){addLog('金幣不足！','#f87171');return;}state.adena-=cost;let best=0;for(let i=0;i<cnt;i++){const r=Math.random();let tier=0;if(r<0.000003)tier=4;else if(r<0.001061)tier=3;else if(r<0.007672)tier=2;else if(r<0.250212)tier=1;if(tier>best)best=tier;const pool=type==='morph'?MORPHS:DOLLS;const idx=Math.min(pool.length-1,tier*3+Math.floor(Math.random()*3));state.cards.push({type,tier,idx,name:pool[idx]});if(type==='morph'&&idx>state.morphIdx)state.morphIdx=idx;if(type==='doll'&&idx>state.dollIdx)state.dollIdx=idx;}beep(660,0.15);addLog((type==='morph'?'變身':'魔法娃娃')+(cnt===11?' 10+1連抽':'單抽')+'完成！最高獲得 ['+['白','綠','藍','紅','紫金神話'][best]+'] 階卡片！','#fde047');saveGame(false);refreshUI();}
-function fuseCards(type){for(let t=0;t<4;t++){const list=state.cards.filter(c=>c.type===type&&c.tier===t);if(list.length>=4){let rem=4;state.cards=state.cards.filter(c=>!(c.type===type&&c.tier===t&&rem-->0));const nt=t+1,pool=type==='morph'?MORPHS:DOLLS,idx=Math.min(pool.length-1,nt*3);state.cards.push({type,tier:nt,idx,name:pool[idx]});if(type==='morph'&&idx>state.morphIdx)state.morphIdx=idx;if(type==='doll'&&idx>state.dollIdx)state.dollIdx=idx;addLog('合成成功！進階獲得【'+pool[idx]+'】','#60a5fa');beep(780,0.18);saveGame(false);refreshUI();return;}}addLog('同階卡片不足 4 張無法合成','#9ca3af');}
-function summonClanPet(){if(state.adena<20000){addLog('需要 20,000 金幣召喚血盟守護獸','#f87171');return;}state.adena-=20000;state.clanPet=true;addLog('血盟守護獸已加入協同作戰！','#a7f3d0');}
-function buyShop(k){if(k==='hpPot'&&state.adena>=500){state.adena-=500;addInv({id:'hpPot',name:'治癒藥水'});}else if(k==='weaponScroll'&&state.adena>=30000){state.adena-=30000;state.weaponEnch++;addLog('武器強化成功！目前 +' + state.weaponEnch,'#fbbf24');beep(740,0.12);}else if(k==='armorScroll'&&state.adena>=20000){state.adena-=20000;state.armorEnch++;addLog('防具強化成功！目前 +' + state.armorEnch,'#60a5fa');beep(740,0.12);}refreshUI();}
-function craftItem(){const m=state.inv.find(x=>x.id==='mat_mithril');if(!m||m.count<10){addLog('需要 10 個秘銀原石才能鍛造','#f87171');return;}m.count-=10;if(m.count<=0)state.inv=state.inv.filter(x=>x!==m);state.weaponEnch+=2;addLog('工坊鍛造成功！武器額外強化 +2！','#fde047');refreshUI();}
-function addInv(it){if(state.autoSell[it.id]){state.adena+=5000;addLog('自動販賣【'+it.name+'】獲得 5,000 金幣','#fbbf24');return;}const ex=state.inv.find(x=>x.id===it.id);if(ex)ex.count=(ex.count||1)+1;else state.inv.push({...it,count:1});}
-function sellOne(id){const ex=state.inv.find(x=>x.id===id);if(!ex)return;ex.count--;state.adena+=5000;if(ex.count<=0)state.inv=state.inv.filter(x=>x!==ex);addLog('販賣【'+ex.name+'】獲得 5,000 金幣','#fde047');refreshUI();}
-function castSkill(id){if(!state||state.cls!=='paladin')return;if(id===1&&state.mp>=12){state.mp-=12;dealPlayerDmg(1.45,'十字軍聖擊');}else if(id===2&&state.level>=10&&state.mp>=22){state.mp-=22;dealPlayerDmg(1.9,'審判');}else if(id===3&&state.level>=20&&state.mp>=35){state.mp-=35;dealPlayerDmg(2.4,'神聖風暴');}else if(id===4&&state.level>=30&&state.mp>=40){state.mp-=40;state.hp=Math.min(state.maxHp,state.hp+Math.floor(state.maxHp*0.45));addLog('施放【聖療術】大幅恢復生命！','#6ee7b7');}else if(id===5&&state.level>=45&&state.mp>=55){state.mp-=55;state.avenging=12;addLog('展開【復仇之怒】金色光翼！傷害大幅提升！','#fde047');}}
-function dealPlayerDmg(mult,skillName){const dexBonus=Math.floor(state.stats.dex*2.8);const base=state.stats.str*2+dexBonus+state.level*6+state.weaponEnch*14+(state.morphIdx*18);const aura=state.cls==='paladin'&&state.level>=15?1.18:1;const wing=state.avenging>0?1.35:1;const raw=Math.max(12,Math.floor((base*mult*aura*wing)-enemy.def));enemy.hp-=raw;if(state.cls==='paladin'){const ratio=state.level>=35?0.45:0.30;const extra=Math.floor(state.shield*0.04)+state.level*2;state.shield=Math.min(maxShield(),state.shield+Math.floor(raw*ratio)+extra);}if(skillName)addLog('施放【'+skillName+'】造成 '+raw+' 點神聖物理傷害！','#fde68a');if(enemy.hp<=0)onEnemyDead();}
-function onEnemyDead(){state.exp+=enemy.exp;state.adena+=enemy.isBoss?35000:1200;state.kills=(state.kills||0)+1;if(state.kills>=20&&!state.dailyDone){state.dailyDone=true;state.adena+=50000;addLog('每日任務完成！獎勵 50,000 金幣！','#6ee7b7');}const d=DROPS[Math.floor(Math.random()*(DROPS.length-1))];addInv(d);while(state.exp>=reqExp(state.level)){state.exp-=reqExp(state.level);state.level++;if(state.level>=50)state.freePts++;recalcStats();state.hp=state.maxHp;state.mp=state.maxMp;state.shield=maxShield();if(state.level===100){addInv({id:'scroll_rebirth',name:'重生卷軸'});addLog('🎉 達成 Lv.100！自動獲得【重生卷軸】！','#fbbf24');}addLog('升級至 Lv.'+state.level+'！','#6ee7b7');beep(520,0.15);}spawnEnemy(false);saveGame(false);}
-function refreshUI(){if(!state)return;document.getElementById('hudName').textContent=state.account+' ('+(state.cls==='paladin'?'血精靈聖騎士':state.cls)+') | 變身:'+MORPHS[state.morphIdx];document.getElementById('hudLv').textContent='Lv.'+state.level;document.getElementById('hudGold').textContent=state.adena.toLocaleString()+' 金幣';document.getElementById('hudRebirth').textContent='轉生 '+state.rebirth+' 次';document.getElementById('hpBar').style.width=(state.hp/state.maxHp*100)+'%';document.getElementById('hpTxt').textContent=state.hp+'/'+state.maxHp;document.getElementById('mpBar').style.width=(state.mp/state.maxMp*100)+'%';document.getElementById('mpTxt').textContent=state.mp+'/'+state.maxMp;const msh=maxShield();document.getElementById('shieldRow').style.display=state.cls==='paladin'?'flex':'none';document.getElementById('shBar').style.width=(msh>0?state.shield/msh*100:0)+'%';document.getElementById('shTxt').textContent=state.shield+'/'+msh;const rx=reqExp(state.level);document.getElementById('expBar').style.width=Math.min(100,state.exp/rx*100)+'%';document.getElementById('expTxt').textContent=state.exp+'/'+rx;document.getElementById('rebirthBtn').style.display=state.level>=100?'inline-block':'none';document.getElementById('freePtsTxt').textContent='自由點數: '+state.freePts;document.getElementById('statAllocRow').innerHTML=['str','dex','con','int','wis','cha'].map(k=>mkBtn('btn','allocStat("'+k+'")',k.toUpperCase()+':'+state.stats[k]+(state.freePts>0&&state.stats[k]<35?'+':''))).join('');document.getElementById('skillBar').innerHTML=state.cls==='paladin'?'<div class="row">'+mkBtn('btn btn-gold','castSkill(1)','Lv.1 十字軍聖擊')+mkBtn('btn '+(state.level>=10?'btn-gold':''),'castSkill(2)','Lv.10 審判')+mkBtn('btn '+(state.level>=20?'btn-gold':''),'castSkill(3)','Lv.20 神聖風暴')+mkBtn('btn '+(state.level>=30?'btn-emerald':''),'castSkill(4)','Lv.30 聖療術')+mkBtn('btn '+(state.level>=45?'btn-red':''),'castSkill(5)','Lv.45 復仇之怒')+'</div><div style="font-size:11px;color:#fde68a">光環：Lv.1虔誠 '+(state.level>=15?'| Lv.15懲戒 ':'')+(state.level>=35?'| Lv.35聖光壁壘(45%) ':'')+(state.level>=50?'| Lv.50熾熱防禦者':'' )+'</div>':`<span style='font-size:12px;color:#9ca3af'>武器強化 +${state.weaponEnch} | 防具強化 +${state.armorEnch}</span>`;document.getElementById('cardBox').innerHTML='持有卡片('+state.cards.length+')：'+state.cards.slice(-8).map(c=>`<span class='tag card-${['common','adv','rare','hero','mythic'][c.tier]}'>${c.name}</span>`).join(' ');document.getElementById('questBox').textContent='主線/每日討伐進度：'+Math.min(20,state.kills||0)+'/20 隻 '+(state.dailyDone?'(已完成)':'(獎勵5萬金幣)');document.getElementById('invBox').innerHTML=state.inv.map(i=>'<span class="tag" style="margin:2px;display:inline-flex;gap:4px;align-items:center">'+i.name+' x'+(i.count||1)+' '+mkBtn('btn','sellOne("'+i.id+'")','賣5000','padding:1px 5px;font-size:10px')+'</span>').join('');}
-let tickN=0;setInterval(()=>{if(!state)return;tickN++;if(state.avenging>0)state.avenging--;state.mp=Math.min(state.maxMp,state.mp+3+Math.floor(state.stats.wis/4));if(state.hp<state.maxHp*0.5){const pot=state.inv.find(x=>x.id==='hpPot');if(pot&&pot.count>0){pot.count--;state.hp=Math.min(state.maxHp,state.hp+140);if(pot.count<=0)state.inv=state.inv.filter(x=>x!==pot);}}if(state.auto){dealPlayerDmg(1.0,null);if(state.clanPet)enemy.hp-=Math.floor(state.level*4+25);if(enemy.hp<=0)onEnemyDead();}if(enemy.hp>0){const acReduce=Math.floor(state.stats.dex*0.5)+state.armorEnch*3+(state.cls==='paladin'?Math.floor(state.level*0.8):0);const mrReduce=enemy.isBoss?Math.floor((state.stats.wis*1.5)/100*enemy.atk*0.3):0;let dmg=Math.max(1,enemy.atk-acReduce-mrReduce);if(state.cls==='paladin'&&state.level>=50&&state.hp-dmg<=0&&state.shield>0){dmg=Math.floor(dmg*0.5);}if(state.cls==='paladin'&&state.shield>0){const abs=Math.min(state.shield,dmg);state.shield-=abs;dmg-=abs;}state.hp=Math.max(1,state.hp-dmg);}if(tickN%10===0)saveGame(false);refreshUI();},1000);
-const cvs=document.getElementById('stage'),ctx=cvs.getContext('2d');let animT=0;
-function drawPixelChar(x,y,isPaladin,avenging){ctx.fillStyle='#fde68a';ctx.fillRect(x-10,y-46,20,10);ctx.fillStyle='#fcd34d';ctx.fillRect(x-8,y-36,16,12);ctx.fillStyle='#10b981';ctx.fillRect(x-5,y-32,3,3);ctx.fillRect(x+2,y-32,3,3);ctx.fillStyle=isPaladin?'#f8fafc':'#3b82f6';ctx.fillRect(x-12,y-24,24,22);if(isPaladin){ctx.fillStyle='#dc2626';ctx.fillRect(x-3,y-22,6,18);ctx.fillRect(x-10,y-15,20,4);}ctx.fillStyle='#e2e8f0';ctx.fillRect(x+14,y-34,4,28);if(avenging>0){ctx.fillStyle='rgba(251,191,36,0.45)';ctx.beginPath();ctx.moveTo(x-12,y-20);ctx.lineTo(x-42,y-48);ctx.lineTo(x-20,y-6);ctx.fill();ctx.beginPath();ctx.moveTo(x+12,y-20);ctx.lineTo(x+42,y-48);ctx.lineTo(x+20,y-6);ctx.fill();}}
-function loop(){animT+=0.05;ctx.clearRect(0,0,960,340);ctx.fillStyle='#111827';ctx.fillRect(0,255,960,85);if(state){ctx.fillStyle='#93c5fd';ctx.font='14px sans-serif';ctx.fillText('區域：'+ZONES[state.zone].name+' | 變身：'+MORPHS[state.morphIdx],20,28);const px=240+Math.sin(animT*2)*8;drawPixelChar(px,255,state.cls==='paladin',state.avenging);if(state.cls==='paladin'&&state.shield>0){ctx.strokeStyle='rgba(251,191,36,0.75)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,232,34+Math.sin(animT*4)*2,0,Math.PI*2);ctx.stroke();}if(state.dollIdx>=0){const dx=px-48,dy=205+Math.sin(animT*3)*8;ctx.fillStyle='#c084fc';ctx.fillRect(dx-8,dy-8,16,16);ctx.fillStyle='#f3e8ff';ctx.font='11px sans-serif';ctx.fillText(DOLLS[state.dollIdx],dx-24,dy-14);}if(state.clanPet){ctx.fillStyle='#34d399';ctx.fillRect(px+44,235,18,18);}const ex=680-Math.sin(animT*2)*6;if(enemy.isBoss){ctx.strokeStyle='rgba(239,68,68,'+(0.35+0.35*Math.sin(animT*5))+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(ex,255,68,20,0,0,Math.PI*2);ctx.stroke();}ctx.fillStyle=enemy.isBoss?'#dc2626':'#4ade80';const sz=enemy.isBoss?44:26;ctx.fillRect(ex-sz/2,255-sz,sz,sz);ctx.fillStyle='#f9fafb';ctx.font='13px sans-serif';ctx.fillText(enemy.name+' HP:'+Math.max(0,enemy.hp),ex-48,255-sz-12);}requestAnimationFrame(loop);}loop();
+
+const CARD_NAMES = {
+  morph: {
+    white: ["侏儒劍士", "骷髏弓手", "妖魔鬥士"],
+    green: ["黑暗妖精警衛", "白金巡守", "黃金刺客"],
+    blue:  ["死亡騎士(藍)", "賽尼斯", "暗黑騎士"],
+    red:   ["真・死亡騎士", "屠龍者", "絲莉安"],
+    purple:["反王肯恩", "歐瑞之主", "暗黑長老"],
+    myth:  ["神話・巴風特領主"]
+  },
+  doll: {
+    white: ["木頭人娃娃", "史萊姆娃娃", "肥肥娃娃"],
+    green: ["長老娃娃", "思克巴娃娃", "雪怪娃娃"],
+    blue:  ["黑長者娃娃", "美人魚娃娃", "巨人娃娃"],
+    red:   ["巫妖娃娃", "騎士范德娃娃", "木乃伊王娃娃"],
+    purple:["巴風特娃娃", "冰之女王娃娃", "墮落娃娃"],
+    myth:  ["神話・安塔瑞斯娃娃"]
+  }
+};
+
+const MAPS = [
+  { name: "說話之島", minLv: 1, mobs: ["妖魔", "狼人", "骷髏"], boss: "巴風特", hp: 90, atk: 12, def: 2, exp: 35 },
+  { name: "古魯丁地監", minLv: 15, mobs: ["食屍鬼", "萊肯", "三頭犬"], boss: "克特", hp: 420, atk: 42, def: 12, exp: 160 },
+  { name: "妖精森林", minLv: 30, mobs: ["黑暗精靈", "樹精", "亞力安"], boss: "深淵之主", hp: 1600, atk: 115, def: 35, exp: 650 },
+  { name: "奇岩地監", minLv: 50, mobs: ["罪惡戰士", "貪婪法師", "監獄看守"], boss: "死亡騎士", hp: 6200, atk: 290, def: 90, exp: 2600 },
+  { name: "龍之谷", minLv: 70, mobs: ["黑翼飛龍", "巨斧魔怪", "龍蠅"], boss: "地龍安塔瑞斯", hp: 24000, atk: 720, def: 240, exp: 11000 },
+  { name: "傲慢之塔頂層", minLv: 90, mobs: ["傲慢監視者", "暗黑天使", "恐怖死神"], boss: "鐮刀死神", hp: 95000, atk: 1850, def: 620, exp: 48000 }
+];
+
+const CRAFT_RECIPES = [
+  { id: "c1", name: "瑟魯基之劍", type: "weapon", grade: "blue", atk: 48, def: 0, mat: "鋼鐵塊", req: 5, gold: 15000, color: "#3b82f6" },
+  { id: "c2", name: "古老的皮盔甲", type: "armor", grade: "blue", atk: 0, def: 32, mat: "高級皮革", req: 5, gold: 15000, color: "#60a5fa" },
+  { id: "c3", name: "克特之劍", type: "weapon", grade: "red", atk: 135, def: 10, mat: "魔族之血", req: 8, gold: 50000, color: "#ef4444" },
+  { id: "c4", name: "死亡騎士盔甲", type: "armor", grade: "red", atk: 15, def: 95, mat: "龍之心臟", req: 8, gold: 50000, color: "#f87171" },
+  { id: "c5", name: "真・冥皇執行劍", type: "weapon", grade: "myth", atk: 380, def: 30, mat: "龍之心臟", req: 20, gold: 200000, color: "#f59e0b" }
+];
+
+let state = null;
+let audioEnabled = true;
+let audioCtx = null;
+let currentGachaPool = "morph";
+let pendingDice = { str: 12, dex: 12, con: 12, int: 12, wis: 15, cha: 12 };
+
+let battle = {
+  mobName: "妖魔",
+  mobHp: 90,
+  mobMaxHp: 90,
+  mobAtk: 12,
+  mobDef: 2,
+  mobExp: 35,
+  isBoss: false,
+  heroAnim: 0,
+  mobAnim: 0,
+  hitText: "",
+  hitTimer: 0,
+  shieldFlash: 0
+};
+
+function playTone(freq, dur = 0.08, type = "square", vol = 0.04) {
+  if (!audioEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  document.getElementById("btnAudio").textContent = audioEnabled ? "🔊 音效" : "🔇 靜音";
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+
+function rollDice() {
+  const cls = document.getElementById("selClass").value;
+  const keys = ["str", "dex", "con", "int", "wis", "cha"];
+  let stats = { str: 7, dex: 7, con: 7, int: 7, wis: 7, cha: 7 };
+  if (cls === "paladin") {
+    stats.dex = 20;
+    stats.wis = 20;
+    let rem = 75 - (20 + 20 + 7 * 4);
+    const others = ["str", "con", "int", "cha"];
+    while (rem > 0) {
+      const k = others[Math.floor(Math.random() * others.length)];
+      if (stats[k] < 20) { stats[k]++; rem--; }
+    }
+  } else {
+    let rem = 75 - 42;
+    while (rem > 0) {
+      const k = keys[Math.floor(Math.random() * keys.length)];
+      if (stats[k] < 20) { stats[k]++; rem--; }
+    }
+  }
+  pendingDice = stats;
+  const labels = { str: "力量 STR", dex: "敏捷 DEX", con: "體質 CON", int: "智力 INT", wis: "精神 WIS", cha: "魅力 CHA" };
+  document.getElementById("diceDisplay").innerHTML = keys.map(k =>
+    '<div class="gacha-card"><div style="font-size:11px;color:var(--muted);">' + labels[k] + '</div><div style="font-size:16px;font-weight:700;color:var(--gold);">' + stats[k] + '</div></div>'
+  ).join("");
+  playTone(520, 0.06);
+}
+
+function confirmCreate() {
+  const name = (document.getElementById("inpName").value || "亞丁守護者").trim();
+  const cls = document.getElementById("selClass").value;
+  const today = getTodayStr();
+  state = {
+    name,
+    cls,
+    level: 1,
+    exp: 0,
+    gold: 10000,
+    tickets: 1000,
+    lastLoginDate: today,
+    dailyClaimedDate: "",
+    freePoints: 0,
+    rebirths: 0,
+    mapIdx: 0,
+    autoBattle: true,
+    stats: { ...pendingDice },
+    hp: 200,
+    mp: 100,
+    shield: 0,
+    equippedMorph: null,
+    equippedDoll: null,
+    cards: { morph: {}, doll: {} },
+    equip: { weapon: null, armor: null, shield: null },
+    inventory: [
+      { id: "mat_iron", name: "鋼鐵塊", type: "mat", grade: "white", count: 5, atk: 0, def: 0, enchant: 0, color: "#94a3b8" },
+      { id: "mat_leather", name: "高級皮革", type: "mat", grade: "green", count: 5, atk: 0, def: 0, enchant: 0, color: "#22c55e" },
+      { id: "wp_start", name: "銀長劍", type: "weapon", grade: "white", count: 1, atk: 14, def: 0, enchant: 0, color: "#cbd5e1" }
+    ],
+    autoSell: { white: false, green: false, blue: false },
+    quests: [
+      { id: "q1", title: "每日狩獵：擊殺 15 隻怪物", cur: 0, max: 15, done: false, claimed: false },
+      { id: "q2", title: "卡池試煉：進行 50 次變身或娃娃抽獎", cur: 0, max: 50, done: false, claimed: false },
+      { id: "q3", title: "首領討伐：擊敗 1 隻區域 BOSS", cur: 0, max: 1, done: false, claimed: false },
+      { id: "q4", title: "勇者歷練：角色等級達到 Lv.20", cur: 1, max: 20, done: false, claimed: false },
+      { id: "q5", title: "卡片融合：完成 3 次同階卡片合成", cur: 0, max: 3, done: false, claimed: false }
+    ]
+  };
+  const maxSh = getMaxShield();
+  state.shield = maxSh;
+  state.hp = getMaxHp();
+  state.mp = getMaxMp();
+  document.getElementById("createModal").style.display = "none";
+  spawnEnemy(false);
+  saveGame(false);
+  addLog("🎉 歡迎來到亞丁大陸！初始免費抽獎 1,000 次已發放！");
+  renderAll();
+}
+
+function getNextExp(lv) {
+  const tier = Math.floor((lv - 1) / 5);
+  return Math.floor(100 * Math.pow(2, tier) * (1 + ((lv - 1) % 5) * 0.22));
+}
+
+function getMaxHp() {
+  return 150 + state.level * 28 + state.stats.con * 14;
+}
+
+function getMaxMp() {
+  return 60 + state.level * 12 + state.stats.wis * 10;
+}
+
+function getMaxShield() {
+  if (state.cls !== "paladin") return 0;
+  return (state.stats.wis + state.level) * state.level;
+}
+
+function getCombatStats() {
+  let atk = 10 + state.level * 4 + state.stats.str * 3 + Math.floor(state.stats.dex * 1.5);
+  let def = 4 + Math.floor(state.level * 1.8) + Math.floor(state.stats.con * 1.2) + Math.floor(state.stats.dex * 0.8);
+  if (state.equip.weapon) atk += state.equip.weapon.atk + (state.equip.weapon.enchant || 0) * 3;
+  if (state.equip.armor) def += state.equip.armor.def + (state.equip.armor.enchant || 0) * 2;
+  if (state.equippedMorph) {
+    const g = GRADES.find(x => x.id === state.equippedMorph.grade);
+    if (g) { atk += g.atk; def += g.def; }
+  }
+  if (state.equippedDoll) {
+    const g = GRADES.find(x => x.id === state.equippedDoll.grade);
+    if (g) { atk += Math.floor(g.atk * 0.7); def += Math.floor(g.def * 0.7); }
+  }
+  const rebirthMult = 1 + state.rebirths * 0.25;
+  return { atk: Math.floor(atk * rebirthMult), def: Math.floor(def) };
+}
+
+function addLog(msg) {
+  const el = document.getElementById("combatLog");
+  if (!el) return;
+  const row = document.createElement("div");
+  row.textContent = msg;
+  el.appendChild(row);
+  if (el.children.length > 35) el.removeChild(el.firstChild);
+  el.scrollTop = el.scrollHeight;
+}
+
+function progressQuest(id, amt = 1) {
+  if (!state) return;
+  const q = state.quests.find(x => x.id === id);
+  if (!q || q.claimed) return;
+  q.cur = Math.min(q.max, q.cur + amt);
+  if (q.cur >= q.max) q.done = true;
+}
+
+function claimQuest(id) {
+  const q = state.quests.find(x => x.id === id);
+  if (!q || !q.done || q.claimed) return;
+  q.claimed = true;
+  state.tickets += 100;
+  playTone(880, 0.14);
+  addLog("🎁 完成任務【" + q.title + "】，免費抽獎次數 +100 次！");
+  saveGame(false);
+  renderAll();
+}
+
+function claimDailySign() {
+  const today = getTodayStr();
+  if (state.dailyClaimedDate === today) {
+    addLog("📅 今日已完成手動簽到（每日首次登入亦會自動 +10 次）。");
+    return;
+  }
+  state.dailyClaimedDate = today;
+  state.tickets += 10;
+  playTone(760, 0.12);
+  addLog("📅 每日簽到成功！免費抽獎次數 +10 次！");
+  saveGame(false);
+  renderAll();
+}
+
+function switchGachaPool(pool) {
+  currentGachaPool = pool;
+  document.getElementById("poolMorphBtn").className = pool === "morph" ? "btn primary" : "btn";
+  document.getElementById("poolDollBtn").className = pool === "doll" ? "btn primary" : "btn";
+  renderCollection();
+}
+
+function rollSingleGrade() {
+  const r = Math.random();
+  let acc = 0;
+  for (let i = 0; i < GRADES.length; i++) {
+    acc += GRADES[i].prob;
+    if (r <= acc) return GRADES[i];
+  }
+  return GRADES[0];
+}
+
+function doGacha(cost) {
+  if (state.tickets < cost) {
+    addLog("⚠️ 免費抽獎次數不足！解任務每項 +100 次、每日登入 +10 次。");
+    return;
+  }
+  state.tickets -= cost;
+  const bonus = cost === 100 ? 10 : (cost === 10 ? 1 : 0);
+  const totalPulls = cost + bonus;
+  progressQuest("q2", totalPulls);
+
+  const results = [];
+  const poolObj = state.cards[currentGachaPool];
+  for (let i = 0; i < totalPulls; i++) {
+    const g = rollSingleGrade();
+    const names = CARD_NAMES[currentGachaPool][g.id];
+    const cname = names[Math.floor(Math.random() * names.length)];
+    const key = g.id + "|" + cname;
+    poolObj[key] = (poolObj[key] || 0) + 1;
+    results.push({ grade: g, name: cname });
+    if (currentGachaPool === "morph" && !state.equippedMorph) {
+      state.equippedMorph = { grade: g.id, name: cname };
+    }
+    if (currentGachaPool === "doll" && !state.equippedDoll) {
+      state.equippedDoll = { grade: g.id, name: cname };
+    }
+  }
+  playTone(660, 0.12);
+  results.sort((a, b) => GRADES.findIndex(x => x.id === b.grade.id) - GRADES.findIndex(x => x.id === a.grade.id));
+  document.getElementById("gachaModalTitle").textContent =
+    (currentGachaPool === "morph" ? "🧙 變身卡池" : "🧸 魔法娃娃卡池") + " 獲得 " + totalPulls + " 張卡片";
+  document.getElementById("gachaResultGrid").innerHTML = results.slice(0, 60).map(item =>
+    '<div class="gacha-card ' + item.grade.cls + '"><div style="font-size:10px;">' + item.grade.name + '</div><div style="font-weight:700;font-size:11px;margin-top:2px;">' + item.name + '</div></div>'
+  ).join("");
+  document.getElementById("gachaModal").style.display = "flex";
+  saveGame(false);
+  renderAll();
+}
+
+function fuseAllCards() {
+  const poolObj = state.cards[currentGachaPool];
+  let fusedCount = 0;
+  for (let gIdx = 0; gIdx < GRADES.length - 1; gIdx++) {
+    const curG = GRADES[gIdx];
+    const nextG = GRADES[gIdx + 1];
+    const keys = Object.keys(poolObj).filter(k => k.startsWith(curG.id + "|"));
+    let spareTotal = 0;
+    keys.forEach(k => {
+      if (poolObj[k] > 1) {
+        const usable = poolObj[k] - 1;
+        spareTotal += usable;
+        poolObj[k] = 1;
+      }
+    });
+    const craftNum = Math.floor(spareTotal / 4);
+    const remainder = spareTotal % 4;
+    if (keys.length > 0 && remainder > 0) {
+      poolObj[keys[0]] += remainder;
+    }
+    for (let c = 0; c < craftNum; c++) {
+      const names = CARD_NAMES[currentGachaPool][nextG.id];
+      const cname = names[Math.floor(Math.random() * names.length)];
+      const nKey = nextG.id + "|" + cname;
+      poolObj[nKey] = (poolObj[nKey] || 0) + 1;
+      fusedCount++;
+    }
+  }
+  if (fusedCount > 0) {
+    progressQuest("q5", fusedCount);
+    playTone(920, 0.15);
+    addLog("⚡ 卡片合成完成！成功進階合成 " + fusedCount + " 張高階卡片！");
+    saveGame(false);
+    renderAll();
+  } else {
+    addLog("ℹ️ 同階多餘卡片不足 4 張（每種卡片會自動保留 1 張基礎卡）。");
+  }
+}
+
+function equipCard(key) {
+  const [grade, name] = key.split("|");
+  if (currentGachaPool === "morph") state.equippedMorph = { grade, name };
+  else state.equippedDoll = { grade, name };
+  playTone(580, 0.08);
+  renderAll();
+}
+
+function addItemToInventory(item) {
+  if (item.type !== "mat" && state.autoSell[item.grade]) {
+    state.gold += 5000;
+    addLog("♻️ 自動販賣【" + item.name + "】獲得 5,000 金幣");
+    return;
+  }
+  const existing = state.inventory.find(x => x.name === item.name && (x.enchant || 0) === (item.enchant || 0));
+  if (existing) {
+    existing.count += (item.count || 1);
+  } else {
+    state.inventory.push({ ...item, count: item.count || 1, enchant: item.enchant || 0 });
+  }
+}
+
+function sellItem(idx) {
+  const item = state.inventory[idx];
+  if (!item) return;
+  state.gold += 5000;
+  if (item.count > 1) item.count--;
+  else state.inventory.splice(idx, 1);
+  playTone(440, 0.06);
+  renderAll();
+}
+
+function sellAllUnEquipped() {
+  let sold = 0;
+  state.inventory = state.inventory.filter(item => {
+    if (item.type === "mat") return true;
+    sold += item.count;
+    return false;
+  });
+  if (sold > 0) {
+    state.gold += sold * 5000;
+    playTone(520, 0.1);
+    addLog("💰 一鍵販賣 " + sold + " 件裝備，獲得 " + (sold * 5000).toLocaleString() + " 金幣！");
+    renderAll();
+  }
+}
+
+function equipInvItem(idx) {
+  const item = state.inventory[idx];
+  if (!item || item.type === "mat") return;
+  const slot = item.type === "weapon" ? "weapon" : "armor";
+  const old = state.equip[slot];
+  state.equip[slot] = { ...item, count: 1 };
+  if (item.count > 1) item.count--;
+  else state.inventory.splice(idx, 1);
+  if (old) addItemToInventory(old);
+  playTone(620, 0.08);
+  renderAll();
+}
+
+function craftRecipe(rid) {
+  const r = CRAFT_RECIPES.find(x => x.id === rid);
+  if (!r) return;
+  const matItem = state.inventory.find(x => x.name === r.mat);
+  if (!matItem || matItem.count < r.req || state.gold < r.gold) {
+    addLog("⚠️ 製作材料或金幣不足！");
+    return;
+  }
+  matItem.count -= r.req;
+  if (matItem.count <= 0) state.inventory = state.inventory.filter(x => x.count > 0);
+  state.gold -= r.gold;
+  addItemToInventory({ id: r.id + "_" + Date.now(), name: r.name, type: r.type, grade: r.grade, atk: r.atk, def: r.def, enchant: 0, count: 1, color: r.color });
+  playTone(840, 0.14);
+  addLog("⚒️ 成功鍛造傳世裝備【" + r.name + "】！");
+  saveGame(false);
+  renderAll();
+}
+
+function allocateStat(key) {
+  if (state.level <= 50 || state.freePoints <= 0) return;
+  if (state.stats[key] >= 35) return;
+  state.stats[key]++;
+  state.freePoints--;
+  state.hp = Math.min(getMaxHp(), state.hp + 20);
+  state.shield = Math.min(getMaxShield(), state.shield + 50);
+  playTone(700, 0.06);
+  renderAll();
+}
+
+function doRebirth() {
+  if (state.level < 100) return;
+  state.rebirths++;
+  state.level = 1;
+  state.exp = 0;
+  state.hp = getMaxHp();
+  state.mp = getMaxMp();
+  state.shield = getMaxShield();
+  playTone(980, 0.2);
+  addLog("♻️ 輪迴轉生成功！重返 Lv.1 並保留全數值，永久全傷害再 +25%！");
+  saveGame(false);
+  renderAll();
+}
+
+function changeMap(val) {
+  state.mapIdx = parseInt(val, 10) || 0;
+  spawnEnemy(false);
+}
+
+function toggleAuto() {
+  state.autoBattle = !state.autoBattle;
+  document.getElementById("btnAutoBattle").textContent = state.autoBattle ? "⚔️ 自動狩獵：開" : "⏸️ 自動狩獵：關";
+}
+
+function toggleAutoSell(grade, checked) {
+  state.autoSell[grade] = checked;
+}
+
+function spawnEnemy(isBoss) {
+  const m = MAPS[state.mapIdx] || MAPS[0];
+  const mName = isBoss ? m.boss : m.mobs[Math.floor(Math.random() * m.mobs.length)];
+  const mult = isBoss ? 3.2 : 1;
+  battle.isBoss = isBoss;
+  battle.mobName = isBoss ? "【BOSS】" + mName : mName;
+  battle.mobMaxHp = Math.floor(m.hp * mult);
+  battle.mobHp = battle.mobMaxHp;
+  battle.mobAtk = Math.floor(m.atk * (isBoss ? 1.6 : 1));
+  battle.mobDef = Math.floor(m.def * (isBoss ? 1.4 : 1));
+  battle.mobExp = Math.floor(m.exp * (isBoss ? 4.5 : 1));
+}
+
+function summonBoss() {
+  spawnEnemy(true);
+  playTone(300, 0.16, "sawtooth");
+  addLog("👹 自主召喚區域首領：" + battle.mobName + " 降臨！");
+}
+
+function stepCombat() {
+  if (!state || !state.autoBattle) return;
+  const cs = getCombatStats();
+  let dmg = Math.max(1, cs.atk - Math.floor(battle.mobDef * 0.5) + Math.floor(Math.random() * 8));
+  if (state.cls === "paladin" && state.level >= 15 && Math.random() < 0.25) {
+    dmg = Math.floor(dmg * 1.45);
+  }
+  battle.mobHp -= dmg;
+  battle.heroAnim = 1;
+  battle.hitText = "-" + dmg;
+  battle.hitTimer = 12;
+
+  if (state.cls === "paladin") {
+    const maxSh = getMaxShield();
+    const ratio = state.level >= 35 ? 0.45 : 0.30;
+    const flatBonus = Math.max(2, Math.floor(state.level * 1.2 + state.stats.wis * 0.8));
+    const gainSh = Math.floor(dmg * ratio) + flatBonus;
+    state.shield = Math.min(maxSh, state.shield + gainSh);
+    battle.shieldFlash = 8;
+  }
+
+  if (battle.mobHp <= 0) {
+    const expGain = battle.mobExp;
+    state.exp += expGain;
+    state.gold += 350 + state.mapIdx * 220;
+    progressQuest("q1", 1);
+    if (battle.isBoss) progressQuest("q3", 1);
+
+    if (Math.random() < 0.42 || battle.isBoss) {
+      const mats = [
+        { name: "鋼鐵塊", grade: "white", color: "#94a3b8" },
+        { name: "高級皮革", grade: "green", color: "#22c55e" },
+        { name: "魔族之血", grade: "blue", color: "#3b82f6" },
+        { name: "龍之心臟", grade: "red", color: "#ef4444" }
+      ];
+      const pickMat = mats[Math.min(mats.length - 1, Math.floor(Math.random() * (1 + state.mapIdx * 0.6)))];
+      addItemToInventory({ id: "mat_" + pickMat.name, name: pickMat.name, type: "mat", grade: pickMat.grade, count: battle.isBoss ? 3 : 1, atk: 0, def: 0, enchant: 0, color: pickMat.color });
+    }
+    if (Math.random() < 0.28 || battle.isBoss) {
+      const eqPool = [
+        { name: "大馬士革刀", type: "weapon", grade: "green", atk: 24, def: 0, color: "#22c55e" },
+        { name: "精靈鏈甲", type: "armor", grade: "green", atk: 0, def: 18, color: "#4ade80" },
+        { name: "雷雨之劍", type: "weapon", grade: "blue", atk: 54, def: 0, color: "#3b82f6" },
+        { name: "武官護鎧", type: "armor", grade: "blue", atk: 0, def: 38, color: "#60a5fa" }
+      ];
+      const eq = eqPool[Math.min(eqPool.length - 1, Math.floor(Math.random() * (1 + state.mapIdx * 0.7)))];
+      addItemToInventory({ id: "eq_" + eq.name, ...eq, enchant: 0, count: 1 });
+    }
+
+    while (state.exp >= getNextExp(state.level)) {
+      state.exp -= getNextExp(state.level);
+      state.level++;
+      if (state.level > 50) state.freePoints++;
+      state.hp = getMaxHp();
+      state.mp = getMaxMp();
+      state.shield = getMaxShield();
+      const q4 = state.quests.find(x => x.id === "q4");
+      if (q4 && !q4.claimed) { q4.cur = Math.min(20, state.level); if (q4.cur >= 20) q4.done = true; }
+      playTone(780, 0.14);
+      addLog("⬆️ 升級達成 Lv." + state.level + (state.level > 50 ? "（獲得 +1 自由配點！）" : ""));
+    }
+    spawnEnemy(false);
+    renderAll();
+    return;
+  }
+
+  let mDmg = Math.max(1, battle.mobAtk - Math.floor(cs.def * 0.6));
+  if (state.cls === "paladin" && state.shield > 0) {
+    if (state.shield >= mDmg) {
+      state.shield -= mDmg;
+      mDmg = 0;
+    } else {
+      mDmg -= state.shield;
+      state.shield = 0;
+    }
+  }
+  state.hp -= mDmg;
+  battle.mobAnim = 1;
+  if (state.hp <= 0) {
+    state.hp = getMaxHp();
+    state.shield = getMaxShield();
+    addLog("💫 體力耗盡，已由女神祝福滿血復活！");
+  }
+  updateTopHud();
+}
+
+function drawBattleCanvas() {
+  const cvs = document.getElementById("battleCanvas");
+  if (!cvs) return;
+  const ctx = cvs.getContext("2d");
+  const w = cvs.width, h = cvs.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 125); ctx.lineTo(x - 20, h); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(0, 125); ctx.lineTo(w, 125); ctx.stroke();
+
+  if (!state) return;
+
+  const hx = 145 + (battle.heroAnim > 0 ? 22 : 0);
+  const hy = 115;
+  if (battle.heroAnim > 0) battle.heroAnim = Math.max(0, battle.heroAnim - 0.18);
+
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.beginPath(); ctx.ellipse(hx, hy + 26, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (state.cls === "paladin" && state.shield > 0) {
+    ctx.strokeStyle = battle.shieldFlash > 0 ? "#67e8f9" : "rgba(6, 182, 212, 0.65)";
+    ctx.lineWidth = battle.shieldFlash > 0 ? 3 : 2;
+    ctx.beginPath(); ctx.arc(hx, hy - 14, 38, 0, Math.PI * 2); ctx.stroke();
+    if (battle.shieldFlash > 0) battle.shieldFlash--;
+  }
+
+  const mGrade = state.equippedMorph ? state.equippedMorph.grade : "white";
+  const auraMap = { white: "#94a3b8", green: "#22c55e", blue: "#3b82f6", red: "#ef4444", purple: "#a855f7", myth: "#f59e0b" };
+  const heroColor = auraMap[mGrade] || "#eab308";
+
+  ctx.fillStyle = heroColor;
+  ctx.globalAlpha = 0.35;
+  ctx.beginPath(); ctx.moveTo(hx - 6, hy - 32); ctx.lineTo(hx - 30, hy + 18); ctx.lineTo(hx + 2, hy + 18); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.beginPath(); ctx.moveTo(hx, hy - 38); ctx.lineTo(hx + 16, hy - 12); ctx.lineTo(hx + 10, hy + 22); ctx.lineTo(hx - 10, hy + 22); ctx.lineTo(hx - 16, hy - 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = heroColor;
+  ctx.beginPath(); ctx.arc(hx, hy - 46, 10, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = heroColor;
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(hx + 14, hy - 10); ctx.lineTo(hx + 46, hy - 36); ctx.stroke();
+
+  if (state.equippedDoll) {
+    const dGrade = state.equippedDoll.grade;
+    ctx.fillStyle = auraMap[dGrade] || "#38bdf8";
+    const dy = hy - 54 + Math.sin(Date.now() / 260) * 5;
+    ctx.beginPath(); ctx.moveTo(hx - 34, dy - 8); ctx.lineTo(hx - 26, dy); ctx.lineTo(hx - 34, dy + 8); ctx.lineTo(hx - 42, dy); ctx.closePath(); ctx.fill();
+  }
+
+  const mx = 445 - (battle.mobAnim > 0 ? 18 : 0);
+  const my = 115;
+  if (battle.mobAnim > 0) battle.mobAnim = Math.max(0, battle.mobAnim - 0.18);
+  const scale = battle.isBoss ? 1.45 : 1;
+
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.beginPath(); ctx.ellipse(mx, my + 26, 28 * scale, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = battle.isBoss ? "#dc2626" : "#64748b";
+  ctx.beginPath();
+  ctx.moveTo(mx, my - 42 * scale);
+  ctx.lineTo(mx + 22 * scale, my + 20);
+  ctx.lineTo(mx - 22 * scale, my + 20);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(mx - 50, my - 58 * scale, 100, 8);
+  ctx.fillStyle = battle.isBoss ? "#f59e0b" : "#ef4444";
+  ctx.fillRect(mx - 50, my - 58 * scale, Math.max(0, 100 * (battle.mobHp / battle.mobMaxHp)), 8);
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "bold 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(battle.mobName + " (" + Math.max(0, battle.mobHp) + ")", mx, my - 64 * scale);
+
+  if (battle.hitTimer > 0) {
+    battle.hitTimer--;
+    ctx.fillStyle = "#fde047";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText(battle.hitText, mx, my - 25 - (12 - battle.hitTimer) * 2);
+  }
+}
+
+function renderPixelIcon(canvas, color, type) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 28, 28);
+  ctx.fillStyle = color;
+  if (type === "weapon") {
+    ctx.fillRect(18, 4, 4, 4); ctx.fillRect(15, 7, 4, 4); ctx.fillRect(12, 10, 4, 4);
+    ctx.fillRect(9, 13, 4, 4); ctx.fillStyle = "#eab308"; ctx.fillRect(6, 16, 6, 3); ctx.fillRect(5, 19, 3, 4);
+  } else if (type === "armor") {
+    ctx.fillRect(7, 6, 14, 15); ctx.clearRect(11, 6, 6, 4); ctx.fillStyle = "#090d14"; ctx.fillRect(10, 12, 8, 2);
+  } else {
+    ctx.fillRect(8, 8, 12, 12); ctx.fillStyle = "rgba(255,255,255,0.4)"; ctx.fillRect(10, 10, 4, 4);
+  }
+}
+
+function updateTopHud() {
+  if (!state) return;
+  const clsMap = { paladin: "血精靈聖騎士", knight: "王族騎士", elf: "妖精射手", mage: "黑魔法師" };
+  document.getElementById("uiName").textContent = state.name;
+  document.getElementById("uiClass").textContent = clsMap[state.cls] || state.cls;
+  document.getElementById("uiLv").textContent = state.level;
+  document.getElementById("uiTickets").textContent = state.tickets.toLocaleString();
+  document.getElementById("uiGold").textContent = state.gold.toLocaleString();
+  document.getElementById("dotGacha").textContent = state.tickets;
+
+  const ptBadge = document.getElementById("uiPointBadge");
+  if (state.level > 50 && state.freePoints > 0) {
+    ptBadge.style.display = "flex";
+    document.getElementById("uiFreePts").textContent = state.freePoints;
+    document.getElementById("dotStat").style.display = "inline";
+  } else {
+    ptBadge.style.display = "none";
+    document.getElementById("dotStat").style.display = "none";
+  }
+
+  const mHp = getMaxHp(), mMp = getMaxMp(), mSh = getMaxShield();
+  document.getElementById("barHp").style.width = Math.min(100, (state.hp / mHp) * 100) + "%";
+  document.getElementById("txtHp").textContent = "HP " + Math.max(0, state.hp) + "/" + mHp;
+  document.getElementById("barMp").style.width = Math.min(100, (state.mp / mMp) * 100) + "%";
+  document.getElementById("txtMp").textContent = "MP " + state.mp + "/" + mMp;
+  document.getElementById("barSh").style.width = (mSh > 0 ? Math.min(100, (state.shield / mSh) * 100) : 0) + "%";
+  document.getElementById("txtSh").textContent = mSh > 0 ? ("護盾 " + state.shield + "/" + mSh) : "無護盾";
+
+  const nExp = getNextExp(state.level);
+  document.getElementById("barExp").style.width = Math.min(100, (state.exp / nExp) * 100) + "%";
+}
+
+function renderCollection() {
+  const poolObj = state.cards[currentGachaPool];
+  const keys = Object.keys(poolObj);
+  document.getElementById("collectionTitle").textContent =
+    (currentGachaPool === "morph" ? "🧙 已持有變身卡片" : "🧸 已持有魔法娃娃") + "（同階 4 張可合成進階）";
+  const eq = currentGachaPool === "morph" ? state.equippedMorph : state.equippedDoll;
+  if (keys.length === 0) {
+    document.getElementById("cardCollectionGrid").innerHTML = '<div style="color:var(--muted);font-size:12px;">尚未抽取卡片，請點擊上方抽卡按鈕！</div>';
+    return;
+  }
+  keys.sort((a, b) => GRADES.findIndex(x => x.id === b.split("|")[0]) - GRADES.findIndex(x => x.id === a.split("|")[0]));
+  document.getElementById("cardCollectionGrid").innerHTML = keys.map(k => {
+    const [gid, cname] = k.split("|");
+    const g = GRADES.find(x => x.id === gid) || GRADES[0];
+    const isEq = eq && eq.grade === gid && eq.name === cname;
+    return '<div class="gacha-card ' + g.cls + '" style="text-align:left;">' +
+      '<div style="display:flex;justify-content:space-between;"><span>' + g.name + '</span><span>x' + poolObj[k] + '</span></div>' +
+      '<div style="font-weight:700;margin:3px 0;">' + cname + '</div>' +
+      '<div role="button" tabindex="0" style="width:100%;padding:3px;text-align:center;" class="btn ' + (isEq ? "success" : "") + '" onclick="equipCard(\'' + k.replace(/'/g, "") + '\')">' + (isEq ? "✔ 覺醒中" : "裝備此卡") + '</div>' +
+      '</div>';
+  }).join("");
+}
+
+function renderQuests() {
+  let hasReady = false;
+  document.getElementById("questList").innerHTML = state.quests.map(q => {
+    if (q.done && !q.claimed) hasReady = true;
+    return '<div class="inv-item">' +
+      '<div><div style="font-weight:700;">' + q.title + '</div><div style="font-size:11px;color:var(--muted);">進度：' + q.cur + ' / ' + q.max + '（獎勵：免費抽獎 +100 次）</div></div>' +
+      (q.claimed ? '<span class="tag">已領取</span>' : (q.done ? '<div role="button" tabindex="0" class="btn primary" onclick="claimQuest(\'' + q.id + '\')">領取 +100抽</div>' : '<span class="tag">進行中</span>')) +
+      '</div>';
+  }).join("");
+  document.getElementById("dotQuest").style.display = hasReady ? "inline" : "none";
+}
+
+function renderChar() {
+  const labels = { str: "力量 STR", dex: "敏捷 DEX", con: "體質 CON", int: "智力 INT", wis: "精神 WIS", cha: "魅力 CHA" };
+  const canAdd = state.level > 50 && state.freePoints > 0;
+  document.getElementById("statList").innerHTML = Object.keys(labels).map(k =>
+    '<div class="stat-row"><span>' + labels[k] + '</span>' +
+    '<div style="display:flex;align-items:center;gap:8px;"><strong>' + state.stats[k] + ' / 35</strong>' +
+    (canAdd && state.stats[k] < 35 ? '<div role="button" tabindex="0" class="btn success" style="padding:2px 8px;" onclick="allocateStat(\'' + k + '\')">+1</div>' : '') +
+    '</div></div>'
+  ).join("");
+
+  const cs = getCombatStats();
+  document.getElementById("derivedStats").textContent =
+    "總攻擊力：" + cs.atk + "｜總防禦力：" + cs.def + "｜下級經驗：" + getNextExp(state.level).toLocaleString() + "（每 5 級翻倍）";
+
+  if (state.cls === "paladin") {
+    document.getElementById("skillList").innerHTML =
+      "<div>• <strong>血精靈聖光護盾（被動）</strong>：護盾上限 = (精神 " + state.stats.wis + " + 等級 " + state.level + ") × 等級 " + state.level + " = <strong>" + getMaxShield() + "</strong>，優先 100% 吸收傷害。</div>" +
+      "<div style='margin-top:4px;'>• <strong>聖光壁壘充能（被動）</strong>：每次攻擊命中補充本次物理傷害 " + (state.level >= 35 ? "45%（Lv.35 覺醒）" : "30%") + " 護盾，並額外固定充能目前護盾值。</div>" +
+      "<div style='margin-top:4px;'>• <strong>十字軍審判（Lv.15 自動習得）</strong>：攻擊時 25% 機率發動 145% 神聖暴擊傷害。</div>";
+  } else {
+    document.getElementById("skillList").innerHTML = "<div>• <strong>職業精通（被動）</strong>：隨等級自動提升武器與變身攻擊係數。</div>";
+  }
+  document.getElementById("uiRebirth").textContent = state.rebirths;
+  document.getElementById("btnRebirth").disabled = state.level < 100;
+}
+
+function renderInv() {
+  document.getElementById("chkAutoSellWhite").checked = !!state.autoSell.white;
+  document.getElementById("chkAutoSellGreen").checked = !!state.autoSell.green;
+  document.getElementById("chkAutoSellBlue").checked = !!state.autoSell.blue;
+
+  const wName = state.equip.weapon ? state.equip.weapon.name : "未裝備武器";
+  const aName = state.equip.armor ? state.equip.armor.name : "未裝備防具";
+  const mName = state.equippedMorph ? state.equippedMorph.name : "無變身";
+  document.getElementById("equipSlots").innerHTML =
+    '<div class="gacha-card"><div style="font-size:10px;color:var(--muted);">武器欄位</div><div style="font-weight:700;">' + wName + '</div></div>' +
+    '<div class="gacha-card"><div style="font-size:10px;color:var(--muted);">防具欄位</div><div style="font-weight:700;">' + aName + '</div></div>' +
+    '<div class="gacha-card"><div style="font-size:10px;color:var(--muted);">覺醒變身</div><div style="font-weight:700;">' + mName + '</div></div>';
+
+  const list = document.getElementById("invList");
+  list.innerHTML = state.inventory.map((it, idx) =>
+    '<div class="inv-item">' +
+      '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<canvas class="pixel-icon" width="28" height="28" data-color="' + (it.color || "#94a3b8") + '" data-type="' + it.type + '"></canvas>' +
+        '<div><div style="font-weight:700;">' + it.name + ' <span class="tag">x' + it.count + '</span></div>' +
+        '<div style="font-size:11px;color:var(--muted);">' + (it.type === "mat" ? "製作素材" : ("攻+" + it.atk + " 防+" + it.def)) + '</div></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:5px;">' +
+        (it.type !== "mat" ? '<div role="button" tabindex="0" class="btn info" onclick="equipInvItem(' + idx + ')">裝備</div>' : '') +
+        '<div role="button" tabindex="0" class="btn" onclick="sellItem(' + idx + ')">賣 5000</div>' +
+      '</div>' +
+    '</div>'
+  ).join("");
+  list.querySelectorAll("canvas.pixel-icon").forEach(c => renderPixelIcon(c, c.dataset.color, c.dataset.type));
+}
+
+function renderCraft() {
+  document.getElementById("craftList").innerHTML = CRAFT_RECIPES.map(r => {
+    const owned = state.inventory.find(x => x.name === r.mat);
+    const cnt = owned ? owned.count : 0;
+    return '<div class="inv-item">' +
+      '<div><div style="font-weight:700;color:' + r.color + ';">' + r.name + '</div>' +
+      '<div style="font-size:11px;color:var(--muted);">攻+' + r.atk + ' 防+' + r.def + '｜需 ' + r.mat + ' ' + cnt + '/' + r.req + ' + ' + r.gold.toLocaleString() + ' 金幣</div></div>' +
+      '<div role="button" tabindex="0" class="btn primary" onclick="craftRecipe(\'' + r.id + '\')">鍛造</div>' +
+    '</div>';
+  }).join("");
+}
+
+function renderAll() {
+  if (!state) return;
+  updateTopHud();
+  renderCollection();
+  renderQuests();
+  renderChar();
+  renderInv();
+  renderCraft();
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderAll();
+}
+
+function saveGame(manual) {
+  if (!state) return;
+  try {
+    const raw = JSON.stringify(state);
+    localStorage.setItem(SAVE_KEY_A, raw);
+    localStorage.setItem(SAVE_KEY_B, raw);
+    if (manual) {
+      playTone(660, 0.08);
+      addLog("💾 雙重存檔已完成（主存檔 + 備援槽同步寫入）。");
+    }
+  } catch (e) {}
+}
+
+function loadGame() {
+  try {
+    const rawA = localStorage.getItem(SAVE_KEY_A);
+    const rawB = localStorage.getItem(SAVE_KEY_B);
+    const raw = rawA || rawB;
+    if (raw) {
+      state = JSON.parse(raw);
+      const today = getTodayStr();
+      if (state.lastLoginDate !== today) {
+        state.lastLoginDate = today;
+        state.tickets = (state.tickets || 0) + 10;
+        setTimeout(() => addLog("🌅 偵測到新的一天登入！每日登入免費抽獎次數自動 +10 次！"), 300);
+      }
+      document.getElementById("selMap").value = String(state.mapIdx || 0);
+      spawnEnemy(false);
+      renderAll();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function exportSaveText() {
+  if (!state) return;
+  document.getElementById("saveCodeBox").value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  addLog("📋 已產生最新雙重存檔碼！");
+}
+
+function importSaveText() {
+  try {
+    const code = document.getElementById("saveCodeBox").value.trim();
+    if (!code) return;
+    state = JSON.parse(decodeURIComponent(escape(atob(code))));
+    saveGame(true);
+    spawnEnemy(false);
+    renderAll();
+    addLog("📥 存檔碼匯入成功！");
+  } catch (e) {
+    addLog("⚠️ 存檔碼格式不正確，請確認是否完整複製。");
+  }
+}
+
+function resetNewChar() {
+  localStorage.removeItem(SAVE_KEY_A);
+  localStorage.removeItem(SAVE_KEY_B);
+  state = null;
+  document.getElementById("createModal").style.display = "flex";
+  rollDice();
+}
+
+window.onload = function () {
+  if (!loadGame()) {
+    document.getElementById("createModal").style.display = "flex";
+    rollDice();
+  }
+  setInterval(stepCombat, 950);
+  setInterval(() => saveGame(false), 15000);
+  function animLoop() {
+    drawBattleCanvas();
+    requestAnimationFrame(animLoop);
+  }
+  requestAnimationFrame(animLoop);
+};
 </script>
 </body>
 </html>
