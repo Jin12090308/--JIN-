@@ -2,434 +2,1126 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>天堂W 網頁整合終極單檔版 - 說話之島與六大世界</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>天堂W 說話之島 完整單檔網頁版 (血精靈聖騎士)</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #14110c; color: #f3e7c9; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
-  #game-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
-  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-  .hud-box { position: absolute; background: rgba(18, 15, 11, 0.86); border: 1px solid #8a6d3b; border-radius: 6px; }
-  .gold-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #3c2f1b 0%, #22190e 100%); border: 1px solid #b5924c; color: #f6e3b4; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
-  .gold-btn:active { transform: scale(0.96); background: #4a3a21; }
-  .gold-pill { display: inline-flex; align-items: center; justify-content: center; background: rgba(24, 19, 13, 0.92); border: 1.5px solid #c9a354; border-radius: 999px; color: #f7e4b2; font-size: 12px; padding: 5px 14px; font-weight: 600; cursor: pointer; }
-  .bar-bg { width: 100%; height: 8px; background: #1a1714; border: 1px solid #4a3c28; border-radius: 2px; overflow: hidden; margin-top: 2px; }
-  .hp-fill { height: 100%; background: linear-gradient(90deg, #8e1b1b, #d93829); transition: width 0.12s; }
-  .mp-fill { height: 100%; background: linear-gradient(90deg, #1b4d8e, #2b7de0); transition: width 0.12s; }
-  .sh-fill { height: 100%; background: linear-gradient(90deg, #b88a28, #ffe799); transition: width 0.12s; }
-  .modal-mask { position: absolute; inset: 0; background: rgba(10, 8, 6, 0.84); z-index: 50; display: none; align-items: center; justify-content: center; padding: 12px; }
-  .modal-card { width: 100%; max-width: 440px; max-height: 86vh; overflow-y: auto; background: #1a1510; border: 1.5px solid #b8944c; border-radius: 8px; padding: 12px; }
-  .menu-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 12px; background: rgba(14, 12, 9, 0.95); border-right: 1px solid #8a6d3b; position: absolute; top: 0; left: 0; bottom: 0; width: 84%; max-width: 360px; z-index: 45; display: none; overflow-y: auto; }
-  .menu-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border-radius: 6px; background: rgba(42, 34, 23, 0.55); border: 1px solid rgba(181, 146, 76, 0.28); font-size: 11px; text-align: center; cursor: pointer; }
-  .tab-row { display: flex; gap: 4px; margin-bottom: 6px; }
-  .tab-btn { flex: 1; padding: 4px; font-size: 11px; border: 1px solid #6b5430; background: #1f1912; color: #cbb68a; border-radius: 4px; text-align: center; cursor: pointer; }
-  .tab-btn.active { background: #543f20; color: #fff1cc; border-color: #d4af61; }
-  .slot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .f-slot { height: 40px; background: rgba(20, 17, 13, 0.9); border: 1px solid #6e5735; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #d8c398; cursor: pointer; }
-  .f-key { position: absolute; top: 2px; left: 3px; font-size: 9px; color: #9c8865; }
-  .compass-btn { width: 50px; height: 50px; border-radius: 50%; background: rgba(22, 18, 13, 0.92); border: 1.5px solid #b5924c; display: flex; align-items: center; justify-content: center; font-size: 11px; text-align: center; color: #f5e2b5; cursor: pointer; }
+  :root {
+    --gold: #d4af37;
+    --gold-bright: #f7d978;
+    --gold-dim: #7c6222;
+    --panel-bg: rgba(14, 15, 19, 0.94);
+    --panel-border: #59461c;
+    --white-card: #e5e7eb;
+    --green-card: #22c55e;
+    --blue-card: #3b82f6;
+    --red-card: #ef4444;
+    --purple-card: #a855f7;
+    --mythic-card: #f59e0b;
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #1a1814; color: #f3f0e6;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-size: 13px;
+  }
+  #game-root { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  canvas#world { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .draggable-ui { position: absolute; touch-action: none; transition: box-shadow 0.15s ease; }
+  .draggable-ui.dragging { box-shadow: 0 0 0 2px var(--gold-bright), 0 12px 32px rgba(0,0,0,0.85) !important; z-index: 9999 !important; cursor: grabbing !important; }
+  .drag-hint-badge { position: absolute; top: -18px; left: 4px; background: rgba(212,175,55,0.92); color: #111; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+  .draggable-ui.dragging .drag-hint-badge { opacity: 1; }
+  #hud-char { top: 12px; left: 12px; width: 232px; background: linear-gradient(180deg, rgba(20,21,26,0.92), rgba(11,12,15,0.88)); border: 1px solid var(--panel-border); border-radius: 6px; padding: 6px 8px; display: flex; gap: 8px; align-items: center; z-index: 30; }
+  .avatar-frame { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); background: radial-gradient(circle at 35% 30%, #ffe6a3, #9e2a2b 55%, #2b0909 100%); position: relative; flex-shrink: 0; overflow: hidden; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); }
+  .avatar-frame::after { content: "聖騎"; position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.72); color: var(--gold-bright); font-size: 10px; text-align: center; line-height: 14px; }
+  .char-bars { flex: 1; min-width: 0; }
+  .char-title-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .char-lv { color: var(--gold-bright); font-size: 11px; }
+  .bar-track { width: 100%; height: 11px; background: rgba(0,0,0,0.75); border: 1px solid #3c3526; border-radius: 2px; position: relative; margin-bottom: 3px; overflow: hidden; }
+  .bar-fill-hp { height: 100%; background: linear-gradient(90deg, #8b1111, #dc2626); transition: width 0.12s; }
+  .bar-fill-mp { height: 100%; background: linear-gradient(90deg, #1d4ed8, #38bdf8); transition: width 0.12s; }
+  .bar-fill-sh { height: 100%; background: linear-gradient(90deg, #b45309, #fbbf24); transition: width 0.12s; }
+  .bar-text { position: absolute; inset: 0; font-size: 9.5px; line-height: 10px; text-align: center; color: #fff; text-shadow: 0 1px 2px #000; font-variant-numeric: tabular-nums; }
+  .stat-mini { display: flex; justify-content: space-between; font-size: 10px; color: #cbd5e1; }
+  #hud-boss-banner { top: 12px; left: 50%; transform: translateX(-50%); width: min(370px, 54vw); background: rgba(15, 14, 12, 0.88); border: 1px solid var(--gold-dim); border-radius: 6px; padding: 6px 12px; text-align: center; z-index: 28; }
+  .boss-banner-text { color: var(--gold-bright); font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
+  .assist-emblem { margin: 4px auto 0; display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: radial-gradient(circle, #3b2d12, #17130a); border: 1px solid var(--gold); color: var(--gold-bright); font-size: 11px; font-weight: 700; cursor: pointer; }
+  #hud-quest { top: 88px; left: 12px; width: 214px; background: rgba(16, 20, 18, 0.86); border: 1px solid #3f4b3c; border-radius: 5px; padding: 7px 10px; z-index: 26; cursor: pointer; }
+  #hud-quest:hover { border-color: var(--gold); }
+  .quest-header { display: flex; justify-content: space-between; align-items: center; color: var(--gold-bright); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+  .quest-desc { font-size: 11px; color: #e2e8f0; line-height: 1.35; }
+  .quest-reward { font-size: 10px; color: #60a5fa; margin-top: 3px; }
+  #hud-minimap { top: 10px; right: 12px; width: 178px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .top-quick-icons { display: flex; gap: 6px; }
+  .icon-btn-top { width: 38px; height: 36px; border-radius: 5px; background: rgba(18, 19, 24, 0.92); border: 1px solid var(--panel-border); color: #f3e8c8; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  .icon-btn-top:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+  .minimap-box { width: 174px; height: 92px; border: 1px solid var(--gold-dim); border-radius: 4px; overflow: hidden; position: relative; background: #2f3b26; }
+  #minimap-canvas { width: 100%; height: 100%; display: block; }
+  .minimap-label { position: absolute; bottom: 2px; left: 5px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px #000; }
+  .drop-info-pill { padding: 4px 10px; border-radius: 999px; background: linear-gradient(180deg, #4b3a16, #281e0a); border: 1px solid var(--gold); color: var(--gold-bright); font-size: 11px; font-weight: 700; cursor: pointer; }
+  #hud-chat-bar { bottom: 10px; left: 12px; width: min(375px, 60vw); z-index: 28; }
+  .chat-box { background: rgba(12, 13, 16, 0.82); border: 1px solid #353229; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
+  .chat-tabs { display: flex; gap: 5px; margin-bottom: 4px; }
+  .chat-tab { padding: 2px 9px; border-radius: 999px; font-size: 11px; background: rgba(34,36,42,0.9); color: #a1a1aa; border: 1px solid transparent; cursor: pointer; }
+  .chat-tab.active { border-color: var(--gold); color: var(--gold-bright); background: rgba(58,45,16,0.7); }
+  .chat-log { height: 62px; overflow-y: auto; font-size: 11px; line-height: 1.42; color: #e4e4e7; scrollbar-width: thin; }
+  .quick-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .q-slot { height: 38px; background: rgba(16, 17, 22, 0.9); border: 1px solid #493f28; border-radius: 4px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-size: 10px; color: #f8fafc; }
+  .q-slot:hover { border-color: var(--gold-bright); }
+  .q-slot .fkey { position: absolute; top: 1px; left: 3px; font-size: 9px; color: #9ca3af; }
+  .q-slot .qcount { position: absolute; bottom: 1px; right: 3px; font-size: 9.5px; color: #fde047; font-weight: 700; }
+  #hud-action-pad { bottom: 12px; right: 14px; width: 205px; height: 145px; z-index: 29; }
+  .act-circle { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(44,46,54,0.94), rgba(14,15,19,0.96)); border: 1.5px solid var(--gold-dim); color: #f3e8c8; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.65); }
+  .act-circle:active { transform: scale(0.95); }
+  .act-circle.active-auto { border-color: #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.55); color: #fef08a; }
+  #btn-force-atk { top: 0; right: 6px; width: 46px; height: 46px; font-size: 10px; }
+  #btn-teleport-scroll { top: 4px; left: 10px; width: 44px; height: 44px; font-size: 10px; }
+  #btn-pickup { top: 44px; left: 54px; width: 42px; height: 42px; font-size: 11px; }
+  #btn-self { bottom: 4px; left: 4px; width: 44px; height: 44px; font-size: 10px; }
+  #btn-auto { bottom: 4px; left: 58px; width: 48px; height: 48px; font-size: 11px; }
+  #btn-main-attack { bottom: 2px; right: 2px; width: 68px; height: 68px; font-size: 13px; border-width: 2px; border-color: var(--gold); }
+  #menu-drawer { top: 0; left: 0; width: min(370px, 88vw); height: 100vh; background: rgba(13, 14, 18, 0.96); border-right: 1px solid var(--gold-dim); z-index: 60; padding: 14px 12px; display: none; flex-direction: column; box-shadow: 12px 0 36px rgba(0,0,0,0.85); }
+  #menu-drawer.open { display: flex; }
+  .drawer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 6px; margin-top: 8px; }
+  .drawer-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px; border-radius: 6px; cursor: pointer; background: rgba(255,255,255,0.02); border: 1px solid transparent; text-align: center; }
+  .drawer-cell:hover { border-color: var(--gold); background: rgba(212,175,55,0.12); }
+  .drawer-icon { width: 34px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, #2b261b, #171511); border: 1px solid #6b5320; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--gold-bright); }
+  .drawer-label { font-size: 11px; color: #e5e7eb; line-height: 1.2; }
+  .modal-window { top: 62px; left: 50%; transform: translateX(-50%); width: min(450px, 94vw); max-height: 82vh; background: var(--panel-bg); border: 1.5px solid var(--gold); border-radius: 8px; z-index: 50; display: none; flex-direction: column; box-shadow: 0 18px 48px rgba(0,0,0,0.9); }
+  .modal-window.open { display: flex; }
+  .modal-header { padding: 10px 14px; border-bottom: 1px solid var(--panel-border); display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, #241f14, #141310); border-radius: 6px 6px 0 0; cursor: grab; }
+  .modal-title { font-size: 14.5px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.5px; }
+  .modal-close { width: 26px; height: 26px; border-radius: 4px; background: #272217; border: 1px solid var(--gold-dim); color: var(--gold-bright); cursor: pointer; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 12px 14px; overflow-y: auto; flex: 1; }
+  .tab-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tab-btn { flex: 1; padding: 7px 8px; border-radius: 4px; background: #1a1b20; border: 1px solid #3f3a2c; color: #a1a1aa; font-weight: 700; cursor: pointer; text-align: center; }
+  .tab-btn.active { background: #3a2d12; border-color: var(--gold); color: var(--gold-bright); }
+  .gold-btn { padding: 6px 11px; border-radius: 4px; background: linear-gradient(180deg, #4b3915, #2a200b); border: 1px solid var(--gold); color: var(--gold-bright); font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .gold-btn:hover { filter: brightness(1.15); }
+  .gold-btn.disabled { opacity: 0.45; pointer-events: none; }
+  .blue-btn { padding: 6px 11px; border-radius: 4px; background: linear-gradient(180deg, #1e3a8a, #172554); border: 1px solid #60a5fa; color: #dbeafe; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 8px; }
+  .setting-row-title { font-size: 13px; color: #f3f4f6; font-weight: 600; }
+  .setting-row-sub { font-size: 11px; color: #9ca3af; }
+  .rate-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11.5px; background: rgba(0,0,0,0.45); border: 1px solid #3f351e; }
+  .rate-table th, .rate-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; }
+  .rate-table th { color: var(--gold-bright); background: rgba(212,175,55,0.1); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 7px; margin-top: 8px; }
+  .gacha-card { border-radius: 6px; padding: 7px 6px; text-align: center; background: rgba(22,24,30,0.95); border: 1.5px solid #52525b; cursor: pointer; }
+  .tier-white { border-color: var(--white-card); color: var(--white-card); }
+  .tier-green { border-color: var(--green-card); color: var(--green-card); }
+  .tier-blue { border-color: var(--blue-card); color: var(--blue-card); }
+  .tier-red { border-color: var(--red-card); color: var(--red-card); }
+  .tier-purple { border-color: var(--purple-card); color: var(--purple-card); }
+  .tier-mythic { border-color: var(--mythic-card); color: var(--mythic-card); box-shadow: 0 0 10px rgba(245,158,11,0.35); }
+  .inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .inv-item { background: rgba(24,25,31,0.95); border: 1px solid #443c28; border-radius: 5px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; justify-content: space-between; }
 </style>
 </head>
 <body>
-<div id="game-wrap">
-  <canvas id="worldCanvas"></canvas>
-
-  <!-- 左上：寫實肖像 + HP / MP / 聖騎士成長護盾 + AC / MR + 任務▸ -->
-  <div id="hud-profile" class="hud-box draggable" style="top:10px;left:10px;width:198px;padding:6px 8px;">
-    <div style="display:flex;gap:7px;align-items:center;">
-      <div style="width:42px;height:42px;border-radius:50%;border:1.5px solid #d4af61;background:radial-gradient(circle at 35% 30%,#f5d79b,#6b4226);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff7e0;flex-shrink:0;">聖騎</div>
-      <div style="flex:1;min-width:0;">
-        <div style="display:flex;justify-content:space-between;font-size:11px;">
-          <span id="ui-name" style="font-weight:700;color:#fff3d1;">Rrr</span>
-          <span id="ui-lv" style="color:#e5c375;">Lv.1 血精靈聖騎士</span>
-        </div>
-        <div class="bar-bg"><div id="bar-hp" class="hp-fill" style="width:100%;"></div></div>
-        <div class="bar-bg"><div id="bar-mp" class="mp-fill" style="width:100%;"></div></div>
-        <div class="bar-bg"><div id="bar-sh" class="sh-fill" style="width:100%;"></div></div>
-      </div>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;color:#d6c39c;">
-      <span>防禦 <b id="ui-ac" style="color:#fff;">-12</b></span>
-      <span>魔防 <b id="ui-mr" style="color:#fff;">24</b></span>
-      <span>盾 <b id="ui-sh-txt" style="color:#ffe58f;">21/21</b></span>
-    </div>
-    <div id="btn-quest-quick" role="button" class="gold-btn" style="width:100%;margin-top:5px;justify-content:flex-start;">任務 ▸ 說話之島試煉 (0/10)</div>
-  </div>
-
-  <!-- 頂部：BOSS 提示橫幅 + 輔助與視角切換 -->
-  <div id="hud-boss" class="hud-box draggable" style="top:10px;left:50%;transform:translateX(-50%);width:246px;padding:6px 10px;text-align:center;">
-    <div id="boss-banner-txt" style="font-size:11px;color:#f7dfa4;font-weight:600;">BOSS 提示｜巴風特仍在此地圖。</div>
-    <div style="margin-top:4px;display:flex;justify-content:center;gap:6px;">
-      <div id="btn-assist" role="button" class="gold-btn">輔助</div>
-      <div id="btn-view-toggle" role="button" class="gold-btn">2.5D等角</div>
+<div id="game-root">
+  <canvas id="world"></canvas>
+  <div id="hud-char" class="draggable-ui" data-ui-id="hud-char">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="avatar-frame"></div>
+    <div class="char-bars">
+      <div class="char-title-row"><span id="char-name-display">血精靈聖騎士</span><span class="char-lv" id="char-lv-display">Lv.1</span></div>
+      <div class="bar-track"><div class="bar-fill-hp" id="bar-hp" style="width:100%"></div><div class="bar-text" id="txt-hp">HP 120 / 120</div></div>
+      <div class="bar-track"><div class="bar-fill-mp" id="bar-mp" style="width:100%"></div><div class="bar-text" id="txt-mp">MP 45 / 45</div></div>
+      <div class="bar-track"><div class="bar-fill-sh" id="bar-sh" style="width:100%"></div><div class="bar-text" id="txt-sh">聖光護盾 13 / 13</div></div>
+      <div class="stat-mini"><span id="txt-ac-mr">防禦 -4 | 魔防 12</span><span id="txt-currency" style="color:#fde047;">金幣 50,000 | 鑽 300</span></div>
     </div>
   </div>
-
-  <!-- 右上：背包｜技能｜選單 + 小地圖 + 本區掉寶橢圓金框 -->
-  <div id="hud-top-right" class="draggable" style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-    <div class="hud-box" style="padding:4px 6px;display:flex;gap:4px;">
-      <div role="button" class="gold-btn" data-open="bag">背包</div>
-      <div role="button" class="gold-btn" data-open="skill">技能</div>
-      <div role="button" class="gold-btn" id="btn-open-menu">選單</div>
-    </div>
-    <div class="hud-box" style="width:118px;height:66px;padding:3px;position:relative;overflow:hidden;">
-      <canvas id="miniMapCanvas" width="112" height="60"></canvas>
-      <span id="ui-map-name" style="position:absolute;bottom:2px;left:4px;font-size:10px;color:#fff6dc;text-shadow:0 1px 2px #000;">說話之島</span>
-    </div>
-    <div id="btn-area-drop" role="button" class="gold-pill">本區掉寶</div>
-  </div>
-
-  <!-- 左下：四分頁聊天框 + 可收合 F1~F10 快捷鍵欄 -->
-  <div id="hud-bottom-left" class="draggable" style="position:absolute;bottom:12px;left:10px;width:236px;display:flex;flex-direction:column;gap:6px;">
-    <div class="hud-box" style="padding:6px;">
-      <div class="tab-row" id="chat-tabs">
-        <div role="button" class="tab-btn active" data-chat="all">全部</div>
-        <div role="button" class="tab-btn" data-chat="normal">一般</div>
-        <div role="button" class="tab-btn" data-chat="drop">掉落</div>
-        <div role="button" class="tab-btn" data-chat="sys">系統</div>
-      </div>
-      <div id="chat-log" style="height:62px;overflow-y:auto;font-size:11px;line-height:1.4;color:#efe2c4;">
-        <div>[系統] 已進入說話之島村莊。</div>
-        <div>歡迎，Rrr。預設職業：血精靈聖騎士</div>
-        <div>每日任務已更新（共 10 個，清晨 5 點重置）</div>
-      </div>
-    </div>
-    <div class="hud-box" style="padding:5px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <div id="btn-toggle-fbar" role="button" class="gold-btn" style="padding:2px 8px;">▲ 快捷欄</div>
-        <span id="ui-gold-diam" style="font-size:11px;color:#ffd978;">金幣 50,000｜藍鑽 200</span>
-      </div>
-      <div id="f-slot-grid" class="slot-grid">
-        <div class="f-slot" data-f="1"><span class="f-key">F1</span>十字斬</div>
-        <div class="f-slot" data-f="2"><span class="f-key">F2</span>審判錘</div>
-        <div class="f-slot" data-f="3"><span class="f-key">F3</span>神聖風暴</div>
-        <div class="f-slot" data-f="4"><span class="f-key">F4</span>聖療術</div>
-        <div class="f-slot" data-f="5"><span class="f-key">F5</span>復仇之怒</div>
-        <div class="f-slot" data-f="6"><span class="f-key">F6</span>紅水1000</div>
-        <div class="f-slot" data-f="7"><span class="f-key">F7</span>橙水200</div>
-        <div class="f-slot" data-f="8"><span class="f-key">F8</span>白水100</div>
-        <div class="f-slot" data-f="9"><span class="f-key">F9</span>綠水</div>
-        <div class="f-slot" data-f="10"><span class="f-key">F10</span>祝瞬</div>
-      </div>
+  <div id="hud-boss-banner" class="draggable-ui" data-ui-id="hud-boss-banner">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="boss-banner-text" id="boss-banner-msg">BOSS 提示｜阿勒尼亞、克特、巴風特仍在此地圖。</div>
+    <div style="display:flex;justify-content:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
+      <span class="assist-emblem" onclick="openModal('modal-assist')">✦ 智能輔助</span>
+      <span class="assist-emblem" onclick="toggleCameraView()" id="btn-view-toggle">視角: 2.5D</span>
+      <span class="assist-emblem" onclick="openModal('modal-gacha')">★ 變身抽卡</span>
+      <span class="assist-emblem" onclick="openModal('modal-doll')">★ 魔法娃娃</span>
     </div>
   </div>
-
-  <!-- 右下：SELF / AUTO 雙圓按鈕 + 隨身傳送 / 強制攻擊 / 扇形主攻擊羅盤 -->
-  <div id="hud-bottom-right" class="draggable" style="position:absolute;bottom:14px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-    <div style="display:flex;gap:8px;align-items:center;">
-      <div id="btn-teleport" role="button" class="compass-btn">隨身傳送</div>
-      <div id="btn-force-atk" role="button" class="compass-btn">強制攻擊</div>
+  <div id="hud-quest" class="draggable-ui" data-ui-id="hud-quest" onclick="claimOrAdvanceQuest()">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="quest-header"><span>任務 ▸ 說話之島淨化</span><span id="quest-progress-tag" style="font-size:11px;color:#4ade80;">0 / 5</span></div>
+    <div class="quest-desc" id="quest-desc-text">擊殺說話之島魔物 (點擊領獎)</div>
+    <div class="quest-reward">獎勵：10 藍鑽 + 100 抽獎券</div>
+  </div>
+  <div id="hud-minimap" class="draggable-ui" data-ui-id="hud-minimap">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="top-quick-icons">
+      <div class="icon-btn-top" onclick="openModal('modal-bag')">🎒<span>背包</span></div>
+      <div class="icon-btn-top" onclick="openModal('modal-stats')">⚔️<span>角色</span></div>
+      <div class="icon-btn-top" onclick="toggleMenuDrawer()">☰<span>選單</span></div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <div id="btn-self" role="button" class="compass-btn" style="width:46px;height:46px;">SELF</div>
-      <div id="btn-auto" role="button" class="compass-btn" style="width:46px;height:46px;border-color:#ffd666;">AUTO</div>
-      <div id="btn-attack" role="button" class="compass-btn" style="width:66px;height:66px;border-width:2px;border-color:#e5bd67;font-size:14px;font-weight:700;">⚔ 攻擊</div>
+    <div class="minimap-box">
+      <canvas id="minimap-canvas" width="174" height="92"></canvas>
+      <div class="minimap-label" id="minimap-zone-name">說話之島村莊 (2.5D)</div>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <span class="drop-info-pill" onclick="openModal('modal-boss')">BOSS 召喚</span>
+      <span class="drop-info-pill" onclick="openModal('modal-shop')">物價商店</span>
     </div>
   </div>
-
-  <!-- 全幅半透明黑金 5 欄選單面板（完整 21 項） -->
-  <div id="main-menu-panel" class="menu-grid">
-    <div class="menu-cell" data-open="bag">🎒<span>背包</span></div>
-    <div class="menu-cell" data-open="skill">📖<span>技能</span></div>
-    <div class="menu-cell" data-open="mail">✉️<span>信件</span></div>
-    <div class="menu-cell" data-open="char">🪖<span>角色</span></div>
-    <div class="menu-cell" id="btn-close-menu" style="border-color:#d9534f;">✖<span>關閉</span></div>
-    <div class="menu-cell" data-open="social">🛡️<span>社交</span></div>
-    <div class="menu-cell" data-open="settings">⚙️<span>設定</span></div>
-    <div class="menu-cell" data-open="clan">⚔️<span>傭兵團</span></div>
-    <div class="menu-cell" data-open="bookmark">📜<span>記憶座標</span></div>
-    <div class="menu-cell" data-open="morph">🧙<span>變身</span></div>
-    <div class="menu-cell" data-open="doll">🧸<span>魔法娃娃</span></div>
-    <div class="menu-cell" data-open="enchant">🗡️<span>BOSS附魔</span></div>
-    <div class="menu-cell" data-open="soul">🔥<span>武魂真身</span></div>
-    <div class="menu-cell" data-open="collection">📦<span>收藏</span></div>
-    <div class="menu-cell" data-open="exchange">⚖️<span>鑽石交易所</span></div>
-    <div class="menu-cell" data-open="login">🚪<span>登出</span></div>
-    <div class="menu-cell" data-open="shop">🎰<span>鑽石百貨公司</span></div>
-    <div class="menu-cell" data-open="craft">⚒️<span>製作</span></div>
-    <div class="menu-cell" data-open="quest">📋<span>任務</span></div>
-    <div class="menu-cell" data-open="stall">🏪<span>擺攤</span></div>
-    <div class="menu-cell" data-open="login">↩️<span>返回選擇英雄</span></div>
-  </div>
-
-  <!-- 通用功能視窗遮罩 -->
-  <div id="modal-mask" class="modal-mask">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6e5735;padding-bottom:6px;margin-bottom:8px;">
-        <b id="modal-title" style="color:#ffe299;font-size:14px;">視窗</b>
-        <div id="modal-close" role="button" class="gold-btn">✕</div>
+  <div id="hud-chat-bar" class="draggable-ui" data-ui-id="hud-chat-bar">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="chat-box">
+      <div class="chat-tabs">
+        <span class="chat-tab active">全部</span>
+        <span class="chat-tab">掉落</span>
+        <span class="chat-tab">系統</span>
+        <span style="margin-left:auto;font-size:10px;color:#9ca3af;" id="save-status-txt">雙重存檔就緒</span>
       </div>
-      <div id="modal-body" style="font-size:12px;line-height:1.55;"></div>
+      <div class="chat-log" id="chat-log"></div>
     </div>
+    <div class="quick-slots">
+      <div class="q-slot" onclick="usePotion('red')"><span class="fkey">F1</span><span>🧪 紅水</span><span class="qcount" id="cnt-red">1000</span></div>
+      <div class="q-slot" onclick="usePotion('orange')"><span class="fkey">F2</span><span>🧪 橙水</span><span class="qcount" id="cnt-orange">200</span></div>
+      <div class="q-slot" onclick="usePotion('white')"><span class="fkey">F3</span><span>🧪 白水</span><span class="qcount" id="cnt-white">100</span></div>
+      <div class="q-slot" onclick="castPaladinSkill('divine_storm')"><span class="fkey">F4</span><span>✨ 神聖風暴</span><span class="qcount">15MP</span></div>
+      <div class="q-slot" onclick="castPaladinSkill('holy_shield')"><span class="fkey">F5</span><span>🛡️ 聖光充能</span><span class="qcount">10MP</span></div>
+    </div>
+  </div>
+  <div id="hud-action-pad" class="draggable-ui" data-ui-id="hud-action-pad">
+    <span class="drag-hint-badge">長按拖曳</span>
+    <div class="act-circle" id="btn-teleport-scroll" onclick="randomTeleport()">📜<br/>瞬移</div>
+    <div class="act-circle" id="btn-force-atk" onclick="playerAttackNearest(true)">⚔️<br/>強攻</div>
+    <div class="act-circle" id="btn-pickup" onclick="pickupAllDrops()">✋<br/>拾取</div>
+    <div class="act-circle" id="btn-self" onclick="castPaladinSkill('holy_light')">💛<br/>SELF</div>
+    <div class="act-circle active-auto" id="btn-auto" onclick="toggleAutoHunt()">AUTO<br/><span id="auto-state-label">ON</span></div>
+    <div class="act-circle" id="btn-main-attack" onclick="playerAttackNearest(false)">🗡️<br/>攻擊</div>
+  </div>
+  <div id="menu-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #493a1a;padding-bottom:8px;">
+      <span style="color:var(--gold-bright);font-weight:700;font-size:14px;">系統選單</span>
+      <span class="modal-close" onclick="toggleMenuDrawer()">✕</span>
+    </div>
+    <div class="drawer-grid">
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-bag')"><div class="drawer-icon">🎒</div><div class="drawer-label">背包</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-stats')"><div class="drawer-icon">🛡️</div><div class="drawer-label">角色配點</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-gacha')"><div class="drawer-icon">🃏</div><div class="drawer-label">變身抽卡</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-doll')"><div class="drawer-icon">🧸</div><div class="drawer-label">魔法娃娃</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-craft')"><div class="drawer-icon">⚒️</div><div class="drawer-label">製作工坊</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-shop')"><div class="drawer-icon">⚖️</div><div class="drawer-label">物價商店</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-boss')"><div class="drawer-icon">👹</div><div class="drawer-label">BOSS召喚</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-assist')"><div class="drawer-icon">🤖</div><div class="drawer-label">智能輔助</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();openModal('modal-settings')"><div class="drawer-icon">⚙️</div><div class="drawer-label">設定</div></div>
+      <div class="drawer-cell" onclick="toggleMenuDrawer();saveGameDual(true)"><div class="drawer-icon">💾</div><div class="drawer-label">雙重存檔</div></div>
+    </div>
+  </div>
+  <div id="modal-settings" class="modal-window draggable-ui" data-ui-id="modal-settings">
+    <div class="modal-header"><span class="modal-title">設 定</span><span class="modal-close" onclick="closeModal('modal-settings')">✕</span></div>
+    <div class="modal-body">
+      <div class="tab-row"><div class="tab-btn active" id="stab-sys" onclick="switchSettingTab('sys')">系統</div><div class="tab-btn" id="stab-hunt" onclick="switchSettingTab('hunt')">狩獵</div></div>
+      <div id="setting-pane-sys">
+        <div class="setting-row"><div><div class="setting-row-title">視窗歸位</div><div class="setting-row-sub">將所有拖曳過的 HUD 與視窗重設回預設位置</div></div><span class="gold-btn" onclick="resetAllUiPositions()">歸位</span></div>
+        <div class="setting-row"><div><div class="setting-row-title">8-bit 戰鬥與抽卡音效</div><div class="setting-row-sub">Web Audio API 復古合成器音效</div></div><span class="gold-btn" id="btn-toggle-sfx" onclick="toggleSfx()">開啟</span></div>
+        <div class="setting-row"><div><div class="setting-row-title">鏡頭視角切換</div><div class="setting-row-sub">2.5D 經典斜45度寫實 / 3D 透視俯瞰</div></div><span class="gold-btn" onclick="toggleCameraView()">切換視角</span></div>
+        <div class="setting-row"><div><div class="setting-row-title">雙重存檔管理</div><div class="setting-row-sub">同步寫入主存檔與備份鏡像存檔</div></div><span class="gold-btn" onclick="saveGameDual(true)">立即存檔</span></div>
+      </div>
+      <div id="setting-pane-hunt" style="display:none;">
+        <div class="setting-row"><div><div class="setting-row-title">自動反擊與禮貌模式</div><div class="setting-row-sub">優先鎖定主動攻擊與說話之島首領</div></div><span class="gold-btn" onclick="openModal('modal-assist')">開啟輔助</span></div>
+        <div class="setting-row"><div><div class="setting-row-title">Lv.100 英雄重生轉生</div><div class="setting-row-sub">使用重生卷軸保留神裝與卡片並獲得轉生印記</div></div><span class="gold-btn" onclick="rebirthHero()">執行轉生</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-gacha" class="modal-window draggable-ui" data-ui-id="modal-gacha">
+    <div class="modal-header"><span class="modal-title">變身抽卡 (官方正常基準機率)</span><div style="display:flex;gap:6px;"><span class="gold-btn" onclick="toggleRateInfo('morph')">% 機率說明</span><span class="modal-close" onclick="closeModal('modal-gacha')">✕</span></div></div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:rgba(0,0,0,0.45);padding:7px 10px;border-radius:5px;border:1px solid #493a1a;">
+        <span>抽獎券：<b id="gacha-tickets" style="color:#4ade80;">200</b> 張｜藍鑽：<b id="gacha-gems" style="color:#60a5fa;">300</b></span>
+        <span class="gold-btn" onclick="claimDailyTickets()">領取每日+10抽</span>
+      </div>
+      <div id="rate-info-morph" style="display:none;margin-bottom:10px;">
+        <div style="font-size:11.5px;color:var(--gold-bright);margin-bottom:4px;">【天堂W 官方上級抽卡正常基準機率公示表】</div>
+        <table class="rate-table">
+          <thead><tr><th>階級</th><th>官方基準機率</th><th>獲取與進階規則</th></tr></thead>
+          <tbody>
+            <tr><td class="tier-white">一般 (白卡)</td><td>79.1492%</td><td>上級抽卡直接獲得 / 4張合成高級</td></tr>
+            <tr><td class="tier-green">高級 (綠卡)</td><td>20.2117%</td><td>上級抽卡直接獲得 / 4張合成稀有</td></tr>
+            <tr><td class="tier-blue">稀有 (藍卡)</td><td>0.5509%</td><td>上級抽卡直接獲得 / 4張合成英雄</td></tr>
+            <tr><td class="tier-red">英雄 (紅卡)</td><td>0.0882%</td><td>上級抽卡直接獲得 / 4張合成傳說</td></tr>
+            <tr><td class="tier-purple">傳說 (紫卡)</td><td>0%</td><td>僅限同階 4 張英雄紅卡合成進階獲得</td></tr>
+            <tr><td class="tier-mythic">神話 (金卡)</td><td>0%</td><td>僅限同階 4 張傳說紫卡合成進階獲得</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <span class="gold-btn" style="flex:1;" onclick="pullGacha('morph', 1)">單抽 (1券 / 50鑽)</span>
+        <span class="blue-btn" style="flex:1;" onclick="pullGacha('morph', 10)">10連抽+贈1抽共11張 (10券 / 450鑽)</span>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+        <span class="gold-btn" onclick="synthesizeCards('morph','white')">4白→1綠</span>
+        <span class="gold-btn" onclick="synthesizeCards('morph','green')">4綠→1藍</span>
+        <span class="gold-btn" onclick="synthesizeCards('morph','blue')">4藍→1紅</span>
+        <span class="gold-btn" onclick="synthesizeCards('morph','red')">4紅→1紫</span>
+        <span class="gold-btn" onclick="synthesizeCards('morph','purple')">4紫→1金</span>
+      </div>
+      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:4px;">目前裝備變身：<b id="equipped-morph-name" style="color:var(--gold-bright);">無 (見習聖騎士)</b></div>
+      <div class="card-grid" id="morph-card-list"></div>
+    </div>
+  </div>
+  <div id="modal-doll" class="modal-window draggable-ui" data-ui-id="modal-doll">
+    <div class="modal-header"><span class="modal-title">魔法娃娃抽卡 (官方正常基準機率)</span><div style="display:flex;gap:6px;"><span class="gold-btn" onclick="toggleRateInfo('doll')">% 機率說明</span><span class="modal-close" onclick="closeModal('modal-doll')">✕</span></div></div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:rgba(0,0,0,0.45);padding:7px 10px;border-radius:5px;border:1px solid #493a1a;">
+        <span>抽獎券：<b id="doll-tickets" style="color:#4ade80;">200</b> 張｜藍鑽：<b id="doll-gems" style="color:#60a5fa;">300</b></span>
+        <span class="gold-btn" onclick="claimDailyTickets()">領取每日+10抽</span>
+      </div>
+      <div id="rate-info-doll" style="display:none;margin-bottom:10px;">
+        <div style="font-size:11.5px;color:var(--gold-bright);margin-bottom:4px;">【天堂W 魔法娃娃官方正常基準機率公示表】</div>
+        <table class="rate-table">
+          <thead><tr><th>階級</th><th>官方基準機率</th><th>獲取與進階規則</th></tr></thead>
+          <tbody>
+            <tr><td class="tier-white">一般 (白卡)</td><td>79.1492%</td><td>上級抽卡直接獲得 / 4張合成高級</td></tr>
+            <tr><td class="tier-green">高級 (綠卡)</td><td>20.2117%</td><td>上級抽卡直接獲得 / 4張合成稀有</td></tr>
+            <tr><td class="tier-blue">稀有 (藍卡)</td><td>0.5509%</td><td>上級抽卡直接獲得 / 4張合成英雄</td></tr>
+            <tr><td class="tier-red">英雄 (紅卡)</td><td>0.0882%</td><td>上級抽卡直接獲得 / 4張合成傳說</td></tr>
+            <tr><td class="tier-purple">傳說 (紫卡)</td><td>0%</td><td>僅限同階 4 張英雄紅卡合成進階獲得</td></tr>
+            <tr><td class="tier-mythic">神話 (金卡)</td><td>0%</td><td>僅限同階 4 張傳說紫卡合成進階獲得</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <span class="gold-btn" style="flex:1;" onclick="pullGacha('doll', 1)">單抽 (1券 / 50鑽)</span>
+        <span class="blue-btn" style="flex:1;" onclick="pullGacha('doll', 10)">10連抽+贈1抽共11張 (10券 / 450鑽)</span>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+        <span class="gold-btn" onclick="synthesizeCards('doll','white')">4白→1綠</span>
+        <span class="gold-btn" onclick="synthesizeCards('doll','green')">4綠→1藍</span>
+        <span class="gold-btn" onclick="synthesizeCards('doll','blue')">4藍→1紅</span>
+        <span class="gold-btn" onclick="synthesizeCards('doll','red')">4紅→1紫</span>
+        <span class="gold-btn" onclick="synthesizeCards('doll','purple')">4紫→1金</span>
+      </div>
+      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:4px;">目前召喚娃娃：<b id="equipped-doll-name" style="color:var(--gold-bright);">無</b></div>
+      <div class="card-grid" id="doll-card-list"></div>
+    </div>
+  </div>
+  <div id="modal-bag" class="modal-window draggable-ui" data-ui-id="modal-bag">
+    <div class="modal-header"><span class="modal-title">背包 (同名同強化自動堆疊)</span><span class="modal-close" onclick="closeModal('modal-bag')">✕</span></div>
+    <div class="modal-body">
+      <div style="margin-bottom:8px;font-size:11.5px;color:#cbd5e1;">點擊裝備穿戴；使用「武器/防具強化卷軸」可強化已穿戴裝備（+6起有安定值風險）。</div>
+      <div class="inv-grid" id="bag-grid"></div>
+    </div>
+  </div>
+  <div id="modal-stats" class="modal-window draggable-ui" data-ui-id="modal-stats">
+    <div class="modal-header"><span class="modal-title">血精靈聖騎士 能力與聖光護盾</span><span class="modal-close" onclick="closeModal('modal-stats')">✕</span></div>
+    <div class="modal-body" id="stats-modal-body"></div>
+  </div>
+  <div id="modal-craft" class="modal-window draggable-ui" data-ui-id="modal-craft">
+    <div class="modal-header"><span class="modal-title">正統《天堂》材料製作工坊</span><span class="modal-close" onclick="closeModal('modal-craft')">✕</span></div>
+    <div class="modal-body" id="craft-modal-body"></div>
+  </div>
+  <div id="modal-shop" class="modal-window draggable-ui" data-ui-id="modal-shop">
+    <div class="modal-header"><span class="modal-title">說話之島 階梯物價交易所</span><span class="modal-close" onclick="closeModal('modal-shop')">✕</span></div>
+    <div class="modal-body" id="shop-modal-body"></div>
+  </div>
+  <div id="modal-boss" class="modal-window draggable-ui" data-ui-id="modal-boss">
+    <div class="modal-header"><span class="modal-title">說話之島 BOSS 監控與自主召喚</span><span class="modal-close" onclick="closeModal('modal-boss')">✕</span></div>
+    <div class="modal-body" id="boss-modal-body"></div>
+  </div>
+  <div id="modal-assist" class="modal-window draggable-ui" data-ui-id="modal-assist">
+    <div class="modal-header"><span class="modal-title">智能狩獵輔助設定</span><span class="modal-close" onclick="closeModal('modal-assist')">✕</span></div>
+    <div class="modal-body" id="assist-modal-body"></div>
   </div>
 </div>
 <script>
-(function(){
-  const MAPS = [
-    { id: "ti", name: "說話之島", boss: "巴風特", bossLv: 35, elem: "地", race: "惡魔", hp: 28000, ac: -38, mr: 45, gold: [1200, 3500],
-      mobs: [{ name: "侏儒", lv: 5, elem: "地", race: "亞人", hp: 65, ac: 4, mr: 5, gold: [18, 45] }, { name: "妖魔鬥士", lv: 9, elem: "火", race: "亞人", hp: 135, ac: 1, mr: 8, gold: [35, 80] }, { name: "狼人", lv: 14, elem: "風", race: "野獸", hp: 240, ac: -4, mr: 12, gold: [65, 140] }],
-      drops: ["[紅光] 巴風特魔杖", "[紫光] 力量戒指", "[藍光] 瑟魯基之劍", "[綠光] 祝福對武器施法的卷軸", "[白光] 治癒藥水"] },
-    { id: "gludio", name: "古魯丁地監", boss: "死亡騎士", bossLv: 55, elem: "火", race: "不死", hp: 95000, ac: -62, mr: 70, gold: [5000, 12000],
-      mobs: [{ name: "骷髏警衛", lv: 22, elem: "地", race: "不死", hp: 480, ac: -12, mr: 18, gold: [120, 260] }, { name: "食屍鬼", lv: 28, elem: "水", race: "不死", hp: 720, ac: -18, mr: 24, gold: [180, 390] }],
-      drops: ["[金光] 死亡騎士的烈炎之劍", "[紅光] 死亡騎士盔甲", "[紫光] 抗魔斗篷", "[藍光] 精靈金屬盔甲"] },
-    { id: "elf", name: "妖精森林", boss: "大黑長者", bossLv: 52, elem: "風", race: "精靈", hp: 82000, ac: -55, mr: 85, gold: [4200, 9800],
-      mobs: [{ name: "安特", lv: 25, elem: "地", race: "植物", hp: 620, ac: -15, mr: 30, gold: [150, 320] }, { name: "潘", lv: 30, elem: "風", race: "精靈", hp: 850, ac: -22, mr: 35, gold: [210, 460] }],
-      drops: ["[紅光] 大黑長者長袍", "[紫光] 精靈敏捷頭盔", "[藍光] 尤米弓", "[綠光] 米索莉原石"] },
-    { id: "giran", name: "奇岩地監", boss: "克特", bossLv: 62, elem: "無", race: "人類", hp: 145000, ac: -74, mr: 82, gold: [8500, 19000],
-      mobs: [{ name: "奇岩警衛", lv: 42, elem: "無", race: "人類", hp: 1650, ac: -34, mr: 40, gold: [420, 880] }, { name: "思克巴女皇", lv: 48, elem: "火", race: "惡魔", hp: 2400, ac: -42, mr: 56, gold: [600, 1250] }],
-      drops: ["[金光] 克特之劍", "[紅光] 克特全套盔甲", "[紫光] 守護星戒指", "[藍光] 奧里哈魯根短劍"] },
-    { id: "dragon", name: "龍之谷", boss: "安塔瑞斯", bossLv: 75, elem: "地", race: "龍族", hp: 320000, ac: -92, mr: 105, gold: [18000, 42000],
-      mobs: [{ name: "飛龍", lv: 58, elem: "風", race: "龍族", hp: 4800, ac: -58, mr: 68, gold: [1100, 2300] }, { name: "巨斧牛人", lv: 62, elem: "地", race: "亞人", hp: 6200, ac: -64, mr: 60, gold: [1400, 2900] }],
-      drops: ["[神話光] 安塔瑞斯地龍魔眼", "[金光] 屠龍劍", "[紅光] 地龍鱗盔甲", "[紫光] 龍之心"] },
-    { id: "toi", name: "傲慢之塔", boss: "鐮刀死神", bossLv: 85, elem: "無", race: "不死", hp: 520000, ac: -108, mr: 120, gold: [30000, 75000],
-      mobs: [{ name: "恐怖吸血鬼", lv: 72, elem: "火", race: "不死", hp: 9800, ac: -78, mr: 88, gold: [2200, 4500] }, { name: "傲慢騎士", lv: 78, elem: "無", race: "人類", hp: 12500, ac: -86, mr: 95, gold: [2800, 5800] }],
-      drops: ["[神話光] 死神鐮刀", "[金光] 支配者結界戒指", "[紅光] 傲慢符石", "[紫光] 英雄製作秘笈"] }
-  ];
-  const state = {
-    name: "Rrr", cls: "血精靈聖騎士", level: 1, exp: 0, rebirth: 0,
-    stats: { str: 14, dex: 20, con: 12, int: 9, wis: 20, free: 0 },
-    hp: 160, maxHp: 160, mp: 85, maxMp: 85, shield: 21,
-    gold: 50000, diamond: 200, tickets: 200, mapIdx: 0,
-    view3D: false, autoHunt: false,
-    autoHpPct: 75, autoMpPct: 40,
-    powerSave: false, showPerf: false, showDmg: true, soundOn: true, questDone: 0,
-    bag: [
-      { name: "治癒藥水(紅)", enchant: 0, count: 1000, price: 15 },
-      { name: "強力治癒藥水(橙)", enchant: 0, count: 200, price: 65 },
-      { name: "終極治癒藥水(白)", enchant: 0, count: 100, price: 180 },
-      { name: "瑟魯基之劍", enchant: 6, count: 1, price: 48000 },
-      { name: "祝福對武器施法的卷軸", enchant: 0, count: 12, price: 15000 }
+let sfxEnabled = true;
+let audioCtx = null;
+function playTone(freq, dur = 0.08, type = 'square', vol = 0.05) {
+  if (!sfxEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+const OFFICIAL_GACHA_RATES = [
+  { tier: 'white',  label: '一般(白)', prob: 79.1492 },
+  { tier: 'green',  label: '高級(綠)', prob: 20.2117 },
+  { tier: 'blue',   label: '稀有(藍)', prob: 0.5509 },
+  { tier: 'red',    label: '英雄(紅)', prob: 0.0882 },
+  { tier: 'purple', label: '傳說(紫)', prob: 0.0 },
+  { tier: 'mythic', label: '神話(金)', prob: 0.0 },
+];
+const CARD_POOLS = {
+  morph: {
+    white:  [{ id:'m_w1', name:'說話島民兵', atk:1, spd:1.05 }, { id:'m_w2', name:'見習妖精弓手', atk:1, spd:1.06 }],
+    green:  [{ id:'m_g1', name:'侏儒戰士', atk:2, spd:1.12 }, { id:'m_g2', name:'骷髏警衛', atk:3, spd:1.14 }],
+    blue:   [{ id:'m_b1', name:'黑暗妖精巡守', atk:5, spd:1.25 }, { id:'m_b2', name:'銀光騎士', atk:6, spd:1.28 }],
+    red:    [{ id:'m_r1', name:'死亡騎士', atk:11, spd:1.45 }, { id:'m_r2', name:'克特', atk:12, spd:1.48 }],
+    purple: [{ id:'m_p1', name:'真·死亡騎士', atk:20, spd:1.68 }, { id:'m_p2', name:'反王肯恩', atk:22, spd:1.72 }],
+    mythic: [{ id:'m_m1', name:'屠龍者(神話)', atk:38, spd:2.05 }],
+  },
+  doll: {
+    white:  [{ id:'d_w1', name:'木頭人娃娃', def:1, mpRegen:1 }, { id:'d_w2', name:'史萊姆娃娃', def:1, mpRegen:1 }],
+    green:  [{ id:'d_g1', name:'肥肥娃娃', def:2, mpRegen:2 }, { id:'d_g2', name:'小思克巴', def:2, mpRegen:3 }],
+    blue:   [{ id:'d_b1', name:'長老娃娃', def:4, mpRegen:5 }, { id:'d_b2', name:'思克巴女皇', def:5, mpRegen:6 }],
+    red:    [{ id:'d_r1', name:'巫妖娃娃', def:8, mpRegen:10 }, { id:'d_r2', name:'騎士范德', def:9, mpRegen:9 }],
+    purple: [{ id:'d_p1', name:'巴風特娃娃', def:15, mpRegen:16 }, { id:'d_p2', name:'冰之女王', def:16, mpRegen:18 }],
+    mythic: [{ id:'d_m1', name:'安塔瑞斯(神話)', def:28, mpRegen:30 }],
+  }
+};
+function rollOfficialTier() {
+  const r = Math.random() * 100;
+  let acc = 0;
+  for (const row of OFFICIAL_GACHA_RATES) {
+    if (row.prob <= 0) continue;
+    acc += row.prob;
+    if (r < acc) return row.tier;
+  }
+  return 'white';
+}
+const ITEM_CATALOG = {
+  red_potion:    { name: '治癒藥水(紅水)', type: 'consumable', buyPrice: 30, sellPrice: 12, heal: 45 },
+  orange_potion: { name: '強力治癒藥水(橙水)', type: 'consumable', buyPrice: 140, sellPrice: 55, heal: 120 },
+  white_potion:  { name: '終極治癒藥水(白水)', type: 'consumable', buyPrice: 420, sellPrice: 165, heal: 260 },
+  zel_scroll:    { name: '對盔甲施法的卷軸', type: 'scroll', buyPrice: 18000, sellPrice: 7200 },
+  dai_scroll:    { name: '對武器施法的卷軸', type: 'scroll', buyPrice: 32000, sellPrice: 12800 },
+  rebirth_scroll:{ name: '英雄重生卷軸', type: 'scroll', buyPrice: 150000, sellPrice: 60000 },
+  iron_ore:      { name: '鐵礦石', type: 'material', buyPrice: 450, sellPrice: 180 },
+  mithril:       { name: '米索莉原石', type: 'material', buyPrice: 1600, sellPrice: 640 },
+  blood_crystal: { name: '聖光結晶', type: 'material', buyPrice: 4800, sellPrice: 1920 },
+  short_sword:   { name: '短劍', type: 'weapon', atk: 5, buyPrice: 1200, sellPrice: 480 },
+  silver_longsword:{ name: '銀長劍', type: 'weapon', atk: 12, buyPrice: 18500, sellPrice: 7400 },
+  paladin_greatsword:{ name: '血精靈聖光大劍', type: 'weapon', atk: 24, buyPrice: 95000, sellPrice: 38000 },
+  leather_armor: { name: '皮甲', type: 'armor', ac: 3, buyPrice: 950, sellPrice: 380 },
+  chain_mail:    { name: '鎖子甲', type: 'armor', ac: 7, buyPrice: 16000, sellPrice: 6400 },
+  holy_plate:    { name: '聖騎士耀光全身鎧', type: 'armor', ac: 14, buyPrice: 88000, sellPrice: 35200 },
+  spell_storm:   { name: '魔法書(神聖風暴)', type: 'book', buyPrice: 45000, sellPrice: 18000 },
+};
+const CRAFT_RECIPES = [
+  { id: 'r1', targetId: 'silver_longsword', name: '銀長劍', adena: 5000, req: { iron_ore: 5, mithril: 2 } },
+  { id: 'r2', targetId: 'chain_mail', name: '鎖子甲', adena: 4500, req: { iron_ore: 6 } },
+  { id: 'r3', targetId: 'paladin_greatsword', name: '血精靈聖光大劍', adena: 25000, req: { mithril: 8, blood_crystal: 3 } },
+  { id: 'r4', targetId: 'holy_plate', name: '聖騎士耀光全身鎧', adena: 22000, req: { iron_ore: 10, blood_crystal: 3 } },
+  { id: 'r5', targetId: 'rebirth_scroll', name: '英雄重生卷軸', adena: 50000, req: { blood_crystal: 5 } },
+];
+const MONSTER_TEMPLATES = [
+  { id: 'goblin',   name: '哥布林',     lv: 3,  maxHp: 38,  atk: 5,  def: 1, exp: 18,  adena: 28,  respawnSec: 6,  isBoss: false, color: '#4d7c0f', drops: ['iron_ore'] },
+  { id: 'orc',      name: '妖魔鬥士',   lv: 6,  maxHp: 75,  atk: 9,  def: 2, exp: 36,  adena: 58,  respawnSec: 8,  isBoss: false, color: '#65a30d', drops: ['iron_ore', 'red_potion'] },
+  { id: 'skeleton', name: '骷髏',       lv: 10, maxHp: 130, atk: 14, def: 4, exp: 68,  adena: 110, respawnSec: 10, isBoss: false, color: '#d4d4d8', drops: ['mithril', 'zel_scroll'] },
+  { id: 'lycan',    name: '狼人',       lv: 14, maxHp: 210, atk: 20, def: 6, exp: 115, adena: 195, respawnSec: 12, isBoss: false, color: '#78716c', drops: ['mithril', 'dai_scroll'] },
+  { id: 'stone_golem', name: '高崙石頭怪', lv: 18, maxHp: 320, atk: 27, def: 10, exp: 185, adena: 310, respawnSec: 14, isBoss: false, color: '#57534e', drops: ['blood_crystal', 'zel_scroll'] },
+];
+const BOSS_TEMPLATES = [
+  { id: 'boss_arlenia', name: '阿勒尼亞', lv: 25, maxHp: 1450, atk: 46, def: 15, exp: 1200, adena: 2400, respawnSec: 45, isBoss: true, color: '#dc2626', drops: ['blood_crystal', 'dai_scroll', 'silver_longsword'] },
+  { id: 'boss_kurtz',   name: '克特',     lv: 35, maxHp: 3200, atk: 68, def: 22, exp: 3100, adena: 6200, respawnSec: 60, isBoss: true, color: '#9333ea', drops: ['blood_crystal', 'dai_scroll', 'paladin_greatsword'] },
+  { id: 'boss_baphomet',name: '巴風特',   lv: 45, maxHp: 5600, atk: 92, def: 30, exp: 6500, adena: 12500, respawnSec: 75, isBoss: true, color: '#d97706', drops: ['blood_crystal', 'rebirth_scroll', 'holy_plate'] },
+];
+const SAVE_PRIMARY = 'lineagew_island_primary_v3';
+const SAVE_BACKUP  = 'lineagew_island_backup_v3';
+function createInitialState() {
+  return {
+    level: 1, exp: 0, rebirthCount: 0,
+    baseStr: 14, baseDex: 10, baseCon: 13, baseWis: 12, baseInt: 10,
+    allocStr: 0, allocDex: 0, allocCon: 0, allocWis: 0, allocInt: 0,
+    hp: 120, mp: 45, shield: 13,
+    adena: 50000, gems: 300, tickets: 200,
+    dailyClaimedDate: '',
+    questKills: 0, questTarget: 5, questStage: 1,
+    viewMode: '2.5d',
+    autoHunt: true,
+    assist: { hpThreshold: 70, potionType: 'red_potion', mpThreshold: 40, autoSellMaterials: false },
+    equippedWeapon: { id: 'short_sword', plus: 0 },
+    equippedArmor: { id: 'leather_armor', plus: 0 },
+    equippedMorph: null, equippedDoll: null,
+    morphCards: {}, dollCards: {},
+    inventory: [
+      { id: 'red_potion', plus: 0, count: 1000 },
+      { id: 'orange_potion', plus: 0, count: 200 },
+      { id: 'white_potion', plus: 0, count: 100 },
+      { id: 'zel_scroll', plus: 0, count: 5 },
+      { id: 'dai_scroll', plus: 0, count: 5 },
+      { id: 'iron_ore', plus: 0, count: 8 },
     ],
-    bossRespawnAt: 0, activeBoss: null, entities: [], dmgNums: [],
-    player: { x: 0, y: 0, atkAnim: 0, skillType: "" }
+    uiPositions: {}
   };
-  function calcMaxShield() { return (state.stats.wis + state.level) * state.level; }
-  state.shield = calcMaxShield();
-  let audioCtx = null;
-  function playTone(freq, dur, type) {
-    if (!state.soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = type || "square"; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur);
-    } catch (e) {}
-  }
-  const canvas = document.getElementById("worldCanvas"), ctx = canvas.getContext("2d");
-  const miniCanvas = document.getElementById("miniMapCanvas"), mctx = miniCanvas.getContext("2d");
-  const props = [
-    { type: "house", x: -165, y: 95 }, { type: "well", x: 145, y: 115 },
-    { type: "lamp", x: 92, y: -95 }, { type: "lamp", x: 112, y: 78 },
-    { type: "npc", x: 138, y: 18, label: "倉庫管理員", color: "#5e8f4e" },
-    { type: "npc", x: 108, y: 72, label: "林果", color: "#5a82a6" }
-  ];
-  const critters = [
-    { type: "pigeon", x: -38, y: -88, vx: 0.2, vy: 0.1, label: "鴿子" },
-    { type: "pigeon", x: -24, y: -82, vx: -0.15, vy: 0.12, label: "" },
-    { type: "cow", x: 56, y: 165, vx: 0.18, vy: -0.05, label: "牛" }
-  ];
-  function spawnMapMobs() {
-    const map = MAPS[state.mapIdx]; state.entities = [];
-    for (let i = 0; i < 6; i++) {
-      const tpl = map.mobs[i % map.mobs.length], ang = (Math.PI * 2 * i) / 6 + 0.4;
-      state.entities.push({ ...tpl, id: i + 1, x: Math.cos(ang) * (130 + (i % 2) * 55), y: Math.sin(ang) * (110 + (i % 2) * 45), curHp: tpl.hp, deadUntil: 0, isBoss: false });
+}
+let state = loadGameDual();
+function loadGameDual() {
+  try {
+    const raw1 = localStorage.getItem(SAVE_PRIMARY);
+    if (raw1) return Object.assign(createInitialState(), JSON.parse(raw1));
+    const raw2 = localStorage.getItem(SAVE_BACKUP);
+    if (raw2) return Object.assign(createInitialState(), JSON.parse(raw2));
+  } catch (e) {}
+  return createInitialState();
+}
+function saveGameDual(manual = false) {
+  try {
+    const serialized = JSON.stringify(state);
+    localStorage.setItem(SAVE_PRIMARY, serialized);
+    localStorage.setItem(SAVE_BACKUP, serialized);
+    const el = document.getElementById('save-status-txt');
+    if (el) el.textContent = manual ? '雙重存檔完成 ✓' : '自動雙重存檔 ✓';
+    if (manual) {
+      addLog('[系統] 已同步寫入主存檔與鏡像備份存檔。', '#4ade80');
+      playTone(660, 0.1, 'triangle');
     }
-    state.activeBoss = { ...map, name: map.boss, lv: map.bossLv, curHp: map.hp, x: -110, y: -120, isBoss: true };
+  } catch (e) {}
+}
+function getDerivedStats() {
+  const totalStr = state.baseStr + state.allocStr;
+  const totalDex = state.baseDex + state.allocDex;
+  const totalCon = state.baseCon + state.allocCon;
+  const totalWis = state.baseWis + state.allocWis;
+  const totalInt = state.baseInt + state.allocInt;
+  const maxHp = 90 + state.level * 22 + totalCon * 5 + state.rebirthCount * 120;
+  const maxMp = 30 + state.level * 8 + totalWis * 3 + totalInt * 2;
+  const maxShield = (totalWis + state.level) * state.level;
+  let wAtk = 4;
+  if (state.equippedWeapon) {
+    const wDef = ITEM_CATALOG[state.equippedWeapon.id];
+    if (wDef) wAtk = wDef.atk + state.equippedWeapon.plus * 2;
   }
-  spawnMapMobs();
-  function addChat(cat, text) {
-    const log = document.getElementById("chat-log"), row = document.createElement("div");
-    row.textContent = text;
-    if (cat === "drop") row.style.color = "#ffd666";
-    if (cat === "sys") row.style.color = "#a7d8ff";
-    log.appendChild(row); if (log.children.length > 40) log.removeChild(log.firstChild); log.scrollTop = log.scrollHeight;
+  let aDef = 0;
+  if (state.equippedArmor) {
+    const aDefObj = ITEM_CATALOG[state.equippedArmor.id];
+    if (aDefObj) aDef = aDefObj.ac + state.equippedArmor.plus;
   }
-  function project(wx, wy, wz) {
-    const w = canvas.clientWidth, h = canvas.clientHeight, rx = wx - state.player.x, ry = wy - state.player.y;
-    if (!state.view3D) return { sx: w * 0.5 + (rx - ry) * 0.72, sy: h * 0.5 + (rx + ry) * 0.44 - (wz || 0), scale: 1 };
-    const depth = Math.max(0.45, 1 + ry * 0.0014);
-    return { sx: w * 0.5 + rx * depth * 0.88, sy: h * 0.52 + ry * depth * 0.52 - (wz || 0) * depth, scale: depth };
+  const morphAtk = state.equippedMorph ? state.equippedMorph.atk : 0;
+  const dollDef = state.equippedDoll ? state.equippedDoll.def : 0;
+  const atk = Math.round(totalStr * 1.4 + wAtk + morphAtk + state.level * 0.8 + state.rebirthCount * 15);
+  const ac = -(Math.floor(totalDex / 3) + aDef + dollDef + Math.floor(state.level / 4));
+  const mr = 10 + totalWis * 2 + state.level;
+  const nextExp = Math.floor(100 * Math.pow(state.level, 1.45));
+  return { maxHp, maxMp, maxShield, atk, ac, mr, nextExp, totalStr, totalDex, totalCon, totalWis, totalInt };
+}
+function getAvailableStatPoints() {
+  if (state.level <= 50) return 0;
+  const totalEarned = state.level - 50;
+  const spent = state.allocStr + state.allocDex + state.allocCon + state.allocWis + state.allocInt;
+  return Math.max(0, totalEarned - spent);
+}
+function addItemToBag(itemId, plus = 0, count = 1) {
+  const def = ITEM_CATALOG[itemId];
+  if (!def) return;
+  if (state.assist.autoSellMaterials && def.type === 'material') {
+    const gain = def.sellPrice * count;
+    state.adena += gain;
+    addLog('[自動販賣] ' + def.name + ' x' + count + ' 售出獲得 ' + gain + ' 金幣', '#facc15');
+    return;
   }
-  function triggerAttack(skillName) {
-    const targets = state.entities.filter(e => e.deadUntil === 0);
-    if (state.activeBoss && state.bossRespawnAt === 0) targets.unshift(state.activeBoss);
-    if (!targets.length) return;
-    targets.sort((a, b) => Math.hypot(a.x - state.player.x, a.y - state.player.y) - Math.hypot(b.x - state.player.x, b.y - state.player.y));
-    const t = targets[0], dist = Math.hypot(t.x - state.player.x, t.y - state.player.y);
-    if (dist > 48) { state.player.x += ((t.x - state.player.x) / dist) * 14; state.player.y += ((t.y - state.player.y) / dist) * 14; }
-    let mult = 1;
-    if (skillName === "審判") mult = 2.1; if (skillName === "神聖風暴") mult = 1.75; if (skillName === "復仇之怒") mult = 2.6;
-    if (skillName === "聖療術") { state.hp = state.maxHp; state.shield = calcMaxShield(); state.player.skillType = "聖療術"; state.player.atkAnim = 1; playTone(660, 0.2, "triangle"); addChat("sys", "[聖療術] 天降白金光柱，生命與護盾全滿！"); return; }
-    const dmg = Math.max(12, Math.floor((24 + state.stats.dex * 2.4 + state.stats.str * 1.8 + state.level * 3) * mult));
-    state.player.atkAnim = 1; state.player.skillType = skillName || "十字軍聖擊"; playTone(skillName ? 420 : 280, 0.14, "sawtooth");
-    const ratio = state.level >= 35 ? 0.45 : 0.30, maxSh = calcMaxShield();
-    state.shield = Math.min(maxSh, state.shield + Math.floor(dmg * ratio) + Math.max(2, Math.floor(state.level * 0.5)));
-    const hitList = skillName === "神聖風暴" ? targets.slice(0, 4) : [t];
-    hitList.forEach(mob => {
-      mob.curHp -= dmg;
-      if (state.showDmg) state.dmgNums.push({ x: mob.x, y: mob.y - 24, val: dmg, life: 1, crit: mult > 1.5 });
-      if (mob.curHp <= 0) handleKill(mob);
-    });
-  }
-  function handleKill(mob) {
-    const gainExp = mob.isBoss ? mob.lv * 180 : mob.lv * 26;
-    const gainGold = Math.floor(mob.gold[0] + Math.random() * (mob.gold[1] - mob.gold[0]));
-    state.exp += gainExp; state.gold += gainGold;
-    const needExp = 100 * Math.pow(2, Math.floor((state.level - 1) / 5));
-    while (state.exp >= needExp) {
-      state.exp -= needExp; state.level += 1; state.maxHp += 28; state.hp = state.maxHp; state.maxMp += 14; state.mp = state.maxMp;
-      if (state.level > 50) state.stats.free += 1;
-      if (state.level >= 100) { state.level = 1; state.rebirth += 1; addChat("sys", "[轉生系統] 獲得重生卷軸，轉生回 Lv.1 保留數值！"); }
-      state.shield = calcMaxShield(); playTone(780, 0.24, "sine"); addChat("sys", "[升級] 晉升至 Lv." + state.level + "！護盾上限 " + state.shield);
+  const existing = state.inventory.find(it => it.id === itemId && it.plus === plus);
+  if (existing) existing.count += count;
+  else state.inventory.push({ id: itemId, plus, count });
+}
+function removeItemFromBag(itemId, plus = 0, count = 1) {
+  const idx = state.inventory.findIndex(it => it.id === itemId && it.plus === plus);
+  if (idx === -1 || state.inventory[idx].count < count) return false;
+  state.inventory[idx].count -= count;
+  if (state.inventory[idx].count <= 0) state.inventory.splice(idx, 1);
+  return true;
+}
+const player = { x: 0, y: 0, targetX: 0, targetY: 0, swingTimer: 0, shieldFlash: 0, stormWave: 0 };
+let entities = [];
+let groundDrops = [];
+let floatingTexts = [];
+let respawnTimers = [];
+function spawnInitialMonsters() {
+  entities = [];
+  MONSTER_TEMPLATES.forEach((tpl, i) => {
+    for (let k = 0; k < 3; k++) {
+      const ang = (i * 1.3 + k * 2.1);
+      const dist = 140 + i * 75 + k * 35;
+      entities.push({ uid: tpl.id + '_' + k + '_' + Math.random().toString(36).slice(2,6), ...tpl, hp: tpl.maxHp, x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, hitFlash: 0 });
     }
-    if (mob.isBoss) {
-      const lvDiff = Math.max(0, state.level - mob.lv), dropRate = Math.max(0.005, 0.05 - Math.floor(lvDiff / 5) * 0.005);
-      state.bossRespawnAt = Date.now() + 25000; const map = MAPS[state.mapIdx];
-      const loot = map.drops[Math.floor(Math.random() * map.drops.length)];
-      addChat("drop", "[首領擊殺] 擊敗 " + mob.name + "！掉落 " + loot);
-      if (Math.random() < dropRate) { const dGain = 1 + Math.floor(Math.random() * 5); state.diamond += dGain; addChat("drop", "[藍鑽] 掉落藍鑽 x" + dGain + "（掉鑽率 " + (dropRate * 100).toFixed(1) + "%）"); }
+  });
+  spawnBossById('boss_arlenia');
+}
+function spawnBossById(bossId) {
+  const tpl = BOSS_TEMPLATES.find(b => b.id === bossId);
+  if (!tpl) return;
+  const ang = Math.random() * Math.PI * 2;
+  const dist = 160 + Math.random() * 120;
+  entities.push({ uid: tpl.id + '_' + Date.now(), ...tpl, hp: tpl.maxHp, x: player.x + Math.cos(ang) * dist, y: player.y + Math.sin(ang) * dist, hitFlash: 0 });
+  addLog('[BOSS出現] 說話之島首領「' + tpl.name + ' (Lv.' + tpl.lv + ')」已現身！', '#f87171');
+  playTone(220, 0.25, 'sawtooth', 0.08);
+  updateBossBanner();
+}
+function updateBossBanner() {
+  const activeBosses = entities.filter(e => e.isBoss).map(e => e.name);
+  const el = document.getElementById('boss-banner-msg');
+  if (!el) return;
+  el.textContent = activeBosses.length > 0 ? ('BOSS 提示｜' + activeBosses.join('、') + ' 仍在此地圖。') : 'BOSS 提示｜目前地圖首領討伐完畢，等待重生或自主召喚。';
+}
+function addFloatingText(x, y, text, color = '#fff') {
+  floatingTexts.push({ x, y, text, color, life: 1.0 });
+}
+function addLog(msg, color = '#e4e4e7') {
+  const logEl = document.getElementById('chat-log');
+  if (!logEl) return;
+  const row = document.createElement('div');
+  row.style.color = color;
+  row.textContent = msg;
+  logEl.appendChild(row);
+  while (logEl.children.length > 35) logEl.removeChild(logEl.firstChild);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function playerAttackNearest(force = false) {
+  if (entities.length === 0) return;
+  let nearest = null; let minD = Infinity;
+  for (const m of entities) {
+    const d = Math.hypot(m.x - player.x, m.y - player.y);
+    if (d < minD) { minD = d; nearest = m; }
+  }
+  if (!nearest) return;
+  if (minD > 68) { player.targetX = nearest.x; player.targetY = nearest.y; return; }
+  const st = getDerivedStats();
+  player.swingTimer = 0.28;
+  const shieldCharge = Math.max(2, Math.floor(st.maxShield * 0.06));
+  state.shield = Math.min(st.maxShield, state.shield + shieldCharge);
+  player.shieldFlash = 0.35;
+  const rawDmg = Math.max(1, st.atk - Math.floor(nearest.def * 0.6) + Math.floor(Math.random() * 5));
+  const dmg = force ? Math.round(rawDmg * 1.2) : rawDmg;
+  nearest.hp -= dmg;
+  nearest.hitFlash = 0.2;
+  addFloatingText(nearest.x, nearest.y - 24, '-' + dmg, force ? '#facc15' : '#ffffff');
+  playTone(force ? 520 : 380, 0.06, 'square', 0.04);
+  if (nearest.hp <= 0) handleMonsterDeath(nearest);
+}
+function castPaladinSkill(skillId) {
+  const st = getDerivedStats();
+  if (skillId === 'divine_storm') {
+    if (state.mp < 15) { addLog('[系統] MP 不足，無法施放神聖風暴。', '#f87171'); return; }
+    state.mp -= 15;
+    player.stormWave = 0.55;
+    playTone(740, 0.18, 'triangle', 0.07);
+    const targets = entities.filter(m => Math.hypot(m.x - player.x, m.y - player.y) <= 135);
+    const dmg = Math.round(st.atk * 1.75 + st.totalInt * 3);
+    targets.forEach(m => { m.hp -= dmg; m.hitFlash = 0.25; addFloatingText(m.x, m.y - 28, '神聖風暴 -' + dmg, '#fde047'); });
+    entities.filter(m => m.hp <= 0).forEach(handleMonsterDeath);
+  } else if (skillId === 'holy_shield') {
+    if (state.mp < 10) return;
+    state.mp -= 10;
+    const addSh = Math.round(st.maxShield * 0.35);
+    state.shield = Math.min(st.maxShield, state.shield + addSh);
+    player.shieldFlash = 0.5;
+    addFloatingText(player.x, player.y - 34, '聖光護盾 +' + addSh, '#fbbf24');
+    playTone(880, 0.14, 'sine', 0.06);
+  } else if (skillId === 'holy_light') {
+    if (state.mp < 8) return;
+    state.mp -= 8;
+    const heal = Math.round(st.maxHp * 0.28 + st.totalWis * 2);
+    state.hp = Math.min(st.maxHp, state.hp + heal);
+    addFloatingText(player.x, player.y - 34, '聖光治癒 +' + heal, '#4ade80');
+    playTone(620, 0.12, 'sine', 0.06);
+  }
+  refreshHud();
+}
+function handleMonsterDeath(m) {
+  entities = entities.filter(e => e.uid !== m.uid);
+  state.exp += m.exp;
+  state.adena += m.adena;
+  state.questKills = Math.min(state.questTarget, state.questKills + 1);
+  addFloatingText(m.x, m.y - 10, '+' + m.exp + ' EXP', '#60a5fa');
+  if (m.drops && m.drops.length > 0 && Math.random() < 0.65) {
+    const dropId = m.drops[Math.floor(Math.random() * m.drops.length)];
+    groundDrops.push({ x: m.x + (Math.random()*20-10), y: m.y + (Math.random()*20-10), itemId: dropId });
+  }
+  if (m.isBoss) {
+    const lvDiff = Math.max(0, state.level - m.lv);
+    const penalty = Math.floor(lvDiff / 5) * 0.5;
+    const effectiveRate = Math.max(0, 5.0 - penalty);
+    if (Math.random() * 100 < effectiveRate) {
+      const gemDrop = Math.floor(Math.random() * 6);
+      if (gemDrop > 0) {
+        state.gems += gemDrop;
+        addLog('[首領掉寶] 擊殺 ' + m.name + ' 觸發 ' + effectiveRate.toFixed(1) + '% 掉鑽機率，獲得 ' + gemDrop + ' 藍鑽！', '#38bdf8');
+      } else {
+        addLog('[首領掉寶] 擊殺 ' + m.name + ' 觸發掉鑽判定，本次掉落 0 藍鑽。', '#94a3b8');
+      }
+    }
+    updateBossBanner();
+  }
+  respawnTimers.push({ templateId: m.id, name: m.name, isBoss: m.isBoss, remainSec: m.respawnSec });
+  while (state.exp >= getDerivedStats().nextExp) {
+    state.exp -= getDerivedStats().nextExp;
+    state.level += 1;
+    const ns = getDerivedStats();
+    state.hp = ns.maxHp; state.mp = ns.maxMp; state.shield = ns.maxShield;
+    addLog('[升級] 恭喜升級至 Lv.' + state.level + '！' + (state.level > 50 ? '獲得 1 點自由能力點數！' : ''), '#fde047');
+    playTone(980, 0.22, 'triangle', 0.08);
+  }
+  refreshHud();
+}
+function pickupAllDrops() {
+  if (groundDrops.length === 0) return;
+  groundDrops.forEach(d => {
+    addItemToBag(d.itemId, 0, 1);
+    const def = ITEM_CATALOG[d.itemId];
+    if (def) addLog('[獲得] ' + def.name + ' x1', '#a7f3d0');
+  });
+  groundDrops = [];
+  playTone(720, 0.07, 'sine');
+  refreshHud();
+}
+function usePotion(kind) {
+  const map = { red: 'red_potion', orange: 'orange_potion', white: 'white_potion' };
+  const id = map[kind] || kind;
+  const def = ITEM_CATALOG[id];
+  if (!def || !removeItemFromBag(id, 0, 1)) return;
+  const st = getDerivedStats();
+  state.hp = Math.min(st.maxHp, state.hp + def.heal);
+  addFloatingText(player.x, player.y - 30, '+' + def.heal + ' HP', '#4ade80');
+  playTone(540, 0.06, 'sine', 0.03);
+  refreshHud();
+}
+function randomTeleport() {
+  const ang = Math.random() * Math.PI * 2;
+  const r = 80 + Math.random() * 220;
+  player.x = Math.cos(ang) * r; player.y = Math.sin(ang) * r;
+  player.targetX = player.x; player.targetY = player.y;
+  addLog('[系統] 使用瞬間移動卷軸。', '#cbd5e1');
+  playTone(820, 0.1, 'triangle');
+}
+function claimOrAdvanceQuest() {
+  if (state.questKills < state.questTarget) {
+    addLog('[任務] 尚需擊殺 ' + (state.questTarget - state.questKills) + ' 隻魔物才可領獎。', '#fbbf24');
+    return;
+  }
+  state.gems += 10; state.tickets += 100;
+  state.questStage += 1; state.questKills = 0; state.questTarget = 5 + state.questStage * 2;
+  addLog('[任務完成] 獲得 10 藍鑽 + 100 抽獎券！進入第 ' + state.questStage + ' 階段淨化。', '#4ade80');
+  playTone(880, 0.18, 'triangle', 0.07);
+  saveGameDual(false); refreshHud();
+}
+function claimDailyTickets() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.dailyClaimedDate === today) { addLog('[系統] 今日每日免費 +10 抽獎券已領取過。', '#fbbf24'); return; }
+  state.dailyClaimedDate = today; state.tickets += 10;
+  addLog('[獎勵] 成功領取每日登入禮：抽獎券 +10 張！', '#4ade80');
+  playTone(760, 0.12, 'triangle'); refreshHud();
+}
+function pullGacha(poolType, times) {
+  const totalCards = times === 10 ? 11 : 1;
+  const ticketCost = times === 10 ? 10 : 1;
+  const gemCost = times === 10 ? 450 : 50;
+  if (state.tickets >= ticketCost) state.tickets -= ticketCost;
+  else if (state.gems >= gemCost) state.gems -= gemCost;
+  else { addLog('[系統] 抽獎券與藍鑽不足！解任務可獲得 10 藍鑽 + 100 抽獎券。', '#f87171'); return; }
+  const store = poolType === 'morph' ? state.morphCards : state.dollCards;
+  const pulledNames = [];
+  for (let i = 0; i < totalCards; i++) {
+    const tier = rollOfficialTier();
+    const list = CARD_POOLS[poolType][tier];
+    const card = list[Math.floor(Math.random() * list.length)];
+    store[card.id] = (store[card.id] || 0) + 1;
+    if (tier === 'blue' || tier === 'red') pulledNames.push('★' + card.name);
+  }
+  playTone(times === 10 ? 920 : 640, 0.15, 'triangle', 0.07);
+  addLog('[抽卡] ' + (poolType === 'morph' ? '變身' : '魔法娃娃') + '獲得 ' + totalCards + ' 張卡片' + (pulledNames.length ? '（' + pulledNames.join('、') + '）' : '') + '！', '#fde047');
+  saveGameDual(false); refreshHud();
+}
+function synthesizeCards(poolType, fromTier) {
+  const order = ['white', 'green', 'blue', 'red', 'purple', 'mythic'];
+  const idx = order.indexOf(fromTier);
+  if (idx < 0 || idx >= order.length - 1) return;
+  const nextTier = order[idx + 1];
+  const store = poolType === 'morph' ? state.morphCards : state.dollCards;
+  const fromList = CARD_POOLS[poolType][fromTier];
+  let totalOwned = 0;
+  fromList.forEach(c => totalOwned += (store[c.id] || 0));
+  if (totalOwned < 4) { addLog('[合成] 同階卡片不足 4 張（目前 ' + totalOwned + ' 張），無法進階合成。', '#f87171'); return; }
+  let need = 4;
+  for (const c of fromList) {
+    const have = store[c.id] || 0;
+    const take = Math.min(have, need);
+    store[c.id] = have - take;
+    need -= take;
+    if (need === 0) break;
+  }
+  const targetList = CARD_POOLS[poolType][nextTier];
+  const resultCard = targetList[Math.floor(Math.random() * targetList.length)];
+  store[resultCard.id] = (store[resultCard.id] || 0) + 1;
+  playTone(1040, 0.2, 'triangle', 0.08);
+  addLog('[合成進階] 消耗 4 張同階卡成功合成「' + resultCard.name + '」！', '#c084fc');
+  saveGameDual(false); refreshHud();
+}
+function equipCard(poolType, tier, cardId) {
+  const card = CARD_POOLS[poolType][tier].find(c => c.id === cardId);
+  if (!card) return;
+  if (poolType === 'morph') state.equippedMorph = card;
+  else state.equippedDoll = card;
+  playTone(680, 0.08, 'sine'); refreshHud();
+}
+function allocateStat(statKey) {
+  if (getAvailableStatPoints() <= 0 || state[statKey] >= 35) return;
+  state[statKey] += 1; playTone(720, 0.07, 'sine'); refreshHud();
+}
+function equipBagItem(idx) {
+  const it = state.inventory[idx];
+  if (!it) return;
+  const def = ITEM_CATALOG[it.id];
+  if (!def) return;
+  if (def.type === 'weapon') {
+    const prev = state.equippedWeapon;
+    state.equippedWeapon = { id: it.id, plus: it.plus };
+    removeItemFromBag(it.id, it.plus, 1);
+    if (prev) addItemToBag(prev.id, prev.plus, 1);
+    addLog('[裝備] 已穿戴 +' + it.plus + ' ' + def.name, '#4ade80');
+  } else if (def.type === 'armor') {
+    const prev = state.equippedArmor;
+    state.equippedArmor = { id: it.id, plus: it.plus };
+    removeItemFromBag(it.id, it.plus, 1);
+    if (prev) addItemToBag(prev.id, prev.plus, 1);
+    addLog('[裝備] 已穿戴 +' + it.plus + ' ' + def.name, '#4ade80');
+  } else if (def.type === 'consumable') {
+    usePotion(it.id);
+  } else if (it.id === 'dai_scroll' && state.equippedWeapon) {
+    if (!removeItemFromBag('dai_scroll', 0, 1)) return;
+    if (state.equippedWeapon.plus < 6 || Math.random() < 0.45) {
+      state.equippedWeapon.plus += 1;
+      addLog('[強化成功] 武器強化為 +' + state.equippedWeapon.plus + '！', '#fde047');
+      playTone(950, 0.16, 'triangle');
     } else {
-      mob.deadUntil = Date.now() + (8000 + Math.floor(Math.random() * 7000));
-      addChat("drop", "[戰利品] 擊敗 " + mob.name + "，金幣 +" + gainGold);
+      addLog('[強化失敗] +' + state.equippedWeapon.plus + ' 武器劇烈閃爍後化為灰燼！', '#ef4444');
+      state.equippedWeapon = null; playTone(180, 0.25, 'sawtooth');
     }
+  } else if (it.id === 'zel_scroll' && state.equippedArmor) {
+    if (!removeItemFromBag('zel_scroll', 0, 1)) return;
+    if (state.equippedArmor.plus < 4 || Math.random() < 0.45) {
+      state.equippedArmor.plus += 1;
+      addLog('[強化成功] 防具強化為 +' + state.equippedArmor.plus + '！', '#fde047');
+      playTone(950, 0.16, 'triangle');
+    } else {
+      addLog('[強化失敗] +' + state.equippedArmor.plus + ' 防具化為灰燼！', '#ef4444');
+      state.equippedArmor = null; playTone(180, 0.25, 'sawtooth');
+    }
+  } else if (it.id === 'rebirth_scroll') {
+    rebirthHero();
   }
-  let lastFrame = 0;
-  function renderLoop(now) {
-    requestAnimationFrame(renderLoop);
-    if (state.powerSave && now - lastFrame < 50) return;
-    const dt = Math.min(0.05, (now - lastFrame) / 1000 || 0.016); lastFrame = now;
-    const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
-    ctx.save(); ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#7a6646"; ctx.fillRect(0, 0, w, h);
-    for (let gx = -5; gx <= 5; gx++) {
-      for (let gy = -5; gy <= 5; gy++) {
-        const wx = Math.floor(state.player.x / 90) * 90 + gx * 90, wy = Math.floor(state.player.y / 90) * 90 + gy * 90;
-        const p = project(wx, wy, 0), seed = Math.abs(Math.sin(wx * 12.9898 + wy * 78.233));
-        ctx.fillStyle = seed > 0.62 ? "rgba(86, 112, 54, 0.36)" : "rgba(96, 78, 52, 0.34)";
-        ctx.beginPath(); ctx.ellipse(p.sx, p.sy, 42 * p.scale, 24 * p.scale, 0.2, 0, Math.PI * 2); ctx.fill();
-      }
+  refreshHud();
+}
+function rebirthHero() {
+  if (state.level < 100) { addLog('[轉生] 需達到 Lv.100 才可使用英雄重生卷軸（目前 Lv.' + state.level + '）。', '#fbbf24'); return; }
+  if (!removeItemFromBag('rebirth_scroll', 0, 1)) { addLog('[轉生] 背包內缺少「英雄重生卷軸」。', '#f87171'); return; }
+  state.rebirthCount += 1; state.level = 1; state.exp = 0;
+  state.allocStr = 0; state.allocDex = 0; state.allocCon = 0; state.allocWis = 0; state.allocInt = 0;
+  addLog('[英雄重生] 第 ' + state.rebirthCount + ' 次轉生成功！保留神裝與卡片並獲得永久全屬性加成！', '#c084fc');
+  saveGameDual(true); refreshHud();
+}
+function craftRecipe(rid) {
+  const rec = CRAFT_RECIPES.find(r => r.id === rid);
+  if (!rec) return;
+  if (state.adena < rec.adena) { addLog('[製作] 金幣不足。', '#f87171'); return; }
+  for (const [matId, qty] of Object.entries(rec.req)) {
+    const owned = state.inventory.find(i => i.id === matId && i.plus === 0);
+    if (!owned || owned.count < qty) { addLog('[製作] 材料不足：' + ITEM_CATALOG[matId].name + ' 需 ' + qty + ' 個。', '#f87171'); return; }
+  }
+  state.adena -= rec.adena;
+  for (const [matId, qty] of Object.entries(rec.req)) removeItemFromBag(matId, 0, qty);
+  addItemToBag(rec.targetId, 0, 1);
+  addLog('[製作成功] 鍛造獲得「' + rec.name + '」！', '#4ade80');
+  playTone(880, 0.14, 'triangle'); refreshHud();
+}
+function buyShopItem(itemId, qty = 1) {
+  const def = ITEM_CATALOG[itemId];
+  if (!def) return;
+  const cost = def.buyPrice * qty;
+  if (state.adena < cost) { addLog('[商店] 金幣不足。', '#f87171'); return; }
+  state.adena -= cost; addItemToBag(itemId, 0, qty);
+  addLog('[購買] 購買 ' + def.name + ' x' + qty + '（花費 ' + cost.toLocaleString() + ' 金幣）', '#fde047');
+  playTone(620, 0.06, 'sine'); refreshHud();
+}
+function sellBagItem(idx) {
+  const it = state.inventory[idx];
+  if (!it) return;
+  const def = ITEM_CATALOG[it.id];
+  const price = Math.round(def.sellPrice * (1 + it.plus * 0.5));
+  removeItemFromBag(it.id, it.plus, 1); state.adena += price;
+  addLog('[販賣] 售出 +' + it.plus + ' ' + def.name + ' 獲得 ' + price.toLocaleString() + ' 金幣', '#facc15');
+  refreshHud();
+}
+function openModal(id) {
+  document.querySelectorAll('.modal-window').forEach(m => m.classList.remove('open'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+  refreshHud();
+}
+function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
+function toggleMenuDrawer() { document.getElementById('menu-drawer').classList.toggle('open'); }
+function switchSettingTab(tab) {
+  document.getElementById('stab-sys').classList.toggle('active', tab === 'sys');
+  document.getElementById('stab-hunt').classList.toggle('active', tab === 'hunt');
+  document.getElementById('setting-pane-sys').style.display = tab === 'sys' ? 'block' : 'none';
+  document.getElementById('setting-pane-hunt').style.display = tab === 'hunt' ? 'block' : 'none';
+}
+function toggleRateInfo(pool) { const el = document.getElementById('rate-info-' + pool); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+function toggleSfx() { sfxEnabled = !sfxEnabled; const btn = document.getElementById('btn-toggle-sfx'); if (btn) btn.textContent = sfxEnabled ? '開啟' : '關閉'; }
+function toggleCameraView() {
+  state.viewMode = state.viewMode === '2.5d' ? '3d' : '2.5d';
+  const b = document.getElementById('btn-view-toggle'); if (b) b.textContent = '視角: ' + state.viewMode.toUpperCase();
+  const z = document.getElementById('minimap-zone-name'); if (z) z.textContent = '說話之島村莊 (' + state.viewMode.toUpperCase() + ')';
+}
+function toggleAutoHunt() {
+  state.autoHunt = !state.autoHunt;
+  const btn = document.getElementById('btn-auto'); const lbl = document.getElementById('auto-state-label');
+  if (btn) btn.classList.toggle('active-auto', state.autoHunt);
+  if (lbl) lbl.textContent = state.autoHunt ? 'ON' : 'OFF';
+}
+function initDraggableFramework() {
+  document.querySelectorAll('.draggable-ui').forEach(el => {
+    const uid = el.getAttribute('data-ui-id');
+    if (uid && state.uiPositions && state.uiPositions[uid]) {
+      el.style.left = state.uiPositions[uid].left; el.style.top = state.uiPositions[uid].top;
+      el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transform = 'none';
     }
-    const nowMs = Date.now();
-    state.entities.forEach(m => { if (m.deadUntil > 0 && nowMs >= m.deadUntil) { m.deadUntil = 0; m.curHp = m.hp; } });
-    if (state.bossRespawnAt > 0 && nowMs >= state.bossRespawnAt) { state.bossRespawnAt = 0; if (state.activeBoss) state.activeBoss.curHp = state.activeBoss.hp; }
-    if (state.autoHunt && Math.random() < 0.08) triggerAttack(state.level >= 20 ? "神聖風暴" : "十字軍聖擊");
-    const drawList = [];
-    props.forEach(pr => drawList.push({ sortY: pr.y, kind: "prop", data: pr }));
-    critters.forEach(cr => { cr.x += cr.vx; cr.y += cr.vy; if (Math.abs(cr.x) > 190) cr.vx *= -1; if (Math.abs(cr.y) > 190) cr.vy *= -1; drawList.push({ sortY: cr.y, kind: "critter", data: cr }); });
-    state.entities.forEach(m => { if (m.deadUntil === 0) drawList.push({ sortY: m.y, kind: "mob", data: m }); });
-    if (state.activeBoss && state.bossRespawnAt === 0) drawList.push({ sortY: state.activeBoss.y, kind: "mob", data: state.activeBoss });
-    drawList.push({ sortY: state.player.y, kind: "player", data: state.player });
-    drawList.sort((a, b) => a.sortY - b.sortY);
-    drawList.forEach(item => {
-      if (item.kind === "prop") {
-        const pr = item.data, p = project(pr.x, pr.y, 0);
-        if (pr.type === "house") {
-          ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy + 12, 54 * p.scale, 26 * p.scale, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#5c5346"; ctx.fillRect(p.sx - 38 * p.scale, p.sy - 26 * p.scale, 76 * p.scale, 34 * p.scale);
-          ctx.fillStyle = "#b89654"; ctx.beginPath(); ctx.moveTo(p.sx - 48 * p.scale, p.sy - 24 * p.scale); ctx.lineTo(p.sx, p.sy - 62 * p.scale); ctx.lineTo(p.sx + 48 * p.scale, p.sy - 24 * p.scale); ctx.closePath(); ctx.fill();
-        } else if (pr.type === "well") {
-          ctx.fillStyle = "#6c6a64"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy, 22 * p.scale, 13 * p.scale, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#29485e"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy - 2, 15 * p.scale, 8 * p.scale, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (pr.type === "lamp") {
-          ctx.strokeStyle = "#2a2723"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(p.sx, p.sy); ctx.lineTo(p.sx, p.sy - 42 * p.scale); ctx.stroke();
-          ctx.fillStyle = "rgba(255, 224, 130, 0.7)"; ctx.beginPath(); ctx.arc(p.sx, p.sy - 44 * p.scale, 4 * p.scale, 0, Math.PI * 2); ctx.fill();
-        } else if (pr.type === "npc") {
-          ctx.fillStyle = pr.color; ctx.fillRect(p.sx - 7 * p.scale, p.sy - 24 * p.scale, 14 * p.scale, 24 * p.scale);
-          ctx.fillStyle = "#f2d2a9"; ctx.beginPath(); ctx.arc(p.sx, p.sy - 29 * p.scale, 5 * p.scale, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#e8f5b8"; ctx.font = "11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pr.label, p.sx, p.sy - 38 * p.scale);
-        }
-      } else if (item.kind === "critter") {
-        const cr = item.data, p = project(cr.x, cr.y, 0);
-        if (cr.type === "pigeon") { ctx.fillStyle = "#e6eaef"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy, 5 * p.scale, 3 * p.scale, 0, 0, Math.PI * 2); ctx.fill(); }
-        else { ctx.fillStyle = "#f7f7f7"; ctx.fillRect(p.sx - 12 * p.scale, p.sy - 14 * p.scale, 24 * p.scale, 12 * p.scale); ctx.fillStyle = "#1f1f1f"; ctx.fillRect(p.sx - 6 * p.scale, p.sy - 13 * p.scale, 8 * p.scale, 7 * p.scale); }
-      } else if (item.kind === "mob") {
-        const m = item.data, p = project(m.x, m.y, 0), r = (m.isBoss ? 18 : 11) * p.scale;
-        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy + 3, r, r * 0.5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = m.isBoss ? "#a82424" : "#5e3d28"; ctx.beginPath(); ctx.arc(p.sx, p.sy - r, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = m.isBoss ? "#ffcf5c" : "#f5d7b0"; ctx.font = "11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("Lv." + m.lv + " " + m.name, p.sx, p.sy - r * 2 - 6);
-      } else if (item.kind === "player") {
-        const pl = item.data, p = project(pl.x, pl.y, 0);
-        ctx.fillStyle = "rgba(0,0,0,0.38)"; ctx.beginPath(); ctx.ellipse(p.sx, p.sy + 3, 14 * p.scale, 7 * p.scale, 0, 0, Math.PI * 2); ctx.fill();
-        if (state.level >= 45 || pl.skillType === "復仇之怒") {
-          const flap = Math.sin(now * 0.008) * 7; ctx.strokeStyle = "rgba(255, 218, 102, 0.85)"; ctx.lineWidth = 3;
-          [-1, 1].forEach(side => { ctx.beginPath(); ctx.moveTo(p.sx, p.sy - 22); ctx.quadraticCurveTo(p.sx + side * 26, p.sy - 38 + flap, p.sx + side * 34, p.sy - 14); ctx.stroke(); });
-        }
-        ctx.fillStyle = "#e8ecf2"; ctx.fillRect(p.sx - 8 * p.scale, p.sy - 26 * p.scale, 16 * p.scale, 22 * p.scale);
-        ctx.strokeStyle = "#c92a2a"; ctx.lineWidth = 1.5; ctx.strokeRect(p.sx - 8 * p.scale, p.sy - 26 * p.scale, 16 * p.scale, 22 * p.scale);
-        ctx.fillStyle = "#ffd666"; ctx.beginPath(); ctx.arc(p.sx, p.sy - 32 * p.scale, 6 * p.scale, 0, Math.PI * 2); ctx.fill();
-        if (pl.atkAnim > 0) { pl.atkAnim = Math.max(0, pl.atkAnim - dt * 2.6); ctx.strokeStyle = "rgba(255, 240, 175, " + pl.atkAnim + ")"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(p.sx, p.sy - 18, 32 * p.scale, 0, Math.PI * 2); ctx.stroke(); }
-        const bob = Math.sin(now * 0.006) * 4; ctx.fillStyle = "#a370f7"; ctx.beginPath(); ctx.arc(p.sx - 20 * p.scale, p.sy - 28 * p.scale + bob, 5 * p.scale, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(state.name, p.sx, p.sy - 44 * p.scale);
+    let pressTimer = null; let isDragging = false; let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.gold-btn') || e.target.closest('.blue-btn') || e.target.closest('.modal-close')) return;
+      startX = e.clientX; startY = e.clientY;
+      const rect = el.getBoundingClientRect(); origLeft = rect.left; origTop = rect.top;
+      pressTimer = setTimeout(() => {
+        isDragging = true; el.classList.add('dragging');
+        el.style.left = origLeft + 'px'; el.style.top = origTop + 'px';
+        el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transform = 'none';
+        playTone(500, 0.05, 'sine');
+      }, 350);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const nx = Math.max(0, Math.min(window.innerWidth - 60, origLeft + (e.clientX - startX)));
+      const ny = Math.max(0, Math.min(window.innerHeight - 40, origTop + (e.clientY - startY)));
+      el.style.left = nx + 'px'; el.style.top = ny + 'px';
+    });
+    window.addEventListener('pointerup', () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      if (isDragging) {
+        isDragging = false; el.classList.remove('dragging');
+        if (uid) { state.uiPositions[uid] = { left: el.style.left, top: el.style.top }; saveGameDual(false); }
       }
     });
-    state.dmgNums = state.dmgNums.filter(d => {
-      d.y -= 28 * dt; d.life -= dt * 1.1; const p = project(d.x, d.y, 0); ctx.fillStyle = d.crit ? "#ffd43b" : "#ffffff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText("-" + d.val, p.sx, p.sy); return d.life > 0;
-    });
-    ctx.restore();
-    mctx.fillStyle = "#5c5038"; mctx.fillRect(0, 0, 112, 60); mctx.fillStyle = "#ffe066"; mctx.beginPath(); mctx.arc(56 + state.player.x * 0.12, 30 + state.player.y * 0.12, 3, 0, Math.PI * 2); mctx.fill();
-    const maxSh = calcMaxShield();
-    document.getElementById("ui-lv").textContent = "Lv." + state.level + " " + state.cls;
-    document.getElementById("bar-hp").style.width = Math.round((state.hp / state.maxHp) * 100) + "%";
-    document.getElementById("bar-mp").style.width = Math.round((state.mp / state.maxMp) * 100) + "%";
-    document.getElementById("bar-sh").style.width = Math.round((state.shield / maxSh) * 100) + "%";
-    document.getElementById("ui-sh-txt").textContent = state.shield + "/" + maxSh;
-    document.getElementById("ui-gold-diam").textContent = "金幣 " + state.gold.toLocaleString() + "｜藍鑽 " + state.diamond;
-    const map = MAPS[state.mapIdx], bossRem = state.bossRespawnAt > nowMs ? "（重生倒數 " + Math.ceil((state.bossRespawnAt - nowMs) / 1000) + " 秒）" : "仍在此地圖。";
-    document.getElementById("boss-banner-txt").textContent = "BOSS 提示｜" + map.boss + " Lv." + map.bossLv + " " + bossRem;
+  });
+}
+function resetAllUiPositions() { state.uiPositions = {}; saveGameDual(false); location.reload(); }
+function refreshHud() {
+  const st = getDerivedStats();
+  state.hp = Math.min(st.maxHp, state.hp); state.mp = Math.min(st.maxMp, state.mp); state.shield = Math.min(st.maxShield, state.shield);
+  document.getElementById('char-lv-display').textContent = 'Lv.' + state.level + (state.rebirthCount ? ' ★' + state.rebirthCount + '轉' : '');
+  document.getElementById('bar-hp').style.width = (state.hp / st.maxHp * 100) + '%';
+  document.getElementById('txt-hp').textContent = 'HP ' + Math.round(state.hp) + ' / ' + st.maxHp;
+  document.getElementById('bar-mp').style.width = (state.mp / st.maxMp * 100) + '%';
+  document.getElementById('txt-mp').textContent = 'MP ' + Math.round(state.mp) + ' / ' + st.maxMp;
+  document.getElementById('bar-sh').style.width = (state.shield / Math.max(1, st.maxShield) * 100) + '%';
+  document.getElementById('txt-sh').textContent = '聖光護盾 ' + Math.round(state.shield) + ' / ' + st.maxShield;
+  document.getElementById('txt-ac-mr').textContent = '防禦 ' + st.ac + ' | 魔防 ' + st.mr;
+  document.getElementById('txt-currency').textContent = '金幣 ' + state.adena.toLocaleString() + ' | 鑽 ' + state.gems;
+  document.getElementById('quest-progress-tag').textContent = state.questKills + ' / ' + state.questTarget;
+  document.getElementById('quest-desc-text').textContent = state.questKills >= state.questTarget ? '任務達成！點擊領取 10藍鑽 + 100抽獎券' : ('淨化說話之島魔物 (進度 ' + state.questKills + '/' + state.questTarget + ')');
+  document.getElementById('cnt-red').textContent = state.inventory.find(i => i.id === 'red_potion')?.count || 0;
+  document.getElementById('cnt-orange').textContent = state.inventory.find(i => i.id === 'orange_potion')?.count || 0;
+  document.getElementById('cnt-white').textContent = state.inventory.find(i => i.id === 'white_potion')?.count || 0;
+  ['gacha-tickets', 'doll-tickets'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.tickets; });
+  ['gacha-gems', 'doll-gems'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.gems; });
+  const emName = document.getElementById('equipped-morph-name'); if (emName) emName.textContent = state.equippedMorph ? (state.equippedMorph.name + ' (攻擊+' + state.equippedMorph.atk + ')') : '無 (見習聖騎士)';
+  const edName = document.getElementById('equipped-doll-name'); if (edName) edName.textContent = state.equippedDoll ? (state.equippedDoll.name + ' (防禦+' + state.equippedDoll.def + ')') : '無';
+  renderCardList('morph', 'morph-card-list'); renderCardList('doll', 'doll-card-list');
+  renderBagModal(); renderStatsModal(st); renderCraftModal(); renderShopModal(); renderBossModal(); renderAssistModal();
+}
+function renderCardList(poolType, containerId) {
+  const el = document.getElementById(containerId); if (!el) return;
+  const store = poolType === 'morph' ? state.morphCards : state.dollCards;
+  let html = '';
+  for (const tier of ['mythic', 'purple', 'red', 'blue', 'green', 'white']) {
+    for (const c of CARD_POOLS[poolType][tier]) {
+      const cnt = store[c.id] || 0; if (cnt <= 0) continue;
+      html += '<div class="gacha-card tier-' + tier + '" onclick="equipCard(\'' + poolType + '\',\'' + tier + '\',\'' + c.id + '\')"><div style="font-weight:700;font-size:11.5px;">' + c.name + '</div><div style="font-size:10px;opacity:0.85;">持有 x' + cnt + '</div><div style="font-size:9.5px;margin-top:2px;color:#fde047;">點擊裝備</div></div>';
+    }
   }
-  requestAnimationFrame(renderLoop);
-  canvas.addEventListener("pointerdown", e => { const rect = canvas.getBoundingClientRect(); state.player.x += (e.clientX - rect.left - rect.width * 0.5) * 0.35; state.player.y += (e.clientY - rect.top - rect.height * 0.5) * 0.35; });
-  document.getElementById("btn-attack").onclick = () => triggerAttack();
-  document.getElementById("btn-auto").onclick = function() { state.autoHunt = !state.autoHunt; this.style.background = state.autoHunt ? "#5c4318" : "rgba(22, 18, 13, 0.9)"; addChat("sys", "[自動狩獵] 已" + (state.autoHunt ? "開啟" : "關閉")); };
-  document.getElementById("btn-view-toggle").onclick = function() { state.view3D = !state.view3D; this.textContent = state.view3D ? "3D擬真透視" : "2.5D等角"; };
-  document.getElementById("btn-toggle-fbar").onclick = function() { const grid = document.getElementById("f-slot-grid"), hide = grid.style.display === "none"; grid.style.display = hide ? "grid" : "none"; this.textContent = hide ? "▲ 快捷欄" : "▼ 快捷欄"; };
-  document.querySelectorAll(".f-slot").forEach(slot => {
-    slot.onclick = () => {
-      const f = slot.dataset.f;
-      if (f === "1") triggerAttack("十字軍聖擊"); else if (f === "2") triggerAttack("審判"); else if (f === "3") triggerAttack("神聖風暴"); else if (f === "4") triggerAttack("聖療術"); else if (f === "5") triggerAttack("復仇之怒");
-      else { state.hp = Math.min(state.maxHp, state.hp + 60); playTone(520, 0.1, "sine"); addChat("sys", "[藥水] 使用快捷欄 F" + f + " 回復生命！"); }
-    };
+  el.innerHTML = html || '<div style="grid-column:1/-1;color:#9ca3af;font-size:12px;">尚未持有卡片，請點擊上方按鈕抽卡。</div>';
+}
+function renderBagModal() {
+  const el = document.getElementById('bag-grid'); if (!el) return;
+  el.innerHTML = state.inventory.map((it, idx) => {
+    const def = ITEM_CATALOG[it.id] || { name: it.id };
+    const title = (it.plus > 0 ? ('+' + it.plus + ' ') : '') + def.name;
+    return '<div class="inv-item"><div style="font-weight:700;color:#f3f4f6;">' + title + '</div><div style="color:#fde047;margin:3px 0;">堆疊 x' + it.count + '</div><div style="display:flex;gap:3px;"><span class="gold-btn" style="padding:2px 5px;font-size:10px;flex:1;" onclick="equipBagItem(' + idx + ')">使用</span><span class="gold-btn" style="padding:2px 5px;font-size:10px;" onclick="sellBagItem(' + idx + ')">賣</span></div></div>';
+  }).join('');
+}
+function renderStatsModal(st) {
+  const el = document.getElementById('stats-modal-body'); if (!el) return;
+  const pts = getAvailableStatPoints();
+  const rows = [
+    { key: 'allocStr', label: '力量 STR (近戰攻擊)', val: st.totalStr, alloc: state.allocStr },
+    { key: 'allocDex', label: '敏捷 DEX (物理防禦)', val: st.totalDex, alloc: state.allocDex },
+    { key: 'allocCon', label: '體質 CON (最大生命)', val: st.totalCon, alloc: state.allocCon },
+    { key: 'allocWis', label: '精神 WIS (護盾上限)', val: st.totalWis, alloc: state.allocWis },
+    { key: 'allocInt', label: '智力 INT (聖光風暴)', val: st.totalInt, alloc: state.allocInt },
+  ];
+  el.innerHTML = '<div style="background:rgba(0,0,0,0.45);padding:8px 10px;border-radius:6px;border:1px solid #493a1a;margin-bottom:10px;"><div style="color:var(--gold-bright);font-weight:700;">聖光護盾公式：MaxShield = (baseWis + level) × level = ' + st.maxShield + '</div><div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;">攻擊力：' + st.atk + '｜防禦 AC：' + st.ac + '｜魔防 MR：' + st.mr + '｜經驗：' + state.exp + '/' + st.nextExp + '</div><div style="font-size:11.5px;color:#4ade80;margin-top:3px;">可用自由配點：' + pts + ' 點（嚴格限定 Lv.&gt;50 開放，單項上限 35 點）</div></div>' +
+    rows.map(r => '<div class="setting-row"><div><div class="setting-row-title">' + r.label + '：' + r.val + ' <span style="color:#9ca3af;font-size:11px;">(已配 ' + r.alloc + '/35)</span></div></div><span class="gold-btn ' + (pts <= 0 || r.alloc >= 35 ? 'disabled' : '') + '" onclick="allocateStat(\'' + r.key + '\')">+1 點</span></div>').join('');
+}
+function renderCraftModal() {
+  const el = document.getElementById('craft-modal-body'); if (!el) return;
+  el.innerHTML = CRAFT_RECIPES.map(r => {
+    const reqStr = Object.entries(r.req).map(([k,v]) => ITEM_CATALOG[k].name + '×' + v).join(' + ');
+    return '<div class="setting-row"><div><div class="setting-row-title">' + r.name + '</div><div class="setting-row-sub">' + reqStr + ' + ' + r.adena.toLocaleString() + ' 金幣</div></div><span class="gold-btn" onclick="craftRecipe(\'' + r.id + '\')">製作</span></div>';
+  }).join('');
+}
+function renderShopModal() {
+  const el = document.getElementById('shop-modal-body'); if (!el) return;
+  el.innerHTML = Object.entries(ITEM_CATALOG).map(([id, def]) => '<div class="setting-row"><div><div class="setting-row-title">' + def.name + '</div><div class="setting-row-sub">買入：' + def.buyPrice.toLocaleString() + ' 金幣｜回收：' + def.sellPrice.toLocaleString() + ' 金幣</div></div><div style="display:flex;gap:5px;"><span class="gold-btn" onclick="buyShopItem(\'' + id + '\', 1)">買1</span><span class="gold-btn" onclick="buyShopItem(\'' + id + '\', 10)">買10</span></div></div>').join('');
+}
+function renderBossModal() {
+  const el = document.getElementById('boss-modal-body'); if (!el) return;
+  el.innerHTML = BOSS_TEMPLATES.map(b => {
+    const alive = entities.some(e => e.id === b.id);
+    const timer = respawnTimers.find(t => t.templateId === b.id);
+    const lvDiff = Math.max(0, state.level - b.lv);
+    const gemRate = Math.max(0, 5.0 - Math.floor(lvDiff / 5) * 0.5);
+    return '<div class="setting-row"><div><div class="setting-row-title">' + b.name + ' (Lv.' + b.lv + ' / HP ' + b.maxHp + ')</div><div class="setting-row-sub">狀態：' + (alive ? '<span style="color:#4ade80">地圖存活中</span>' : (timer ? ('重生倒數 ' + Math.ceil(timer.remainSec) + ' 秒') : '待召喚')) + '｜掉鑽率：' + gemRate.toFixed(1) + '%</div></div><span class="gold-btn" onclick="spawnBossById(\'' + b.id + '\')">立即召喚</span></div>';
+  }).join('');
+}
+function renderAssistModal() {
+  const el = document.getElementById('assist-modal-body'); if (!el) return;
+  el.innerHTML = '<div class="setting-row"><div><div class="setting-row-title">自動喝水 HP 門檻：' + state.assist.hpThreshold + '%</div><div class="setting-row-sub">低於設定比例自動飲用指定治癒藥水</div></div><div style="display:flex;gap:4px;"><span class="gold-btn" onclick="state.assist.hpThreshold=Math.max(20,state.assist.hpThreshold-10);refreshHud()">-10%</span><span class="gold-btn" onclick="state.assist.hpThreshold=Math.min(95,state.assist.hpThreshold+10);refreshHud()">+10%</span></div></div>' +
+    '<div class="setting-row"><div><div class="setting-row-title">自動喝水種類</div><div class="setting-row-sub">目前：' + ITEM_CATALOG[state.assist.potionType].name + '</div></div><span class="gold-btn" onclick="cycleAssistPotion()">切換藥水</span></div>' +
+    '<div class="setting-row"><div><div class="setting-row-title">自動施放神聖風暴 MP 門檻：' + state.assist.mpThreshold + '%</div><div class="setting-row-sub">自動狩獵時自動清怪與護盾充能</div></div><div style="display:flex;gap:4px;"><span class="gold-btn" onclick="state.assist.mpThreshold=Math.max(10,state.assist.mpThreshold-10);refreshHud()">-10%</span><span class="gold-btn" onclick="state.assist.mpThreshold=Math.min(90,state.assist.mpThreshold+10);refreshHud()">+10%</span></div></div>' +
+    '<div class="setting-row"><div><div class="setting-row-title">自動販賣基礎材料掉落物</div><div class="setting-row-sub">拾取鐵礦石/原石直接兌換金幣</div></div><span class="gold-btn" onclick="state.assist.autoSellMaterials=!state.assist.autoSellMaterials;refreshHud()">' + (state.assist.autoSellMaterials ? '已開啟' : '已關閉') + '</span></div>';
+}
+function cycleAssistPotion() {
+  const order = ['red_potion', 'orange_potion', 'white_potion'];
+  const idx = order.indexOf(state.assist.potionType);
+  state.assist.potionType = order[(idx + 1) % order.length]; refreshHud();
+}
+const canvas = document.getElementById('world'); const ctx = canvas.getContext('2d');
+const miniCanvas = document.getElementById('minimap-canvas'); const miniCtx = miniCanvas.getContext('2d');
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+canvas.addEventListener('pointerdown', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  player.targetX = player.x + (e.clientX - rect.left - canvas.width / 2);
+  player.targetY = player.y + (e.clientY - rect.top - canvas.height / 2);
+});
+let lastFrame = performance.now(); let autoTickAcc = 0;
+function gameLoop(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  for (let i = respawnTimers.length - 1; i >= 0; i--) {
+    respawnTimers[i].remainSec -= dt;
+    if (respawnTimers[i].remainSec <= 0) {
+      const done = respawnTimers.splice(i, 1)[0];
+      if (done.isBoss) spawnBossById(done.templateId);
+      else {
+        const tpl = MONSTER_TEMPLATES.find(t => t.id === done.templateId);
+        if (tpl) {
+          const ang = Math.random() * Math.PI * 2; const dist = 150 + Math.random() * 200;
+          entities.push({ uid: tpl.id + '_' + Date.now(), ...tpl, hp: tpl.maxHp, x: Math.cos(ang)*dist, y: Math.sin(ang)*dist, hitFlash: 0 });
+        }
+      }
+    }
+  }
+  const dx = player.targetX - player.x; const dy = player.targetY - player.y; const dist = Math.hypot(dx, dy);
+  if (dist > 4) {
+    const spd = 165 * (state.equippedMorph ? state.equippedMorph.spd : 1);
+    player.x += (dx / dist) * spd * dt; player.y += (dy / dist) * spd * dt;
+  }
+  if (player.swingTimer > 0) player.swingTimer -= dt;
+  if (player.shieldFlash > 0) player.shieldFlash -= dt;
+  if (player.stormWave > 0) player.stormWave -= dt;
+  autoTickAcc += dt;
+  if (autoTickAcc >= 0.65) {
+    autoTickAcc = 0; const st = getDerivedStats();
+    state.mp = Math.min(st.maxMp, state.mp + 2 + (state.equippedDoll ? state.equippedDoll.mpRegen : 0));
+    if ((state.hp / st.maxHp) * 100 <= state.assist.hpThreshold) usePotion(state.assist.potionType);
+    if (state.autoHunt) {
+      if (groundDrops.length > 0) pickupAllDrops();
+      if ((state.mp / st.maxMp) * 100 >= state.assist.mpThreshold && entities.length >= 2 && state.mp >= 15) castPaladinSkill('divine_storm');
+      else playerAttackNearest(false);
+    }
+    for (const m of entities) {
+      if (Math.hypot(m.x - player.x, m.y - player.y) < 65) {
+        const dmg = Math.max(1, m.atk - Math.floor(Math.abs(st.ac) * 0.5));
+        if (state.shield > 0) { const absorbed = Math.min(state.shield, dmg); state.shield -= absorbed; const rem = dmg - absorbed; if (rem > 0) state.hp = Math.max(1, state.hp - rem); }
+        else state.hp = Math.max(1, state.hp - dmg);
+      }
+    }
+    refreshHud();
+  }
+  renderWorld(); renderMinimap(); requestAnimationFrame(gameLoop);
+}
+function renderWorld() {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const grad = ctx.createRadialGradient(w/2, h/2, 40, w/2, h/2, Math.max(w, h)*0.75);
+  grad.addColorStop(0, '#6a5b40'); grad.addColorStop(0.55, '#524731'); grad.addColorStop(1, '#363222');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.translate(w / 2, h / 2);
+  if (state.viewMode === '3d') ctx.scale(1.06, 0.82);
+  const tile = 72; const offX = -(player.x % tile); const offY = -(player.y % tile);
+  ctx.strokeStyle = 'rgba(255, 235, 190, 0.06)'; ctx.lineWidth = 1;
+  for (let gx = -w; gx < w; gx += tile) { ctx.beginPath(); ctx.moveTo(gx + offX, -h); ctx.lineTo(gx + offX, h); ctx.stroke(); }
+  for (let gy = -h; gy < h; gy += tile) { ctx.beginPath(); ctx.moveTo(-w, gy + offY); ctx.lineTo(w, gy + offY); ctx.stroke(); }
+  const landmarkX = -150 - player.x; const landmarkY = -90 - player.y;
+  ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(landmarkX, landmarkY, 24, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('說話之島水井', landmarkX, landmarkY - 30);
+  groundDrops.forEach(d => {
+    const sx = d.x - player.x, sy = d.y - player.y;
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fef08a'; ctx.font = '10px sans-serif'; ctx.fillText(ITEM_CATALOG[d.itemId]?.name || '道具', sx, sy - 10);
   });
-  document.querySelectorAll(".draggable").forEach(el => {
-    let timer = null, dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-    el.addEventListener("pointerdown", e => { if (e.target.getAttribute("role") === "button") return; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; timer = setTimeout(() => { dragging = true; el.style.outline = "1px dashed #ffd666"; }, 350); });
-    window.addEventListener("pointermove", e => { if (!dragging) return; el.style.transform = "none"; el.style.left = Math.max(0, ox + (e.clientX - sx)) + "px"; el.style.top = Math.max(0, oy + (e.clientY - sy)) + "px"; });
-    window.addEventListener("pointerup", () => { clearTimeout(timer); dragging = false; el.style.outline = "none"; });
+  entities.forEach(m => {
+    const sx = m.x - player.x, sy = m.y - player.y; const r = m.isBoss ? 24 : 15;
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(sx, sy + r*0.7, r*1.1, r*0.45, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = m.hitFlash > 0 ? '#ffffff' : m.color; if (m.hitFlash > 0) m.hitFlash -= 0.03;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = m.isBoss ? '#facc15' : '#1f2937'; ctx.lineWidth = m.isBoss ? 2.5 : 1.5; ctx.stroke();
+    ctx.fillStyle = m.isBoss ? '#fde047' : '#f3f4f6'; ctx.font = m.isBoss ? 'bold 12px sans-serif' : '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(m.name + ' Lv.' + m.lv, sx, sy - r - 10);
+    const bw = m.isBoss ? 56 : 36; ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(sx - bw/2, sy - r - 7, bw, 4);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(sx - bw/2, sy - r - 7, bw * Math.max(0, m.hp / m.maxHp), 4);
   });
-  const mask = document.getElementById("modal-mask"), mTitle = document.getElementById("modal-title"), mBody = document.getElementById("modal-body");
-  document.getElementById("modal-close").onclick = () => mask.style.display = "none";
-  document.getElementById("btn-open-menu").onclick = () => document.getElementById("main-menu-panel").style.display = "grid";
-  document.getElementById("btn-close-menu").onclick = () => document.getElementById("main-menu-panel").style.display = "none";
-  function openModal(title, html) { document.getElementById("main-menu-panel").style.display = "none"; mTitle.textContent = title; mBody.innerHTML = html; mask.style.display = "flex"; }
-  document.getElementById("btn-area-drop").onclick = () => {
-    const map = MAPS[state.mapIdx], lvDiff = Math.max(0, state.level - map.bossLv), rate = Math.max(0.5, 5.0 - Math.floor(lvDiff / 5) * 0.5).toFixed(1);
-    openModal("本區掉寶｜" + map.name, "<p>區域首領：<b>" + map.boss + " Lv." + map.bossLv + "</b>（" + map.elem + "屬性 / " + map.race + " / AC " + map.ac + " / MR " + map.mr + "）</p><p style='color:#ffd666;margin:6px 0;'>當前藍鑽掉落率：" + rate + "%</p><div>" + map.drops.join("<br/>") + "</div>");
-  };
-  document.getElementById("btn-teleport").onclick = () => {
-    openModal("隨身傳送｜六大世界地圖", MAPS.map((m, idx) => "<div style='display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #3a2e1d;'><span>" + m.name + "（首領 Lv." + m.bossLv + " " + m.boss + "）</span><div role='button' class='gold-btn' onclick='window._tp(" + idx + ")'>傳送</div></div>").join(""));
-  };
-  window._tp = idx => { state.mapIdx = idx; document.getElementById("ui-map-name").textContent = MAPS[idx].name; spawnMapMobs(); mask.style.display = "none"; addChat("sys", "[傳送] 已抵達 " + MAPS[idx].name); };
-  document.querySelectorAll("[data-open]").forEach(btn => {
-    btn.onclick = () => {
-      const key = btn.dataset.open;
-      if (key === "settings") openModal("設定｜系統與狩獵", "<p><b>一般與畫面</b></p><div style='display:flex;gap:6px;margin:6px 0;'><div role='button' class='gold-btn' onclick='window._resetHud()'>視窗歸位</div><div role='button' class='gold-btn' onclick='window._toggleSave()'>省電模式</div></div><textarea style='width:100%;height:56px;background:#120f0b;color:#f3e7c9;border:1px solid #6e5735;padding:4px;font-size:11px;'>" + btoa(encodeURIComponent(JSON.stringify({ name: state.name, lv: state.level, gold: state.gold, diam: state.diamond }))) + "</textarea>");
-      else if (key === "morph" || key === "doll") openModal(key === "morph" ? "變身卡池（機率提升 20%）" : "魔法娃娃卡池（機率提升 20%）", "<p>剩餘抽獎券：<b>" + state.tickets + " 張</b>｜藍鑽：<b>" + state.diamond + "</b></p><p style='color:#cbb68a;font-size:11px;margin:4px 0;'>神話 0.06%｜傳說 0.60%｜英雄 3.60%｜稀有 18.0%｜高級 77.74%</p><div style='display:flex;gap:8px;margin:8px 0;'><div role='button' class='gold-btn' onclick='window._draw(1)'>單抽 (1券/50鑽)</div><div role='button' class='gold-btn' onclick='window._draw(11)'>10+1連抽 (10券/450鑽)</div></div><div id='gacha-res' style='color:#ffd666;'></div>");
-      else if (key === "quest") openModal("每日任務（完成獎勵 100 抽獎券 + 10 藍鑽）", "<p>已完成進度：" + state.questDone + " / 10</p><div role='button' class='gold-btn' style='margin-top:8px;' onclick='window._finishQuest()'>立即回報任務領獎</div>");
-      else if (key === "bag") openModal("背包（同名同強化自動堆疊）", state.bag.map(it => "<div style='display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #332819;'><span>" + (it.enchant > 0 ? "+" + it.enchant + " " : "") + it.name + " (x" + it.count + ")</span><span>售價 " + it.price + " 金幣</span></div>").join(""));
-      else openModal("系統資訊", "<p>功能已完整整合就緒，可隨時於遊戲內操作。</p>");
-    };
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.ellipse(0, 14, 18, 8, 0, 0, Math.PI*2); ctx.fill();
+  if (state.shield > 0) {
+    ctx.strokeStyle = player.shieldFlash > 0 ? 'rgba(253, 224, 71, 0.95)' : 'rgba(245, 158, 11, 0.45)';
+    ctx.lineWidth = player.shieldFlash > 0 ? 3.5 : 2; ctx.beginPath(); ctx.arc(0, -2, 26, 0, Math.PI*2); ctx.stroke();
+  }
+  if (player.stormWave > 0) {
+    const rad = (0.55 - player.stormWave) * 240; ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.stroke();
+  }
+  ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.moveTo(-10, -8); ctx.lineTo(10, -8); ctx.lineTo(13, 12); ctx.lineTo(-13, 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(0, -4, 12, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -14, 7, 0, Math.PI*2); ctx.fill();
+  if (player.swingTimer > 0) { ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 38, -0.8, 1.1); ctx.stroke(); }
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(state.equippedMorph ? ('[' + state.equippedMorph.name + '] 血精靈聖騎士') : '血精靈聖騎士', 0, -28);
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const ft = floatingTexts[i]; ft.y -= 28 * dt; ft.life -= 0.018;
+    if (ft.life <= 0) { floatingTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, ft.life); ctx.fillStyle = ft.color; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(ft.text, ft.x - player.x, ft.y - player.y); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+function renderMinimap() {
+  miniCtx.fillStyle = '#2d3a24'; miniCtx.fillRect(0, 0, 174, 92);
+  miniCtx.strokeStyle = '#65754e'; miniCtx.strokeRect(4, 4, 166, 84);
+  miniCtx.fillStyle = '#ffffff'; miniCtx.beginPath(); miniCtx.arc(87, 46, 3, 0, Math.PI*2); miniCtx.fill();
+  entities.forEach(m => {
+    const mx = 87 + (m.x - player.x) * 0.12; const my = 46 + (m.y - player.y) * 0.12;
+    if (mx > 4 && mx < 170 && my > 4 && my < 88) {
+      miniCtx.fillStyle = m.isBoss ? '#facc15' : '#ef4444';
+      miniCtx.fillRect(mx - 1.5, my - 1.5, m.isBoss ? 4 : 2.5, m.isBoss ? 4 : 2.5);
+    }
   });
-  window._resetHud = () => { document.getElementById("hud-profile").style.cssText = "top:10px;left:10px;width:198px;padding:6px 8px;"; document.getElementById("hud-boss").style.cssText = "top:10px;left:50%;transform:translateX(-50%);width:246px;padding:6px 10px;text-align:center;"; addChat("sys", "[介面] 視窗已歸位。"); };
-  window._toggleSave = () => { state.powerSave = !state.powerSave; addChat("sys", "[省電] 幀率模式已切換。"); };
-  window._draw = n => { const costT = n === 11 ? 10 : 1, costD = n === 11 ? 450 : 50; if (state.tickets >= costT) state.tickets -= costT; else if (state.diamond >= costD) state.diamond -= costD; else return; const tiers = ["高級", "稀有", "英雄", "傳說", "神話"], got = []; for (let i = 0; i < n; i++) { const r = Math.random() * 100; got.push("[" + (r < 0.06 ? tiers[4] : r < 0.66 ? tiers[3] : r < 4.26 ? tiers[2] : r < 22.26 ? tiers[1] : tiers[0]) + "]"); } const box = document.getElementById("gacha-res"); if (box) box.textContent = "抽卡結果 (" + n + "抽)：" + got.join(" "); addChat("drop", "[抽卡] 獲得 " + got.join(" ")); };
-  window._finishQuest = () => { if (state.questDone >= 10) return; state.questDone += 1; state.tickets += 100; state.diamond += 10; document.getElementById("btn-quest-quick").textContent = "任務 ▸ 說話之島試煉 (" + state.questDone + "/10)"; addChat("sys", "[任務完成] 獲得抽獎券 x100 與藍鑽 x10！"); mask.style.display = "none"; };
-})();
+}
+spawnInitialMonsters(); initDraggableFramework(); refreshHud();
+addLog('[系統] 已進入說話之島村莊（官方正常基準抽卡機率版）。', '#fde047');
+addLog('[系統] 初始贈送 200 張抽獎券，每日登入可領 +10 抽！', '#4ade80');
+setInterval(() => saveGameDual(false), 15000);
+requestAnimationFrame(gameLoop);
 </script>
 </body>
 </html>
