@@ -1,109 +1,671 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>天堂網頁版｜說話之島 2.5D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>天堂 Lineage 2.5D 經典網頁單機版</title>
 <style>
-:root { --bg: #0b0d12; --panel: #151922; --border: #383e4d; --gold: #d4af37; --gold2: #f5da81; --txt: #eaedf2; --muted: #949ba8; }
-* { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #050608; color: var(--txt); font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; }
-#app { width: 100%; max-width: 460px; height: 100%; max-height: 920px; background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden; }
-.screen { display: none; flex-direction: column; flex: 1; padding: 16px; overflow-y: auto; }
-.screen.active { display: flex; }
-h1, h2, h3 { margin: 0; color: var(--gold); }
-.sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; }
-.btn { background: #222733; color: var(--txt); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; text-align: center; font-weight: bold; }
-.btn:active { transform: scale(0.96); }
-.btn-gold { background: linear-gradient(180deg, #c2932b, #8a6212); border-color: var(--gold2); color: #fff; }
-.btn-red { background: #4d1c1e; border-color: #853033; color: #ffb8b8; }
-.btn-green { background: #1a472a; border-color: #2e7d4b; color: #b8f5cd; }
-.btn-sm { padding: 5px 9px; font-size: 0.78rem; }
-label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
-input { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 10px; background: #0d1016; border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 0.95rem; user-select: text; -webkit-user-select: text; }
-.row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
-.tab { padding: 8px 2px; text-align: center; background: #10131a; border: 1px solid var(--border); border-radius: 6px; font-size: 0.76rem; cursor: pointer; }
-.tab.on { border-color: var(--gold); color: var(--gold2); background: #262115; font-weight: bold; }
-.preview { padding: 10px; background: #10131a; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; text-align: center; }
-.sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-.sitem { background: #0f1218; padding: 6px 8px; border-radius: 6px; border: 1px solid #262c38; display: flex; justify-content: space-between; font-size: 0.82rem; }
-#screen-game { padding: 8px; overflow: hidden; }
-.topbar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); }
-.bars { margin-top: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.bwrap { background: #0c0e14; border: 1px solid #2a303d; border-radius: 5px; height: 16px; position: relative; overflow: hidden; }
-.bwrap.full { grid-column: span 2; height: 13px; }
-.bfill { height: 100%; transition: width 0.15s; }
-.btxt { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font-size: 0.68rem; font-weight: bold; text-shadow: 1px 1px 2px #000; }
-.view { margin-top: 6px; flex: 1; min-height: 195px; background: #0d120e; border: 2px solid var(--border); border-radius: 10px; position: relative; overflow: hidden; }
-canvas { width: 100%; height: 100%; display: block; }
-.hud-ov { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; justify-content: space-between; pointer-events: none; }
-.badge { background: rgba(0,0,0,0.76); border: 1px solid rgba(212,175,55,0.45); padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; color: var(--gold2); }
-.log { margin-top: 5px; height: 52px; background: #0b0d12; border: 1px solid #252a36; border-radius: 6px; padding: 4px 8px; font-size: 0.72rem; color: #b4bcc9; overflow-y: auto; line-height: 1.35; }
-.qbar { margin-top: 5px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.qbtn { background: #1a1f2b; border: 1px solid #353c4d; border-radius: 6px; padding: 5px 2px; font-size: 0.71rem; text-align: center; cursor: pointer; }
-.qbtn.on { background: #1f4d2e; border-color: #4ade80; color: #bbf7d0; font-weight: bold; }
-.ctrl { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.dpad { display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 42px); gap: 4px; }
-.dbtn { background: #222733; border: 1px solid var(--border); border-radius: 8px; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 0.95rem; }
-.dbtn:active { background: var(--gold); color: #000; }
-.apad { display: flex; flex-direction: column; gap: 5px; flex: 1; }
-.arow { display: flex; gap: 5px; }
-.abtn { flex: 1; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); font-weight: bold; font-size: 0.78rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.aatk { background: linear-gradient(180deg, #5c2225, #381315); border-color: #a83e43; height: 48px; font-size: 0.92rem; color: #ffe4e4; }
-.modal-bg { position: absolute; inset: 0; background: rgba(0,0,0,0.82); display: none; justify-content: center; align-items: center; padding: 14px; z-index: 60; }
-.modal-bg.open { display: flex; }
-.modal { background: var(--panel); border: 1px solid var(--gold); border-radius: 12px; padding: 14px; width: 100%; max-height: 82vh; overflow-y: auto; }
-.item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #10131a; border: 1px solid #282e3b; border-radius: 7px; margin-top: 7px; font-size: 0.82rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #0c0e14; color: #e8e4d8; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+  .btn { cursor: pointer; border: 1px solid #5c4b2e; background: linear-gradient(180deg, #332a1d 0%, #1d170f 100%); color: #f3dfb3; padding: 6px 12px; border-radius: 4px; font-size: 13px; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; }
+  .btn:hover { border-color: #d4af37; color: #fff; filter: brightness(1.15); }
+  .btn.disabled { opacity: 0.45; pointer-events: none; }
+  .btn.primary { background: linear-gradient(180deg, #8b1e1e 0%, #4d0d0d 100%); border-color: #d4af37; font-weight: bold; }
+  .btn.active { background: linear-gradient(180deg, #275e3c 0%, #143621 100%); border-color: #5ee68c; color: #fff; }
+  .field { background: #141720; border: 1px solid #4a3d26; color: #f5ebd6; padding: 7px 10px; border-radius: 4px; font-size: 14px; outline: none; width: 100%; }
+  .field:focus { border-color: #d4af37; }
+  .panel { background: rgba(18, 20, 28, 0.94); border: 1px solid #5a482a; box-shadow: 0 0 24px rgba(0,0,0,0.85); border-radius: 6px; }
+  .gold { color: #f5c85b; }
+  .cyan { color: #5ce1e6; }
+  .green { color: #6ee787; }
+  .red { color: #ff6b6b; }
+  .purple { color: #c78aff; }
+  #auth-screen, #create-screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1e2230 0%, #090a0f 100%); z-index: 50; }
+  .box-card { width: 420px; max-width: 94vw; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .create-card { width: 680px; max-width: 96vw; padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .create-card { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; } }
+  .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .class-btn { padding: 8px 4px; text-align: center; font-size: 12px; border: 1px solid #453823; background: #171922; border-radius: 4px; cursor: pointer; }
+  .class-btn.selected { border-color: #f5c85b; background: #362916; color: #ffe08a; font-weight: bold; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #13161f; border-radius: 4px; font-size: 13px; }
+  #game-wrap { display: none; flex: 1; position: relative; overflow: hidden; }
+  canvas#world { display: block; width: 100%; height: 100%; }
+  #top-bar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+  #top-bar > * { pointer-events: auto; }
+  .hud-group { display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+  .bar-wrap { width: 120px; height: 11px; background: #111; border: 1px solid #444; border-radius: 2px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; transition: width 0.12s; }
+  .bar-text { position: absolute; inset: 0; font-size: 9px; line-height: 10px; text-align: center; color: #fff; text-shadow: 0 1px 1px #000; }
+  #side-dock { position: absolute; top: 64px; right: 10px; width: 310px; max-width: 92vw; max-height: calc(100vh - 155px); overflow-y: auto; padding: 12px; display: none; flex-direction: column; gap: 10px; z-index: 20; }
+  #bottom-bar { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; pointer-events: none; }
+  #bottom-bar > * { pointer-events: auto; }
+  #chat-log { width: 340px; max-width: 92vw; height: 112px; overflow-y: auto; padding: 8px; font-size: 12px; line-height: 1.45; display: flex; flex-direction: column; gap: 2px; }
+  .action-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; background: #151822; border: 1px solid #2e3446; border-radius: 4px; font-size: 12px; gap: 6px; }
+  .drop-table { font-size: 11px; color: #b7becf; line-height: 1.5; background: #12151e; padding: 8px; border-radius: 4px; border: 1px solid #2b3040; }
 </style>
 </head>
 <body>
-<div id="app">
-<div id="screen-login" class="screen active">
-  <div style="text-align:center; margin-top:16px;"><h1>天堂網頁版</h1><div class="sub">說話之島 · 2.5D 終極離線版</div></div>
-  <div class="card">
-    <label>遊戲帳號（輸入任意英數字皆可登入）</label>
-    <input type="text" id="login-acc" placeholder="請輸入任意帳號（例如：player1）" />
-    <label>密碼（任意碼）</label>
-    <input type="password" id="login-pwd" placeholder="請輸入任意密碼" />
-    <button type="button" class="btn btn-gold" style="width:100%;" id="btn-login">進入亞丁大陸</button>
-  </div>
-  <div class="card" style="font-size:0.8rem; color:var(--muted); line-height:1.5;">
-    <strong style="color:var(--gold2);">完整系統收錄：</strong><br/>
-    • 支援任意帳號密碼建立本機離線存檔。<br/>
-    • 五大職業含<strong>「🛡️ 聖騎士（攻擊傷害直接補滿護盾最大值）」</strong>。<br/>
-    • 內建血盟與召喚獸協戰、變身卷軸與 8-bit 復古音效。
+<div id="auth-screen">
+  <div class="panel box-card">
+    <div style="text-align:center;">
+      <div class="gold" style="font-size:20px;font-weight:bold;letter-spacing:1px;">天堂 LINEAGE 2.5D</div>
+      <div style="font-size:12px;color:#9da5b8;margin-top:4px;">亞丁大陸單機網頁版・支援任意帳密即時登入</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:12px;color:#cbb894;">遊戲帳號（任意輸入即可）</div>
+      <div id="login-acc" class="field" contenteditable="true" role="textbox">AdenHero88</div>
+      <div style="font-size:12px;color:#cbb894;">登入密碼（任意輸入即可）</div>
+      <div id="login-pwd" class="field" contenteditable="true" role="textbox">••••••••</div>
+    </div>
+    <div class="btn primary" id="btn-login" role="button" tabindex="0" style="padding:10px;font-size:14px;">進入亞丁世界</div>
   </div>
 </div>
-<div id="screen-char-select" class="screen">
-  <div class="row"><div><h2>選擇角色</h2><div class="sub" id="acc-display">帳號：</div></div><button type="button" class="btn btn-sm" id="btn-logout">登出</button></div>
-  <div id="char-list-container"></div>
-  <button type="button" class="btn btn-gold" style="width:100%; margin-top:14px;" id="btn-to-create">＋ 創立新角色</button>
+<div id="create-screen" style="display:none;">
+  <div class="panel create-card">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="gold" style="font-size:16px;font-weight:bold;">選擇職業與角色命名</div>
+      <div id="char-name" class="field" contenteditable="true" role="textbox">血精靈聖騎士</div>
+      <div class="class-grid" id="class-grid">
+        <div class="class-btn" data-cls="royal">王族</div>
+        <div class="class-btn" data-cls="knight">騎士</div>
+        <div class="class-btn" data-cls="elf">妖精</div>
+        <div class="class-btn" data-cls="mage">法師</div>
+        <div class="class-btn selected" data-cls="paladin">血精靈聖騎士</div>
+      </div>
+      <div id="class-desc" style="font-size:12px;color:#b8c2d8;background:#12151e;padding:8px;border-radius:4px;line-height:1.5;">
+        魔獸世界血精靈造型聖騎士：物理傷害隨敏捷(DEX)大幅提升，聖光護盾上限隨精神(WIS)提升，攻擊命中回復本次物理傷害 30% 護盾！創角骰子極易刷出敏20精20。
+      </div>
+      <canvas id="preview-canvas" width="280" height="135" style="background:#10131b;border:1px solid #3c311d;border-radius:4px;width:100%;"></canvas>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="gold" style="font-weight:bold;font-size:15px;">初始能力骰子（總和 75 點）</span>
+          <span class="cyan" style="font-size:12px;">單項 7 ～ 20 點</span>
+        </div>
+        <div id="dice-stats" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div class="btn" id="btn-roll" role="button" tabindex="0" style="flex:1;padding:9px;">🎲 重新擲骰 (75點)</div>
+        <div class="btn" id="btn-roll-god" role="button" tabindex="0" style="padding:9px;">✨ 聖光祈福骰</div>
+      </div>
+      <div class="btn primary" id="btn-start-game" role="button" tabindex="0" style="padding:11px;font-size:14px;">完成創角並進入地圖</div>
+    </div>
+  </div>
 </div>
-<div id="screen-char-create" class="screen">
-  <div class="row"><h2>創立角色</h2><button type="button" class="btn btn-sm" id="btn-back-select">返回</button></div>
-  <div class="tabs" id="class-tabs">
-    <div class="tab on" data-cls="王族">👑王族</div>
-    <div class="tab" data-cls="騎士">⚔️騎士</div>
-    <div class="tab" data-cls="妖精">🏹妖精</div>
-    <div class="tab" data-cls="法師">🪄法師</div>
-    <div class="tab" data-cls="聖騎士">🛡️聖騎士</div>
+<div id="game-wrap">
+  <canvas id="world"></canvas>
+  <div id="top-bar">
+    <div class="panel hud-group">
+      <div>
+        <div style="font-size:13px;font-weight:bold;">
+          <span id="hud-name" class="gold">血精靈聖騎士</span>
+          <span id="hud-title" class="purple" style="font-size:11px;margin-left:4px;"></span>
+        </div>
+        <div style="font-size:11px;color:#aeb7cc;">
+          Lv.<span id="hud-lv" class="gold">1</span> (<span id="hud-cls">聖騎士</span>) · 轉生 <span id="hud-rebirth" class="cyan">0</span> 次
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <div class="bar-wrap"><div id="bar-hp" class="bar-fill" style="background:#d93838;width:100%;"></div><div id="txt-hp" class="bar-text">HP 100/100</div></div>
+        <div class="bar-wrap"><div id="bar-shield" class="bar-fill" style="background:#38bdf8;width:100%;"></div><div id="txt-shield" class="bar-text">護盾 0/0</div></div>
+        <div class="bar-wrap"><div id="bar-exp" class="bar-fill" style="background:#eab308;width:0%;"></div><div id="txt-exp" class="bar-text">EXP 0%</div></div>
+      </div>
+      <div style="font-size:12px;line-height:1.45;">
+        <div>物攻: <span id="hud-atk" class="green">0</span> · 防禦: <span id="hud-def" class="cyan">0</span></div>
+        <div>金幣: <span id="hud-gold" class="gold">1,000</span></div>
+      </div>
+    </div>
+    <div class="panel hud-group">
+      <span style="font-size:12px;color:#cbb894;">狩獵區域:</span>
+      <div class="btn zone-btn" data-zone="0">說話之島</div>
+      <div class="btn zone-btn" data-zone="1">古魯丁地監</div>
+      <div class="btn zone-btn" data-zone="2">龍之谷</div>
+      <div class="btn zone-btn" data-zone="3">傲慢之塔</div>
+    </div>
   </div>
-  <div class="preview"><div id="create-avatar" style="font-size:2.3rem;">👑</div><div id="create-desc" style="font-size:0.78rem; color:var(--muted); margin-top:4px;">均衡型領袖</div></div>
-  <div class="card"><div class="row"><span style="font-size:0.84rem; color:var(--gold2);">初始能力值（總和 75 點）</span><button type="button" class="btn btn-sm" id="btn-roll">🎲 重抽</button></div><div class="sgrid" id="stat-grid"></div></div>
-  <div class="card"><label>角色名稱</label><input type="text" id="new-char-name" maxlength="12" placeholder="輸入角色名稱" /><button type="button" class="btn btn-gold" style="width:100%;" id="btn-confirm-create">完成創角並進入遊戲</button></div>
+  <div id="side-dock" class="panel"></div>
+  <div id="bottom-bar">
+    <div id="chat-log" class="panel"></div>
+    <div class="panel action-btns">
+      <div class="btn active" id="btn-auto">⚔️ 自動掛機: 開</div>
+      <div class="btn" id="btn-dk">🔥 52級死騎變身</div>
+      <div class="btn" data-tab="stats">📊 配點/轉生 <span id="badge-pts" class="red"></span></div>
+      <div class="btn" data-tab="equip">⚒️ 武防強化</div>
+      <div class="btn" data-tab="shop">🧪 雜貨商</div>
+      <div class="btn" data-tab="clan">🏰 血盟/召喚</div>
+      <div class="btn" data-tab="drops">📜 怪物掉落表</div>
+      <div class="btn" id="btn-bgm">🔊 8-Bit音效: 開</div>
+    </div>
+  </div>
 </div>
-<div id="screen-game" class="screen">
-  <div class="topbar">
-    <div><div style="font-weight:bold; color:var(--gold2); font-size:0.88rem;" id="hud-name">角色 Lv.1</div><div style="font-size:0.71rem; color:var(--muted);" id="hud-info">AC:10 | 金幣:0</div></div>
-    <div class="row"><button type="button" class="btn btn-sm" id="btn-sound">🔊</button><button type="button" class="btn btn-sm" id="btn-map">🗺️傳送</button><button type="button" class="btn btn-sm" id="btn-exit-game">角色</button></div>
-  </div>
-  <div class="bars">
-    <div class="bwrap"><div class="bfill" id="bar-hp" style="width:100%; background:#d93638;"></div><div class="btxt" id="txt-hp">HP 100/100</div></div>
-    <div class="bwrap"><div class="bfill" id="bar-mp" style="width:100%; background:#2979ff;"></div><div class="btxt" id="txt-mp">MP 30/30</div></div>
-    <div class="bwrap full"><div class="bfill" id="bar-shield" style="width:0%; background:#00bcd4;"></div><div class="btxt" id="txt-shield">🛡️ 護盾 0 / 0</div></div>
-    <div class="bwrap full"><div class="bfill" id="bar-exp" style="width:0%; background:#2eb85c;"></div><div class="btxt" id="txt-exp">EXP 0.0%</div></div>
-  </div>
+<script>
+(() => {
+  const Audio8Bit = {
+    ctx: null,
+    enabled: true,
+    init() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+    },
+    tone(freq, dur = 0.08, type = "square", vol = 0.06, slide = 0) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    },
+    hit() { this.tone(210, 0.06, "sawtooth", 0.05, -90); },
+    shield() { this.tone(660, 0.09, "triangle", 0.05, 220); },
+    levelUp() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.12, "square", 0.07), i * 85)); },
+    enchant(ok) {
+      if (ok) [587, 880, 1174].forEach((f, i) => setTimeout(() => this.tone(f, 0.11, "triangle", 0.08), i * 70));
+      else this.tone(150, 0.25, "sawtooth", 0.08, -70);
+    },
+    drop() { this.tone(987, 0.1, "sine", 0.06, 300); }
+  };
+  const CLASSES = {
+    royal:   { name: "王族", color: "#eab308", cape: "#b91c1c", desc: "亞丁王室後裔，可創立血盟並號召召喚獸協同作戰，攻守均衡。" },
+    knight:  { name: "騎士", color: "#94a3b8", cape: "#1d4ed8", desc: "高體力近戰重裝戰士，擅長衝鋒與高頻率物理斬擊。" },
+    elf:     { name: "妖精", color: "#4ade80", cape: "#15803d", desc: "森林守護者，敏捷與遠程精準射擊兼備，爆擊率高。" },
+    mage:    { name: "法師", color: "#c084fc", cape: "#6b21a8", desc: "元素與黑魔法大師，高精神與智力，可召喚強力魔寵。" },
+    paladin: { name: "血精靈聖騎士", color: "#f43f5e", cape: "#fbbf24", desc: "魔獸世界血精靈造型聖騎士：物理傷害隨敏捷(DEX)大幅提高，護盾上限隨精神(WIS)提升，攻擊命中回復本次物理傷害 30% 護盾！創角極易刷出敏20精20。" }
+  };
+  const ZONES = [
+    { name: "說話之島", bg1: "#1d3320", bg2: "#162919", tileLine: "#27442b", mobs: [
+      { name: "高侖石怪", lv: 5, hp: 140, atk: 12, exp: 38, gold: 45, color: "#78716c", drops: ["對武器施法的卷軸 (7%)", "治癒藥水 (35%)", "金幣 30~60"] },
+      { name: "妖魔鬥士", lv: 12, hp: 260, atk: 24, exp: 75, gold: 90, color: "#65a30d", drops: ["對盔甲施法的卷軸 (8%)", "勇氣藥水 (20%)", "金幣 70~120"] }
+    ]},
+    { name: "古魯丁地監", bg1: "#1e1b29", bg2: "#161420", tileLine: "#2c273d", mobs: [
+      { name: "骷髏警衛", lv: 25, hp: 620, atk: 52, exp: 210, gold: 240, color: "#e2e8f0", drops: ["祝福武卷 (4%)", "對武器施法的卷軸 (12%)", "金幣 200~300"] },
+      { name: "食屍鬼", lv: 34, hp: 980, atk: 78, exp: 360, gold: 380, color: "#4d7c0f", drops: ["對盔甲施法的卷軸 (12%)", "治癒藥水 (40%)", "金幣 320~450"] }
+    ]},
+    { name: "龍之谷", bg1: "#2e1d18", bg2: "#221410", tileLine: "#452b23", mobs: [
+      { name: "飛龍", lv: 52, hp: 2400, atk: 155, exp: 1100, gold: 950, color: "#dc2626", drops: ["祝福武卷 (6%)", "祝福防卷 (6%)", "勇氣藥水 (28%)"] },
+      { name: "黑長者", lv: 65, hp: 3800, atk: 220, exp: 1950, gold: 1500, color: "#7e22ce", drops: ["祝福武卷 (8%)", "對武器施法的卷軸 (18%)", "金幣 1200~1800"] }
+    ]},
+    { name: "傲慢之塔", bg1: "#291522", bg2: "#1c0e17", tileLine: "#3f2034", mobs: [
+      { name: "黑暗騎士", lv: 82, hp: 7200, atk: 340, exp: 4200, gold: 3200, color: "#f97316", drops: ["祝福武卷 (10%)", "祝福防卷 (10%)", "金幣 2800~3800"] },
+      { name: "死亡騎士(BOSS)", lv: 98, hp: 14500, atk: 520, exp: 9500, gold: 7500, color: "#ef4444", drops: ["祝福武卷 (18%)", "祝福防卷 (18%)", "重生卷軸碎片 (100%經驗)"] }
+    ]}
+  ];
+  const state = {
+    acc: "AdenHero88",
+    name: "血精靈聖騎士",
+    cls: "paladin",
+    stats: { STR: 10, DEX: 20, CON: 10, INT: 8, WIS: 20, CHA: 7 },
+    lv: 1, exp: 0, freePts: 0, rebirthCount: 0, rebirthScrolls: 0,
+    hp: 300, shield: 200, gold: 1500,
+    weaponName: "瑟魯基之劍", weaponPlus: 0,
+    armorName: "聖光秘銀甲", armorPlus: 0,
+    dkMorph: false, autoHunt: true, zoneIdx: 0,
+    clanName: "亞丁聖光盟", clanJoined: true, summonType: "聖光鳳凰",
+    potions: 15, bravePots: 5, weaponScrolls: 3, armorScrolls: 3, blessScrolls: 1,
+    activeTab: null, playerPos: { x: 0, y: 0 }, targetPos: { x: 0, y: 0 },
+    attackCd: 0, swingAnim: 0, mobs: [], particles: [], floatTexts: []
+  };
+  function roll75Stats(cls, boost = false) {
+    const keys = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+    if (cls === "paladin" && (boost || Math.random() < 0.78)) {
+      const res = { STR: 7, DEX: 20, CON: 7, INT: 7, WIS: 20, CHA: 7 };
+      let rem = 7;
+      const others = ["STR", "CON", "INT", "CHA"];
+      while (rem > 0) {
+        const k = others[Math.floor(Math.random() * others.length)];
+        if (res[k] < 20) { res[k]++; rem--; }
+      }
+      return res;
+    }
+    const res = { STR: 7, DEX: 7, CON: 7, INT: 7, WIS: 7, CHA: 7 };
+    let rem = 33;
+    const weights = cls === "paladin"
+      ? { STR: 1, DEX: 6, CON: 1, INT: 1, WIS: 6, CHA: 1 }
+      : cls === "knight" ? { STR: 5, DEX: 2, CON: 4, INT: 1, WIS: 1, CHA: 1 }
+      : cls === "elf" ? { STR: 1, DEX: 6, CON: 2, INT: 2, WIS: 2, CHA: 1 }
+      : cls === "mage" ? { STR: 1, DEX: 1, CON: 2, INT: 6, WIS: 5, CHA: 1 }
+      : { STR: 3, DEX: 2, CON: 2, INT: 2, WIS: 2, CHA: 5 };
+    const pool = [];
+    keys.forEach(k => { for (let i = 0; i < weights[k]; i++) pool.push(k); });
+    while (rem > 0) {
+      const k = pool[Math.floor(Math.random() * pool.length)];
+      if (res[k] < 20) { res[k]++; rem--; }
+    }
+    return res;
+  }
+  function getExpNeeded(lv) {
+    const tier = Math.floor((lv - 1) / 5);
+    return Math.floor(100 * Math.pow(2, tier) * (1 + ((lv - 1) % 5) * 0.22));
+  }
+  function calcDerived() {
+    const s = state.stats;
+    const dkBonus = state.dkMorph ? 1.35 : 1.0;
+    const rebirthBonus = 1 + state.rebirthCount * 0.15;
+    const dexScale = state.cls === "paladin" ? s.DEX * 4.2 : s.DEX * 2.4;
+    const strScale = s.STR * 2.1;
+    const weaponAtk = 14 + state.weaponPlus * 6;
+    const physAtk = Math.floor((dexScale + strScale + weaponAtk + state.lv * 3.5) * dkBonus * rebirthBonus);
+    const maxHp = Math.floor((180 + s.CON * 26 + state.lv * 32) * rebirthBonus);
+    const maxShield = Math.floor((s.WIS * 28 + state.lv * 18) * (state.cls === "paladin" ? 1.5 : 0.8) * rebirthBonus);
+    const def = Math.floor(s.DEX * 0.8 + s.CON * 0.7 + state.armorPlus * 4 + state.lv * 1.2);
+    const atkInterval = Math.max(0.28, (state.dkMorph ? 0.52 : 0.78) - s.DEX * 0.008);
+    return { physAtk, maxHp, maxShield, def, atkInterval };
+  }
+  function addLog(msg, clsName = "") {
+    const log = document.getElementById("chat-log");
+    if (!log) return;
+    const line = document.createElement("div");
+    if (clsName) line.className = clsName;
+    line.textContent = msg;
+    log.appendChild(line);
+    while (log.children.length > 45) log.removeChild(log.firstChild);
+    log.scrollTop = log.scrollHeight;
+  }
+  function addFloatText(x, y, text, color) {
+    state.floatTexts.push({ x, y, text, color, life: 1.0 });
+  }
+  function spawnParticles(x, y, color, count = 8) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 30 + Math.random() * 80;
+      state.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20, color, life: 0.45 + Math.random() * 0.25, size: 2 + Math.random() * 2.5 });
+    }
+  }
+  function drawCharacterSprite(ctx, x, y, opts) {
+    const { cls, dkMorph, swing, scale = 1, time = 0 } = opts;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.beginPath(); ctx.ellipse(0, 4, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+    if (dkMorph) {
+      const pulse = 0.7 + 0.3 * Math.sin(time * 8);
+      ctx.strokeStyle = "rgba(255, 95, 20, " + pulse + ")";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(0, 2, 24, 11, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#3b0710";
+      ctx.beginPath(); ctx.moveTo(-12, -36); ctx.lineTo(12, -36); ctx.lineTo(18, 0); ctx.lineTo(-18, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#1e1b24"; ctx.strokeStyle = "#f97316"; ctx.lineWidth = 1.6;
+      ctx.fillRect(-11, -38, 22, 26); ctx.strokeRect(-11, -38, 22, 26);
+      ctx.fillStyle = "#9a1b1b";
+      ctx.beginPath(); ctx.moveTo(-11, -38); ctx.lineTo(-22, -45); ctx.lineTo(-12, -26); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(11, -38); ctx.lineTo(22, -45); ctx.lineTo(12, -26); ctx.fill();
+      ctx.fillStyle = "#292524"; ctx.beginPath(); ctx.arc(0, -47, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ef4444"; ctx.stroke();
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath(); ctx.moveTo(-7, -52); ctx.lineTo(-14, -63); ctx.lineTo(-3, -55); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(7, -52); ctx.lineTo(14, -63); ctx.lineTo(3, -55); ctx.fill();
+      ctx.fillStyle = "#ffedd5"; ctx.fillRect(-4, -49, 3, 2); ctx.fillRect(2, -49, 3, 2);
+      ctx.save(); ctx.translate(14, -26); ctx.rotate(-0.4 + swing * 1.4);
+      ctx.fillStyle = "#fb923c"; ctx.fillRect(-2, -34, 5, 34);
+      ctx.fillStyle = "#fef08a"; ctx.fillRect(-1, -32, 2, 30);
+      ctx.fillStyle = "#7c2d12"; ctx.fillRect(-6, -2, 13, 4); ctx.restore();
+    } else if (cls === "paladin") {
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.55)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 2, 21, 9, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#991b1b";
+      ctx.beginPath(); ctx.moveTo(-10, -35); ctx.lineTo(10, -35); ctx.lineTo(15, 0); ctx.lineTo(-15, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = "#b91c1c"; ctx.fillRect(-10, -36, 20, 24);
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 1.8; ctx.strokeRect(-10, -36, 20, 24);
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath(); ctx.moveTo(0, -32); ctx.lineTo(4, -25); ctx.lineTo(0, -18); ctx.lineTo(-4, -25); ctx.fill();
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath(); ctx.arc(-12, -34, 6, Math.PI * 0.7, Math.PI * 1.9); ctx.fill();
+      ctx.beginPath(); ctx.arc(12, -34, 6, Math.PI * 1.1, Math.PI * 2.3); ctx.fill();
+      ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(0, -46, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fcd34d";
+      ctx.beginPath(); ctx.moveTo(-8, -46); ctx.lineTo(-17, -51); ctx.lineTo(-8, -43); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, -46); ctx.lineTo(17, -51); ctx.lineTo(8, -43); ctx.fill();
+      ctx.fillStyle = "#10b981"; ctx.fillRect(-4, -47, 3, 2.2); ctx.fillRect(2, -47, 3, 2.2);
+      ctx.save(); ctx.translate(13, -25); ctx.rotate(-0.35 + swing * 1.35);
+      ctx.fillStyle = "#fef08a"; ctx.fillRect(-2, -32, 4.5, 32);
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.2; ctx.strokeRect(-2, -32, 4.5, 32);
+      ctx.fillStyle = "#b45309"; ctx.fillRect(-6, -2, 12, 3.5); ctx.restore();
+    } else {
+      const info = CLASSES[cls] || CLASSES.knight;
+      ctx.fillStyle = info.cape;
+      ctx.beginPath(); ctx.moveTo(-9, -34); ctx.lineTo(9, -34); ctx.lineTo(13, -1); ctx.lineTo(-13, -1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = info.color; ctx.fillRect(-9, -35, 18, 23);
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.4; ctx.strokeRect(-9, -35, 18, 23);
+      ctx.fillStyle = "#fed7aa"; ctx.beginPath(); ctx.arc(0, -45, 7.5, 0, Math.PI * 2); ctx.fill();
+      if (cls === "royal") {
+        ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.moveTo(-6, -51); ctx.lineTo(-4, -57); ctx.lineTo(0, -52); ctx.lineTo(4, -57); ctx.lineTo(6, -51); ctx.fill();
+      } else if (cls === "mage") {
+        ctx.fillStyle = "#581c87"; ctx.beginPath(); ctx.moveTo(-10, -50); ctx.lineTo(0, -65); ctx.lineTo(10, -50); ctx.fill();
+      }
+      ctx.save(); ctx.translate(12, -24); ctx.rotate(-0.3 + swing * 1.3);
+      ctx.fillStyle = cls === "mage" ? "#c084fc" : cls === "elf" ? "#86efac" : "#e2e8f0";
+      ctx.fillRect(-1.5, -28, 3.5, 28); ctx.restore();
+    }
+    ctx.restore();
+  }
+  function renderDiceUI() {
+    const box = document.getElementById("dice-stats");
+    const labels = { STR: "力量 STR (近戰命中)", DEX: "敏捷 DEX (物理傷害↑)", CON: "體質 CON (血量上限)", INT: "智力 INT (魔法威力)", WIS: "精神 WIS (護盾上限↑)", CHA: "魅力 CHA (血盟/召喚)" };
+    box.innerHTML = Object.keys(labels).map(k => `<div class="stat-row"><span>${labels[k]}</span><span class="${state.stats[k] >= 20 ? "gold" : "cyan"}" style="font-weight:bold;">${state.stats[k]}</span></div>`).join("");
+  }
+  function renderPreview() {
+    const cvs = document.getElementById("preview-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    ctx.strokeStyle = "#262d3d";
+    for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(140 + i * 30, 60); ctx.lineTo(140 + i * 55, 135); ctx.stroke(); }
+    drawCharacterSprite(ctx, 140, 108, { cls: state.cls, dkMorph: false, swing: 0.15, scale: 1.35, time: 1 });
+    ctx.fillStyle = "#f5c85b"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(CLASSES[state.cls].name + " · 2.5D 角色預覽", 140, 20);
+  }
+  document.getElementById("btn-login").onclick = () => {
+    Audio8Bit.init(); Audio8Bit.levelUp();
+    state.acc = document.getElementById("login-acc").textContent.trim() || "AdenHero";
+    document.getElementById("auth-screen").style.display = "none";
+    document.getElementById("create-screen").style.display = "flex";
+    document.querySelectorAll(".class-btn").forEach(b => b.classList.toggle("selected", b.dataset.cls === state.cls));
+    document.getElementById("class-desc").textContent = CLASSES[state.cls].desc;
+    document.getElementById("char-name").textContent = state.cls === "paladin" ? "血精靈聖騎士" : "亞丁" + CLASSES[state.cls].name;
+    state.stats = roll75Stats(state.cls, true);
+    renderDiceUI(); renderPreview();
+  };
+  document.querySelectorAll(".class-btn").forEach(btn => {
+    btn.onclick = () => {
+      Audio8Bit.hit();
+      document.querySelectorAll(".class-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.cls = btn.dataset.cls;
+      document.getElementById("class-desc").textContent = CLASSES[state.cls].desc;
+      document.getElementById("char-name").textContent = state.cls === "paladin" ? "血精靈聖騎士" : "亞丁" + CLASSES[state.cls].name;
+      state.stats = roll75Stats(state.cls, false);
+      renderDiceUI(); renderPreview();
+    };
+  });
+  document.getElementById("btn-roll").onclick = () => { Audio8Bit.shield(); state.stats = roll75Stats(state.cls, false); renderDiceUI(); };
+  document.getElementById("btn-roll-god").onclick = () => { Audio8Bit.levelUp(); state.stats = roll75Stats(state.cls, true); renderDiceUI(); };
+  document.getElementById("btn-start-game").onclick = () => {
+    Audio8Bit.levelUp();
+    state.name = document.getElementById("char-name").textContent.trim() || "血精靈聖騎士";
+    const d = calcDerived(); state.hp = d.maxHp; state.shield = d.maxShield;
+    document.getElementById("create-screen").style.display = "none";
+    document.getElementById("game-wrap").style.display = "block";
+    document.querySelectorAll(".zone-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.zone) === state.zoneIdx));
+    document.getElementById("btn-bgm").textContent = Audio8Bit.enabled ? "🔊 8-Bit音效: 開" : "🔇 8-Bit音效: 關";
+    spawnZoneMobs();
+    addLog(`歡迎 [${state.acc}] 的角色「${state.name}」降臨亞丁大陸！`, "gold");
+    if (state.cls === "paladin") addLog("聖光庇佑啟動：攻擊命中將補充本次物理傷害 30% 的聖光護盾！", "cyan");
+    updateHUD(); requestAnimationFrame(gameLoop);
+  };
+  function spawnZoneMobs() {
+    const z = ZONES[state.zoneIdx]; state.mobs = [];
+    for (let i = 0; i < 6; i++) {
+      const tpl = z.mobs[i % z.mobs.length];
+      const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+      const dist = 120 + Math.random() * 140;
+      state.mobs.push({ ...tpl, id: Math.random(), maxHp: tpl.hp, x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 0.65, hitFlash: 0 });
+    }
+  }
+  function updateHUD() {
+    const d = calcDerived();
+    state.hp = Math.min(state.hp, d.maxHp); state.shield = Math.min(state.shield, d.maxShield);
+    document.getElementById("hud-name").textContent = state.name;
+    document.getElementById("hud-title").textContent = state.clanJoined ? `[${state.clanName}]` : "";
+    document.getElementById("hud-lv").textContent = state.lv;
+    document.getElementById("hud-cls").textContent = state.dkMorph ? "死亡騎士(變身)" : CLASSES[state.cls].name;
+    document.getElementById("hud-rebirth").textContent = state.rebirthCount;
+    const expNeed = getExpNeeded(state.lv);
+    document.getElementById("bar-hp").style.width = `${Math.max(0, (state.hp / d.maxHp) * 100)}%`;
+    document.getElementById("txt-hp").textContent = `HP ${Math.ceil(state.hp)}/${d.maxHp}`;
+    document.getElementById("bar-shield").style.width = `${Math.max(0, (state.shield / Math.max(1, d.maxShield)) * 100)}%`;
+    document.getElementById("txt-shield").textContent = `護盾 ${Math.ceil(state.shield)}/${d.maxShield}`;
+    document.getElementById("bar-exp").style.width = `${Math.min(100, (state.exp / expNeed) * 100)}%`;
+    document.getElementById("txt-exp").textContent = `EXP ${Math.floor((state.exp / expNeed) * 100)}%`;
+    document.getElementById("hud-atk").textContent = d.physAtk;
+    document.getElementById("hud-def").textContent = d.def;
+    document.getElementById("hud-gold").textContent = state.gold.toLocaleString();
+    document.getElementById("badge-pts").textContent = state.freePts > 0 ? `(+${state.freePts})` : "";
+    const dkBtn = document.getElementById("btn-dk");
+    dkBtn.classList.toggle("active", state.dkMorph);
+    dkBtn.textContent = state.dkMorph ? "🔥 死騎變身: 已啟動" : "🔥 52級死騎變身";
+  }
+  function renderSidePanel() {
+    const dock = document.getElementById("side-dock");
+    if (!state.activeTab) { dock.style.display = "none"; return; }
+    dock.style.display = "flex";
+    if (state.activeTab === "stats") {
+      const d = calcDerived();
+      const keys = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+      const names = { STR: "力量 STR", DEX: "敏捷 DEX (物傷↑)", CON: "體質 CON", INT: "智力 INT", WIS: "精神 WIS (護盾↑)", CHA: "魅力 CHA" };
+      dock.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="gold" style="font-weight:bold;">角色素質與轉生 (上限35點)</span><div class="btn" onclick="window._closeTab()">✕</div></div>` +
+        `<div style="font-size:12px;color:#b8c2d8;">剩餘自由配點：<span class="green" style="font-weight:bold;">${state.freePts}</span> 點（Lv.50後每級 +1 點）</div>` +
+        keys.map(k => `<div class="item-row"><span>${names[k]}: <b class="cyan">${state.stats[k]}</b> / 35</span><div class="btn ${state.freePts > 0 && state.stats[k] < 35 ? "" : "disabled"}" onclick="window._addStat('${k}')">+1</div></div>`).join("") +
+        `<div class="drop-table"><div>• 物理傷害公式：DEX × ${state.cls === "paladin" ? "4.2" : "2.4"} + 力量與武器 = <b class="green">${d.physAtk}</b></div><div>• 聖光護盾上限：WIS × 28 × 係數 = <b class="cyan">${d.maxShield}</b></div><div>• 聖騎士被動：每次物理命中回復 <b class="gold">30%</b> 物理傷害護盾</div></div>` +
+        `<div class="item-row" style="border-color:#d4af37;"><div><div class="gold" style="font-weight:bold;">Lv.100 轉生系統</div><div style="font-size:11px;color:#aaa;">持有重生卷軸：${state.rebirthScrolls} 張（滿100級自動獲得）</div></div><div class="btn primary ${state.lv >= 100 || state.rebirthScrolls > 0 ? "" : "disabled"}" onclick="window._doRebirth()">立即轉生</div></div>`;
+    } else if (state.activeTab === "equip") {
+      dock.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="gold" style="font-weight:bold;">武防強化系統</span><div class="btn" onclick="window._closeTab()">✕</div></div>` +
+        `<div style="font-size:12px;color:#aeb7cc;">武卷: <b class="cyan">${state.weaponScrolls}</b> · 防卷: <b class="cyan">${state.armorScrolls}</b> · 祝卷: <b class="gold">${state.blessScrolls}</b></div>` +
+        `<div class="item-row"><div><div class="gold">+${state.weaponPlus} ${state.weaponName}</div><div style="font-size:11px;color:#9da5b8;">安定值 +6（超過有機率強化失敗）</div></div><div style="display:flex;gap:4px;"><div class="btn" onclick="window._enchant('weapon', false)">武卷</div><div class="btn primary" onclick="window._enchant('weapon', true)">祝武</div></div></div>` +
+        `<div class="item-row"><div><div class="cyan">+${state.armorPlus} ${state.armorName}</div><div style="font-size:11px;color:#9da5b8;">安定值 +4（每階防禦 +4）</div></div><div style="display:flex;gap:4px;"><div class="btn" onclick="window._enchant('armor', false)">防卷</div><div class="btn primary" onclick="window._enchant('armor', true)">祝防</div></div></div>`;
+    } else if (state.activeTab === "shop") {
+      dock.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="gold" style="font-weight:bold;">亞丁雜貨商</span><div class="btn" onclick="window._closeTab()">✕</div></div>` +
+        `<div class="item-row"><span>濃縮終極治癒藥水 (持有 ${state.potions})</span><div class="btn" onclick="window._buy('pot', 100)">100G 購買</div></div>` +
+        `<div class="item-row"><span>勇氣藥水 (持有 ${state.bravePots})</span><div class="btn" onclick="window._buy('brave', 250)">250G 購買</div></div>` +
+        `<div class="item-row"><span>對武器施法的卷軸 (持有 ${state.weaponScrolls})</span><div class="btn" onclick="window._buy('wscroll', 600)">600G 購買</div></div>` +
+        `<div class="item-row"><span>對盔甲施法的卷軸 (持有 ${state.armorScrolls})</span><div class="btn" onclick="window._buy('ascroll', 500)">500G 購買</div></div>` +
+        `<div class="item-row"><span>祝福的施法卷軸 (持有 ${state.blessScrolls})</span><div class="btn primary" onclick="window._buy('bscroll', 2500)">2,500G 購買</div></div>`;
+    } else if (state.activeTab === "clan") {
+      dock.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="gold" style="font-weight:bold;">血盟與召喚獸系統</span><div class="btn" onclick="window._closeTab()">✕</div></div>` +
+        `<div class="item-row"><div><div class="gold">血盟：${state.clanName}</div><div style="font-size:11px;color:#6ee787;">血盟徽章增益：全體經驗值 +15%</div></div><div class="btn" onclick="window._toggleClan()">${state.clanJoined ? "退出" : "創立"}</div></div>` +
+        `<div style="font-size:12px;color:#cbb894;">當前出戰召喚獸：<b class="cyan">${state.summonType}</b>（每2秒協同聖光轟擊）</div>` +
+        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div class="btn" onclick="window._setSummon('聖光鳳凰')">召喚：聖光鳳凰</div><div class="btn" onclick="window._setSummon('高侖鋼鐵怪')">召喚：高侖鋼鐵怪</div><div class="btn" onclick="window._setSummon('黑豹')">召喚：黑豹</div><div class="btn" onclick="window._setSummon('獨角獸')">召喚：獨角獸</div></div>`;
+    } else if (state.activeTab === "drops") {
+      const z = ZONES[state.zoneIdx];
+      dock.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="gold" style="font-weight:bold;">[${z.name}] 經典怪物掉落表</span><div class="btn" onclick="window._closeTab()">✕</div></div>` +
+        z.mobs.map(m => `<div class="drop-table"><div class="gold" style="font-weight:bold;">Lv.${m.lv} ${m.name} (HP ${m.hp})</div><div>掉落物：${m.drops.join("、")}</div></div>`).join("");
+    }
+  }
+  window._closeTab = () => { state.activeTab = null; renderSidePanel(); };
+  window._addStat = (k) => { if (state.freePts > 0 && state.stats[k] < 35) { state.freePts--; state.stats[k]++; Audio8Bit.shield(); updateHUD(); renderSidePanel(); } };
+  window._doRebirth = () => {
+    if (state.lv < 100 && state.rebirthScrolls <= 0) return;
+    if (state.rebirthScrolls > 0) state.rebirthScrolls--;
+    state.rebirthCount++; state.lv = 1; state.exp = 0;
+    const d = calcDerived(); state.hp = d.maxHp; state.shield = d.maxShield;
+    Audio8Bit.levelUp();
+    addLog(`✨ 奇蹟轉生成功！保留全部能力數值並重返 Lv.1（第 ${state.rebirthCount} 次轉生，全屬性額外 +15%）！`, "purple");
+    updateHUD(); renderSidePanel();
+  };
+  window._enchant = (type, bless) => {
+    if (bless) { if (state.blessScrolls <= 0) return addLog("祝福的施法卷軸不足！", "red"); state.blessScrolls--; }
+    else if (type === "weapon") { if (state.weaponScrolls <= 0) return addLog("對武器施法的卷軸不足！", "red"); state.weaponScrolls--; }
+    else { if (state.armorScrolls <= 0) return addLog("對盔甲施法的卷軸不足！", "red"); state.armorScrolls--; }
+    const cur = type === "weapon" ? state.weaponPlus : state.armorPlus;
+    const safe = type === "weapon" ? 6 : 4;
+    const successRate = cur < safe ? 1.0 : Math.max(0.25, 0.78 - (cur - safe) * 0.12 + (bless ? 0.2 : 0));
+    if (Math.random() < successRate) {
+      const step = bless && cur >= safe && Math.random() < 0.4 ? 2 : 1;
+      if (type === "weapon") state.weaponPlus += step; else state.armorPlus += step;
+      Audio8Bit.enchant(true);
+      addLog(`你的 ${type === "weapon" ? state.weaponName : state.armorName} 發出強烈光芒 (+${type === "weapon" ? state.weaponPlus : state.armorPlus})！`, "gold");
+    } else { Audio8Bit.enchant(false); addLog("強化失敗，裝備發出一陣劇烈震動但幸運保留！", "red"); }
+    updateHUD(); renderSidePanel();
+  };
+  window._buy = (item, cost) => {
+    if (state.gold < cost) return addLog("亞丁金幣不足！", "red");
+    state.gold -= cost;
+    if (item === "pot") state.potions += 5;
+    if (item === "brave") state.bravePots += 2;
+    if (item === "wscroll") state.weaponScrolls++;
+    if (item === "ascroll") state.armorScrolls++;
+    if (item === "bscroll") state.blessScrolls++;
+    Audio8Bit.drop(); updateHUD(); renderSidePanel();
+  };
+  window._toggleClan = () => { state.clanJoined = !state.clanJoined; Audio8Bit.shield(); updateHUD(); renderSidePanel(); };
+  window._setSummon = (s) => { state.summonType = s; Audio8Bit.shield(); addLog(`你召喚了【${s}】加入戰鬥！`, "cyan"); renderSidePanel(); };
+  document.querySelectorAll(".zone-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); state.zoneIdx = Number(btn.dataset.zone); spawnZoneMobs();
+      addLog(`已傳送至狩獵區域：【${ZONES[state.zoneIdx].name}】`, "gold");
+      if (state.activeTab === "drops") renderSidePanel();
+    };
+  });
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.onclick = () => { const t = btn.dataset.tab; state.activeTab = state.activeTab === t ? null : t; renderSidePanel(); };
+  });
+  document.getElementById("btn-auto").onclick = (e) => {
+    state.autoHunt = !state.autoHunt; e.target.classList.toggle("active", state.autoHunt);
+    e.target.textContent = state.autoHunt ? "⚔️ 自動掛機: 開" : "⏸ 自動掛機: 關";
+  };
+  document.getElementById("btn-dk").onclick = () => {
+    if (state.lv < 52 && !state.dkMorph) addLog("提示：Lv.52 解鎖正式變身，體驗模式下已為你直接啟動烈焰死騎變身！", "purple");
+    state.dkMorph = !state.dkMorph; Audio8Bit.levelUp(); updateHUD();
+  };
+  document.getElementById("btn-bgm").onclick = (e) => {
+    Audio8Bit.enabled = !Audio8Bit.enabled;
+    e.target.textContent = Audio8Bit.enabled ? "🔊 8-Bit音效: 開" : "🔇 8-Bit音效: 關";
+  };
+  const worldCanvas = document.getElementById("world");
+  worldCanvas.addEventListener("pointerdown", (e) => {
+    const rect = worldCanvas.getBoundingClientRect();
+    state.targetPos.x = e.clientX - rect.left - rect.width / 2;
+    state.targetPos.y = e.clientY - rect.top - rect.height / 2;
+  });
+  let lastTime = performance.now(); let summonTimer = 0;
+  function gainExpAndDrops(mob) {
+    const clanMult = state.clanJoined ? 1.15 : 1.0;
+    const expGain = Math.floor(mob.exp * clanMult);
+    const goldGain = Math.floor(mob.gold * (0.85 + Math.random() * 0.35));
+    state.exp += expGain; state.gold += goldGain;
+    addFloatText(mob.x, mob.y - 36, `+${expGain} EXP`, "#facc15");
+    const r = Math.random();
+    if (r < 0.08 + state.zoneIdx * 0.03) { state.blessScrolls++; Audio8Bit.drop(); addLog(`✨ 擊殺 ${mob.name} 獲得稀有掉落：【祝福的施法卷軸】！`, "gold"); }
+    else if (r < 0.22) { state.weaponScrolls++; Audio8Bit.drop(); addLog(`📜 擊殺 ${mob.name} 獲得【對武器施法的卷軸】！`, "cyan"); }
+    else if (r < 0.35) { state.armorScrolls++; addLog(`📜 擊殺 ${mob.name} 獲得【對盔甲施法的卷軸】！`, "cyan"); }
+    let need = getExpNeeded(state.lv);
+    while (state.exp >= need) {
+      state.exp -= need; state.lv++; Audio8Bit.levelUp();
+      if (state.lv > 50) { state.freePts++; addLog(`🎉 升級至 Lv.${state.lv}！獲得 +1 自由配點（單項最高 35 點）！`, "green"); }
+      else { addLog(`🎉 升級至 Lv.${state.lv}！`, "green"); }
+      if (state.lv === 52) addLog("🔥 達成 Lv.52！解鎖經典【死亡騎士烈焰重甲變身】！", "purple");
+      if (state.lv === 100) { state.rebirthScrolls++; addLog("🌟 達成 Lv.100 巔峰！自動獲得【重生卷軸】，可隨時轉生回 Lv.1 並保留全部數值！", "gold"); }
+      const d = calcDerived(); state.hp = d.maxHp; state.shield = d.maxShield;
+      need = getExpNeeded(state.lv);
+    }
+  }
+  function gameLoop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
+    if (worldCanvas.width !== worldCanvas.clientWidth || worldCanvas.height !== worldCanvas.clientHeight) {
+      worldCanvas.width = worldCanvas.clientWidth; worldCanvas.height = worldCanvas.clientHeight;
+    }
+    const ctx = worldCanvas.getContext("2d");
+    const W = worldCanvas.width; const H = worldCanvas.height;
+    const z = ZONES[state.zoneIdx]; const d = calcDerived();
+    if (state.hp < d.maxHp * 0.45 && state.potions > 0) {
+      state.potions--; state.hp = Math.min(d.maxHp, state.hp + d.maxHp * 0.45);
+      addFloatText(state.playerPos.x, state.playerPos.y - 48, "+HP 藥水", "#4ade80");
+    }
+    let nearest = null; let minDist = Infinity;
+    for (const m of state.mobs) {
+      const dist = Math.hypot(m.x - state.playerPos.x, m.y - state.playerPos.y);
+      if (dist < minDist) { minDist = dist; nearest = m; }
+    }
+    if (state.autoHunt && nearest) { state.targetPos.x = nearest.x - 26; state.targetPos.y = nearest.y; }
+    const dx = state.targetPos.x - state.playerPos.x; const dy = state.targetPos.y - state.playerPos.y;
+    const moveDist = Math.hypot(dx, dy);
+    if (moveDist > 4) {
+      const spd = 175 + state.stats.DEX * 2;
+      state.playerPos.x += (dx / moveDist) * spd * dt; state.playerPos.y += (dy / moveDist) * spd * dt;
+    }
+    state.attackCd -= dt; state.swingAnim = Math.max(0, state.swingAnim - dt * 4.5);
+    if (nearest && minDist < 68 && state.attackCd <= 0) {
+      state.attackCd = d.atkInterval; state.swingAnim = 1; Audio8Bit.hit();
+      const isCrit = Math.random() < 0.15 + state.stats.DEX * 0.008;
+      const dmg = Math.floor(d.physAtk * (isCrit ? 1.65 : 0.95 + Math.random() * 0.15));
+      nearest.hp -= dmg; nearest.hitFlash = 0.14;
+      spawnParticles(nearest.x, nearest.y - 16, isCrit ? "#facc15" : "#f87171", 7);
+      addFloatText(nearest.x, nearest.y - 28, (isCrit ? "爆擊 " : "") + dmg, isCrit ? "#fde047" : "#ffffff");
+      if (state.cls === "paladin") {
+        const shieldGain = Math.ceil(dmg * 0.30);
+        state.shield = Math.min(d.maxShield, state.shield + shieldGain);
+        Audio8Bit.shield();
+        addFloatText(state.playerPos.x, state.playerPos.y - 54, `+${shieldGain} 聖盾`, "#38bdf8");
+      }
+      const mobDmg = Math.max(1, Math.floor(nearest.atk - d.def * 0.65));
+      if (state.shield >= mobDmg) state.shield -= mobDmg;
+      else { const rem = mobDmg - state.shield; state.shield = 0; state.hp = Math.max(1, state.hp - rem); }
+      if (nearest.hp <= 0) {
+        spawnParticles(nearest.x, nearest.y - 16, "#fbbf24", 14);
+        gainExpAndDrops(nearest);
+        const tpl = z.mobs[Math.floor(Math.random() * z.mobs.length)];
+        const ang = Math.random() * Math.PI * 2; const rad = 140 + Math.random() * 130;
+        Object.assign(nearest, { name: tpl.name, lv: tpl.lv, hp: tpl.hp, maxHp: tpl.hp, atk: tpl.atk, exp: tpl.exp, gold: tpl.gold, color: tpl.color, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad * 0.65 });
+      }
+      updateHUD();
+    }
+    summonTimer += dt;
+    if (summonTimer >= 2.0 && nearest) {
+      summonTimer = 0;
+      const sumDmg = Math.floor(d.physAtk * 0.45 + state.stats.CHA * 6);
+      nearest.hp -= sumDmg;
+      addFloatText(nearest.x + 14, nearest.y - 22, `[${state.summonType}] ${sumDmg}`, "#c084fc");
+    }
+    ctx.fillStyle = z.bg1; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, H / 2);
+    const tileW = 64, tileH = 32;
+    const cols = Math.ceil(W / tileW) + 4; const rows = Math.ceil(H / tileH) + 4;
+    ctx.strokeStyle = z.tileLine; ctx.lineWidth = 1;
+    for (let r = -rows; r <= rows; r++) {
+      for (let c = -cols; c <= cols; c++) {
+        const sx = (c - r) * (tileW / 2); const sy = (c + r) * (tileH / 2);
+        if (Math.abs(sx) > W * 0.65 || Math.abs(sy) > H * 0.65) continue;
+        ctx.beginPath(); ctx.moveTo(sx, sy - tileH / 2); ctx.lineTo(sx + tileW / 2, sy); ctx.lineTo(sx, sy + tileH / 2); ctx.lineTo(sx - tileW / 2, sy); ctx.closePath();
+        if ((r + c) % 2 === 0) { ctx.fillStyle = z.bg2; ctx.fill(); }
+        ctx.stroke();
+      }
+    }
+    for (const m of state.mobs) {
+      m.hitFlash = Math.max(0, m.hitFlash - dt);
+      ctx.save(); ctx.translate(m.x, m.y);
+      ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(0, 4, 16, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = m.hitFlash > 0 ? "#ffffff" : m.color; ctx.beginPath(); ctx.arc(0, -18, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#090d16"; ctx.fillRect(-20, -40, 40, 5);
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(-20, -40, 40 * Math.max(0, m.hp / m.maxHp), 5);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`Lv.${m.lv} ${m.name}`, 0, -45); ctx.restore();
+    }
+    const sumX = state.playerPos.x - 28 + Math.cos(now * 0.004) * 5;
+    const sumY = state.playerPos.y - 24 + Math.sin(now * 0.005) * 5;
+    ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(sumX, sumY, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#bae6fd"; ctx.font = "10px sans-serif"; ctx.textAlign = "center"; ctx.fillText(state.summonType, sumX, sumY - 11);
+    drawCharacterSprite(ctx, state.playerPos.x, state.playerPos.y, { cls: state.cls, dkMorph: state.dkMorph, swing: state.swingAnim, scale: 1.05, time: now * 0.001 });
+    if (state.shield > 0) { ctx.strokeStyle = "rgba(56, 189, 248, 0.55)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(state.playerPos.x, state.playerPos.y - 26, 28, 0, Math.PI * 2); ctx.stroke(); }
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+      ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size);
+    }
+    for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+      const ft = state.floatTexts[i]; ft.life -= dt; ft.y -= 28 * dt;
+      if (ft.life <= 0) { state.floatTexts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.min(1, ft.life * 1.4); ctx.fillStyle = ft.color; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(ft.text, ft.x, ft.y); ctx.globalAlpha = 1;
+    }
+    ctx.restore(); requestAnimationFrame(gameLoop);
+  }
+})();
+</script>
+</body>
+</html>
