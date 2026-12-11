@@ -54,7 +54,7 @@
   .item-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid #292015; font-size: 12px; gap: 6px; }
 </style>
 </head>
-<body onload="initGame()">
+<body>
 
 <div id="screen-login" class="screen">
   <div class="panel">
@@ -65,7 +65,7 @@
     <label>密碼</label>
     <input type="password" id="login-pass" value="00000000">
     <button type="button" class="primary" id="btn-login">登入亞丁世界</button>
-    <div id="login-msg" style="color:#6be875;font-size:12px;text-align:center;margin-top:8px;">點擊上方按鈕即可進入遊戲</div>
+    <div id="login-msg" style="color:#ffd67a;font-size:12px;text-align:center;margin-top:8px;">正在啟動引擎...</div>
   </div>
 </div>
 
@@ -120,6 +120,6 @@
 </div>
 
 <div id="modal-backdrop" class="modal-backdrop hidden">
-  <div id="modal-box" class="modal"></div>
+  <div class="modal" id="modal-box"></div>
 </div>
 
